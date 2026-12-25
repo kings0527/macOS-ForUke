@@ -1,0 +1,125 @@
+# Fast UEFI-only diagnostic build: assembles the XNU tree (no kernel compile), builds the
+# uefi-uke firmware volume in the requested EDK II target, and packs a no-ramdisk boot.img with
+# the stock vendor_boot DTB. Used to iterate on the firmware/bootimg half without a 40-minute
+# full package run.
+name: uefi-diag
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "EDK II target"
+        type: choice
+        options:
+          - RELEASE
+          - DEBUG
+        default: RELEASE
+      uefi_repo:
+        description: "uefi-uke repository"
+        type: string
+        default: "williammeow0/uefi-uke"
+      uefi_ref:
+        description: "uefi-uke ref/commit"
+        type: string
+        default: "4961aab7ed51042868467df819caa8cfe9f8c78c"
+      runner:
+        description: "Runner label"
+        type: string
+        default: "macos-26"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uefi-diag-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uefi:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Check out the device repository
+        uses: actions/checkout@v4
+        with:
+          path: device
+          submodules: recursive
+
+      - name: Check out UniXNU
+        uses: actions/checkout@v4
+        with:
+          repository: TongHuaQWQ/UniXNU
+          ref: daafee36c6f16d3d0734cf403170e074755ea6cb
+          path: UniXNU
+          submodules: recursive
+
+      - name: Check out the SM7675 SoC layer
+        uses: actions/checkout@v4
+        with:
+          repository: Allenwdk/UniXNU-sm7675-common
+          ref: 98618c197e789acfd7ac6755ad23bf7e04881780
+          path: UniXNU-sm7675-common
+
+      - name: Check out the device firmware
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.uefi_repo }}
+          ref: ${{ inputs.uefi_ref }}
+          path: uefi-uke
+          submodules: recursive
+
+      - name: tools
+        run: |
+          brew install dtc llvm lld cmake ninja mtools unifdef bison pkgconf blacktop/tap/ipsw
+          {
+            echo "/opt/homebrew/opt/llvm/bin"
+            echo "/opt/homebrew/opt/lld/bin"
+            echo "/opt/homebrew/opt/bison/bin"
+          } >> "$GITHUB_PATH"
+
+      - name: Assemble the tree and stage the stock vendor_boot DTB
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          ./unixnu defconfig uke-macos_defconfig -D ../device
+          ./unixnu tree -D ../device
+          OUT=$(./unixnu status --json -D ../device | python3 -c 'import json,sys; print(json.load(sys.stdin)["output"])')
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "target output: $OUT"
+          mkdir -p "$OUT/tree/build/uke"
+          cp ../device/firmware/vendor_boot/uke.dtb "$OUT/tree/build/uke/uke.dtb"
+          ls -l "$OUT/tree/build/uke/uke.dtb"
+
+      - name: Build UEFI (${{ inputs.target }})
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          ./unixnu build firmware -D ../device --uefi ../uefi-uke --target "${{ inputs.target }}"
+          ls -l ../uefi-uke/Build/ukePkg/${{ inputs.target }}_CLANGPDB/FV/
+
+      - name: Pack a no-ramdisk boot.img
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          FD="../uefi-uke/Build/ukePkg/${{ inputs.target }}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+          ./unixnu bootimg -D ../device --uefi ../uefi-uke --fd "$FD" \
+            --dtb ../device/firmware/vendor_boot/uke.dtb --ramdisk none \
+            --output "$GITHUB_WORKSPACE/boot-${{ inputs.target }}.img"
+          ls -l "$GITHUB_WORKSPACE/boot-${{ inputs.target }}.img"
+          sha256sum "$GITHUB_WORKSPACE/boot-${{ inputs.target }}.img" "$FD"
+
+      - name: Upload boot image, FD and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefi-diag-${{ inputs.target }}
+          path: |
+            boot-${{ inputs.target }}.img
+            uefi-uke/Build/ukePkg/${{ inputs.target }}_CLANGPDB/FV/SILICIUM_UEFI.fd
+            UniXNU/out/uke/macos-27.3-uke/uke-macos/logs/firmware*.log
+            UniXNU/out/uke/macos-27.3-uke/uke-macos/logs/basetools.log
+          retention-days: 7
+          if-no-files-found: ignore
