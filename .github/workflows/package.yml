@@ -215,6 +215,13 @@ jobs:
           cp device/firmware/uke-gpu/gen71100_gmu.bin device/firmware/uke-gpu/gen71100_sqe.fw device/firmware/uke-gpu/gen71100_zap.mbn device/.cache/firmware/uke-gpu/
           cp device/firmware/novatek/novatek_nt36532_o82_fw_csot.bin device/firmware/novatek/novatek_nt36532_o82_fw_tm.bin device/.cache/firmware/novatek/
           sha256sum device/.cache/firmware/qca/* device/.cache/firmware/uke-gpu/* device/.cache/firmware/novatek/*
+          # The stock vendor_boot base DTB: check-uke.py (firmware preflight) reads <tree>/build/uke/uke.dtb
+          # and the bootimg step packs the same file ([bootimg] dtb = build/uke/uke.dtb).
+          OUT=UniXNU/out/uke/macos-27.3-uke/uke-macos
+          mkdir -p "$OUT/tree/build/uke"
+          cp device/firmware/vendor_boot/uke.dtb "$OUT/tree/build/uke/uke.dtb"
+          ls -l "$OUT/tree/build/uke/uke.dtb"
+          sha256sum "$OUT/tree/build/uke/uke.dtb"
 
       - name: package
         working-directory: device

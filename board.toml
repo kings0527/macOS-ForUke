@@ -1107,6 +1107,13 @@ unique_chip_id = "required"          # the platform seed is not stored in any re
 
 # Image parameters come from the Mu-Silicium device config; [bootimg.image] would override them.
 
+# The device tree bootimg packs: the stock vendor_boot base DTB (1,885,961 B), extracted from this
+# unit's vendor_boot_a.img at offset 0x207B000 (align(4096 + 34,052,291)) and carried in
+# firmware/vendor_boot/uke.dtb; the workflow stages it to tree/build/uke/uke.dtb (check-uke.py reads
+# the same path). [bootimg] dtb is tree-relative (cmd_release: ctx.tree / dtb).
+[bootimg]
+dtb = "build/uke/uke.dtb"
+
 # The stock ABL powers the panel off when the device tree has no splash region, so add it.
 [bootimg.image]
 header_version = 4
