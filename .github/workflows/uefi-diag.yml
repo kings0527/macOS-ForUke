@@ -26,6 +26,13 @@ on:
         description: "Runner label"
         type: string
         default: "macos-26"
+      secureboot:
+        description: "ENABLE_SECUREBOOT value passed to the EDK II build (1 or 0)"
+        type: choice
+        options:
+          - "0"
+          - "1"
+        default: "0"
 
 permissions:
   contents: read
@@ -92,6 +99,12 @@ jobs:
           mkdir -p "$OUT/tree/build/uke"
           cp ../device/firmware/vendor_boot/uke.dtb "$OUT/tree/build/uke/uke.dtb"
           ls -l "$OUT/tree/build/uke/uke.dtb"
+
+      - name: Set ENABLE_SECUREBOOT in the board firmware defines
+        run: |
+          set -euo pipefail
+          sed -i -E 's/^ENABLE_SECUREBOOT = "[01]"/ENABLE_SECUREBOOT = "${{ inputs.secureboot }}"/' device/board.toml
+          grep -n '^ENABLE_SECUREBOOT' device/board.toml
 
       - name: Build UEFI (${{ inputs.target }})
         working-directory: UniXNU
