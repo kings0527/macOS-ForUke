@@ -1,0 +1,61 @@
+name: retry-package
+
+# GitHub-hosted macOS runners are intermittently unavailable: a job can sit queued
+# for 15 minutes and be cancelled without ever being assigned a runner. This
+# workflow re-dispatches the package build whenever the last run died that way,
+# so the build keeps queueing until a runner is allocated, without human input.
+# It stops retrying as soon as a run actually executed (so real build failures
+# are not looped) and while any package run is still active.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: retry-package
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Re-dispatch package if the last run never got a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          latest=$(gh run list -R "$REPO" -w package.yml -L 1 --json databaseId,status,conclusion,createdAt --jq '.[0]')
+          echo "latest package run: $latest"
+          rid=$(echo "$latest" | jq -r '.databaseId')
+          status=$(echo "$latest" | jq -r '.status')
+          conclusion=$(echo "$latest" | jq -r '.conclusion // "-"')
+          case "$status" in
+            queued|in_progress|pending|waiting|requested)
+              echo "a package run ($rid) is still $status; not dispatching"
+              exit 0 ;;
+          esac
+          if [ "$rid" = "null" ] || [ -z "$rid" ]; then
+            echo "no package run found; dispatching first one"
+            gh workflow run package.yml -R "$REPO" --ref main
+            exit 0
+          fi
+          job=$(gh api "repos/$REPO/actions/runs/$rid/jobs" --jq '.jobs[0] | {conclusion, runner_name, steps: (.steps | length), name}')
+          echo "job: $job"
+          jc=$(echo "$job" | jq -r '.conclusion // "-"')
+          jr=$(echo "$job" | jq -r '.runner_name // ""')
+          js=$(echo "$job" | jq -r '.steps')
+          if [ "$conclusion" = "cancelled" ] && { [ -z "$jr" ] || [ "$js" = "0" ]; }; then
+            echo "run $rid was cancelled before any runner/step (runner='$jr', steps=$js) -> re-dispatching"
+            gh workflow run package.yml -R "$REPO" --ref main
+            sleep 10
+            gh run list -R "$REPO" -w package.yml -L 2
+          else
+            echo "run $rid ended with conclusion=$conclusion job=$jc runner='$jr' steps=$js; not a queue timeout, stopping"
+          fi
