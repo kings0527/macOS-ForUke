@@ -41,6 +41,10 @@ on:
         description: "Optional run id of a macos27-gpu-addon artifact (build-macos27-gpu-addon.yml) to pass as --gpu-addon"
         type: string
         default: ""
+      kernel_args_extra:
+        description: "Extra kernel arguments (space separated) appended as --kernel-arg; e.g. gpu-metal=2 data-reset=1"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -178,9 +182,11 @@ jobs:
           OS_PROFILE: ${{ inputs.os }}
           SEED_RUN: ${{ inputs.seed_run }}
           ADDON_RUN: ${{ inputs.addon_run }}
+          KERNEL_ARGS_EXTRA: ${{ inputs.kernel_args_extra }}
         run: |
           set -euo pipefail
           EXTRA=()
+          for a in $KERNEL_ARGS_EXTRA; do EXTRA+=(--kernel-arg "$a"); done
           if [ -n "$SEED_RUN" ]; then
             EXTRA+=(--data-ramdisk "$PWD/../inputs/seed/data.dbr")
           else
