@@ -187,6 +187,18 @@ jobs:
           cp "$BS/kernel/kernel.macho" "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi/kernel.macho"
           ls -l "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi/"
 
+      # Ath12kWifi's locked Linux/mac80211/cfg80211/FreeBSD/supplicant sources are git-ignored (drivers/Ath12kWifi/deps,
+      # out). build-macos27-legacy-display.py -> build-ath11k-wifi.py -> tools/prepare-ath11k.py reads deps/linux at the
+      # revision pinned in tools/source-lock.json, and tools/apply-os-patches.py re-runs fetch-sources.py --check, so
+      # all locked sources have to be restored (and hash-verified) on a fresh checkout.
+      - name: Fetch the locked ath11k/mac80211 sources
+        working-directory: device
+        run: |
+          set -euo pipefail
+          python3 drivers/Ath12kWifi/tools/fetch-sources.py
+          ls drivers/Ath12kWifi/deps/linux/drivers/net/wireless/ath/ath11k | head -5
+          ls -d drivers/Ath12kWifi/deps/*
+
       # Device firmware the runtime/archive builders read from device/.cache/firmware (git-ignored, so it has to be
       # staged here). All of it is this 128 GB unit's own extracted data, carried under firmware/ of this repository:
       #   qca/       WCN6750 Bluetooth (msbtfw12.mbn/.tlv, msnv12.bin): build-bluetooth-userspace.py, pinned by
