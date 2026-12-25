@@ -74,8 +74,12 @@ def components_to_plain(cache):
         component = data.get('component')
         if not member or not component:
             continue
-        plain = cache / (member[:-4] if member.endswith('.aea') else member)
-        mapping.setdefault(component, {'member': member, 'archive': cache / member, 'plain': plain, 'record': record})
+        # `member` is the path inside the IPSW (it may contain directories); the extracted file
+        # lives flat in the cache under its basename (Ipsw.extract: destination = cache / Path(name).name).
+        base = Path(member).name
+        archive = cache / base
+        plain = cache / (base[:-4] if base.endswith('.aea') else base)
+        mapping.setdefault(component, {'member': member, 'archive': archive, 'plain': plain, 'record': record})
     return mapping
 
 
