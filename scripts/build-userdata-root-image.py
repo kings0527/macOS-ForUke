@@ -36,8 +36,9 @@ ROOT = Path(__file__).resolve().parents[1]
 VOLUMES = ROOT / '.cache/firmware/target-volumes'
 OUT = ROOT / 'build/userdata-root'
 MIB = 1024 * 1024
-# LUN 0 GPT entry "userdata", read from the uke tablet: LBAs 0x2d3000..0x3b147fa.
-USERDATA_BYTES = (0x3b147fa - 0x2d3000 + 1) * 4096
+# LUN 0 GPT entry "userdata", read from the uke tablet (128 GB unit, 2026-12-25): LBAs 0x2d3000..0x1d497fa.
+# 27,748,347 x 4096 B = 113,657,229,312 B. 256 GB unit: 0x2d3000..0x38417fa; 12 GB reference: ..0x3b147fa.
+USERDATA_BYTES = (0x1d497fa - 0x2d3000 + 1) * 4096
 WINDOWS = (('OS', '044-76040-038.dmg'), ('SystemOS', '044-76034-038.dmg'))
 CHUNK = 8 * MIB
 
