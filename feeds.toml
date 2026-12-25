@@ -93,6 +93,9 @@ local = "drivers/QcomDwc3"
 # Kept as a local feed override (same first-wins reason as QcomDwc3 and ArmCpu) so both
 # TongHuaQWQ/UniXNU@macos and local checkouts build our WCN6750-enabled copy via
 # scripts/build-qca-bluetooth.py.
+# WCN6750-enabled fork: Allenwdk/QcaBluetooth branch feat/uke-wcn6750 @ a84d7d3117
+# (qbt_boot_controller / QBT_CONTROLLER_WCN6750, geni skip_rx_break + qbt_geni_set_tx_cts, which
+# package/BluetoothProbe.cpp has called since a6d2d67; the earlier upstream main copy lacked them).
 [[source]]
 name = "QcaBluetooth"
 kind = "driver"
