@@ -549,7 +549,18 @@ dsc = "Platforms/Xiaomi/ukePkg/uke.dsc"
 fd = "Build/ukePkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
 preflight = ["scripts/check-uke.py"]
 submodules = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
-patches = ["Resources/MuPatches/Gic-Spurious.patch"]
+# build_uefi.py applies these five Mu_Basecore patches before every build (and reverts them afterwards);
+# unixnu's firmware.py only applies what this list names, so they must be listed here explicitly. Without
+# them the board boots with the stock Mu base: no timer fix, no boot-manager fix, no USB bus fix and no
+# exception persistence, and the UEFI resets before the UniXNU menu (2026-12-26).
+patches = [
+  "Resources/MuPatches/Gic-Spurious.patch",
+  "Resources/MuPatches/Auth-Service.patch",
+  "Resources/MuPatches/Boot-Manager.patch",
+  "Resources/MuPatches/Timer.patch",
+  "Resources/MuPatches/Usb-Bus.patch",
+  "Resources/MuPatches/Cpu-Exception-Persist.patch",
+]
 packages = [
   "{uefi}",
   "{uefi}/Platforms/Xiaomi",
