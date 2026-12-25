@@ -64,6 +64,13 @@ jobs:
           brew install ipsw dtc
           for t in aea ipsw hdiutil; do command -v "$t" || { echo "missing $t"; exit 1; }; done
 
+      # Resolving the board's SoC (feeds.toml) needs its cache populated first; ipsw fetch alone does not do it.
+      - name: Cache the SM7675 SoC layer
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          ./unixnu fetch sm7675 -D ../device
+
       - name: Fetch the macOS 27.3 disk images
         working-directory: UniXNU
         run: |

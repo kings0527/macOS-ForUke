@@ -160,6 +160,16 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: inputs/addon
 
+      # The runtime builder (build-boot-runtime.py -> build-bluetooth-userspace.py) stages the WCN6750 Bluetooth
+      # firmware from device/.cache/firmware/qca before assembling the payload; the pinned files of
+      # firmware/bluetooth/manifest.json are carried in firmware/bluetooth/qca of this repository.
+      - name: Stage the pinned Bluetooth firmware
+        run: |
+          set -euo pipefail
+          mkdir -p device/.cache/firmware/qca
+          cp device/firmware/bluetooth/qca/msbtfw12.mbn device/firmware/bluetooth/qca/msbtfw12.tlv device/firmware/bluetooth/qca/msnv12.bin device/.cache/firmware/qca/
+          sha256sum device/.cache/firmware/qca/*
+
       - name: package
         working-directory: device
         env:
