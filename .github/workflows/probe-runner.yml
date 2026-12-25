@@ -1,0 +1,21 @@
+name: probe-runner
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, macos-14, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: info
+        run: |
+          uname -a
+          sw_vers || true
+          xcodebuild -version || true
+          echo "runner=$RUNNER_NAME label=${{ matrix.os }}"
+      - name: tools-check
+        run: |
+          for t in aea compression_tool xcrun ipsw hdiutil; do command -v "$t" || echo "missing $t"; done
