@@ -1,0 +1,56 @@
+15:53:00 ci_retry started
+15:53:03 package run 51747082959 failed after running (runner=GitHub Actions 1000001374 steps=17) -> waiting for fix (create retry-package.flag)
+15:53:12 seed run 51749558587 ended=failure never_ran=False -> re-dispatch on macos-26 ok=True inputs={}
+15:53:29 addon run 51749566437 in_progress runner='GitHub Actions 1000001381' since 2026-12-25T07:44:02Z
+15:54:24 seed run 51750741869 queued runner='' since 2026-12-25T07:53:14Z
+15:58:50 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+15:59:45 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:00:40 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:01:38 addon run 51749566437 SUCCESS
+16:03:21 seed run 51750741869 in_progress runner='GitHub Actions 1000001386' since 2026-12-25T07:53:14Z
+16:09:06 seed run 51750741869 SUCCESS
+16:09:54 package run 51747082959 ended=failure never_ran=False -> re-dispatch on macos-26 ok=True inputs={'seed_run': '51750741869', 'addon_run': '51749566437'}
+16:11:38 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:13:04 package run 51752923012 queued runner='' since 2026-12-25T08:09:56Z
+16:16:05 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:17:41 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:18:47 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:20:22 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:21:17 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:22:12 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:22:55 package run 51752923012 in_progress runner='GitHub Actions 1000001388' since 2026-12-25T08:09:56Z
+16:27:59 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:28:54 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:29:49 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:42:01 package run 51752923012 failed after running (runner=GitHub Actions 1000001388 steps=17) -> waiting for fix (create retry-package.flag)
+16:46:12 package run 51752923012 ended=failure never_ran=False -> re-dispatch on macos-15 ok=True inputs={'seed_run': '51750741869', 'addon_run': '51749566437'}
+16:47:12 package run 51757635816 queued runner='' since 2026-12-25T08:46:15Z
+16:48:35 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:54:14 api GET /repos/kings0527/uke-macos-build/actions/runs/51757635816/jobs failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:55:09 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+16:56:04 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:01:46 package run 51757635816 ended=failure never_ran=True -> re-dispatch on macos-26 ok=True inputs={'seed_run': '51750741869', 'addon_run': '51749566437'}
+17:02:39 package run 51759596140 queued runner='' since 2026-12-25T09:01:48Z
+17:07:41 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:08:36 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:09:31 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:10:15 package run 51759596140 in_progress runner='GitHub Actions 1000001405' since 2026-12-25T09:01:48Z
+17:28:16 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:29:11 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:30:06 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:33:50 package run 51759596140 failed after running (runner=GitHub Actions 1000001405 steps=18) -> waiting for fix (create retry-package.flag)
+17:48:19 package run 51759596140 ended=failure never_ran=False -> re-dispatch on macos-15 ok=True inputs={'seed_run': '51750741869', 'addon_run': '51749566437'}
+17:49:11 package run 51765565498 queued runner='' since 2026-12-25T09:48:21Z
+17:50:03 package run 51765709989 queued runner='' since 2026-12-25T09:49:33Z
+17:51:17 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:56:09 api GET /repos/kings0527/uke-macos-build/actions/runs/51765709989/jobs failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:57:04 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+17:57:59 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+18:04:45 package run 51765709989 ended=failure never_ran=True -> re-dispatch on macos-26 ok=True inputs={'seed_run': '51750741869', 'addon_run': '51749566437'}
+18:05:58 package run 51767573156 in_progress runner='GitHub Actions 1000001412' since 2026-12-25T10:04:47Z
+18:07:53 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-macos27-gpu-addon.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+18:09:29 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+18:10:24 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+18:18:23 api GET /repos/kings0527/uke-macos-build/actions/workflows/package.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+18:19:18 api GET /repos/kings0527/uke-macos-build/actions/workflows/build-data-seed.yml/runs?per_page=8 failed: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)'))
+18:35:34 package run 51767573156 failed after running (runner=GitHub Actions 1000001412 steps=18) -> waiting for fix (create retry-package.flag)

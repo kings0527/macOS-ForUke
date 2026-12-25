@@ -1,0 +1,601 @@
+﻿2026-12-25T07:44:05.1432660Z Current runner version: '2.338.2'
+2026-12-25T07:44:05.1450590Z ##[group]Runner Image Provisioner
+2026-12-25T07:44:05.1451230Z Hosted Compute Agent
+2026-12-25T07:44:05.1451680Z Version: 20261207.648
+2026-12-25T07:44:05.1452170Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-25T07:44:05.1452750Z Build Date: 2026-12-07T12:11:09Z
+2026-12-25T07:44:05.1454000Z Worker ID: {e706ed21-e452-4d8b-98c7-b5b08dd69b39}
+2026-12-25T07:44:05.1455620Z Region: westus
+2026-12-25T07:44:05.1456640Z Cloud: MacCloud
+2026-12-25T07:44:05.1457580Z ##[endgroup]
+2026-12-25T07:44:05.1461020Z ##[group]Operating System
+2026-12-25T07:44:05.1462080Z macOS
+2026-12-25T07:44:05.1463010Z 26.7.3
+2026-12-25T07:44:05.1463840Z 25G342
+2026-12-25T07:44:05.1464750Z ##[endgroup]
+2026-12-25T07:44:05.1465730Z ##[group]Runner Image
+2026-12-25T07:44:05.1466810Z Image: macos-26-arm64
+2026-12-25T07:44:05.1467790Z Version: 20261215.0569.1
+2026-12-25T07:44:05.1469590Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261215.0569/images/macos/macos-26-arm64-Readme.md
+2026-12-25T07:44:05.1472710Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261215.0569
+2026-12-25T07:44:05.1473840Z ##[endgroup]
+2026-12-25T07:44:05.1474690Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T07:44:05.1477190Z Contents: read
+2026-12-25T07:44:05.1477560Z Metadata: read
+2026-12-25T07:44:05.1477940Z ##[endgroup]
+2026-12-25T07:44:05.1479860Z Secret source: Actions
+2026-12-25T07:44:05.1480600Z Cache mode: write
+2026-12-25T07:44:05.1481060Z Prepare workflow directory
+2026-12-25T07:44:05.2075190Z Prepare all required actions
+2026-12-25T07:44:05.2188780Z Getting action download info
+2026-12-25T07:44:05.6628370Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T07:44:06.1083940Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T07:44:06.4174810Z Complete job name: data-seed
+2026-12-25T07:44:06.5418380Z ##[group]Run actions/checkout@v4
+2026-12-25T07:44:06.5419330Z with:
+2026-12-25T07:44:06.5419670Z   path: UniXNU-uke
+2026-12-25T07:44:06.5420050Z   repository: kings0527/uke-macos-build
+2026-12-25T07:44:06.5423070Z   token: ***
+2026-12-25T07:44:06.5423420Z   ssh-strict: true
+2026-12-25T07:44:06.5423750Z   ssh-user: git
+2026-12-25T07:44:06.5424300Z   persist-credentials: true
+2026-12-25T07:44:06.5424720Z   clean: true
+2026-12-25T07:44:06.5425060Z   sparse-checkout-cone-mode: true
+2026-12-25T07:44:06.5425720Z   fetch-depth: 1
+2026-12-25T07:44:06.5426160Z   fetch-tags: false
+2026-12-25T07:44:06.5426660Z   show-progress: true
+2026-12-25T07:44:06.5427120Z   lfs: false
+2026-12-25T07:44:06.5427580Z   submodules: false
+2026-12-25T07:44:06.5428080Z   set-safe-directory: true
+2026-12-25T07:44:06.5428550Z   allow-unsafe-pr-checkout: false
+2026-12-25T07:44:06.5429440Z ##[endgroup]
+2026-12-25T07:44:07.1503310Z Syncing repository: kings0527/uke-macos-build
+2026-12-25T07:44:07.1508640Z ##[group]Getting Git version info
+2026-12-25T07:44:07.1512420Z Working directory is '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU-uke'
+2026-12-25T07:44:07.1517380Z [command]/opt/homebrew/bin/git version
+2026-12-25T07:44:07.1902640Z git version 2.56.1
+2026-12-25T07:44:07.1958720Z ##[endgroup]
+2026-12-25T07:44:07.1963720Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e594d02e-84b3-4d0a-aa30-67e868864c57/.gitconfig'
+2026-12-25T07:44:07.1965260Z Temporarily overriding HOME='/Users/runner/work/_temp/e594d02e-84b3-4d0a-aa30-67e868864c57' before making global git config changes
+2026-12-25T07:44:07.1967200Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T07:44:07.1973390Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU-uke
+2026-12-25T07:44:07.2150800Z ##[group]Initializing the repository
+2026-12-25T07:44:07.2157680Z [command]/opt/homebrew/bin/git init /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU-uke
+2026-12-25T07:44:07.2518750Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T07:44:07.2522580Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T07:44:07.2525340Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T07:44:07.2527500Z hint: call:
+2026-12-25T07:44:07.2528710Z hint:
+2026-12-25T07:44:07.2530460Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T07:44:07.2532280Z hint:
+2026-12-25T07:44:07.2534020Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T07:44:07.2536870Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T07:44:07.2539200Z hint:
+2026-12-25T07:44:07.2545110Z hint: 	git branch -m <name>
+2026-12-25T07:44:07.2548260Z hint:
+2026-12-25T07:44:07.2551200Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T07:44:07.2558630Z Initialized empty Git repository in /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU-uke/.git/
+2026-12-25T07:44:07.2578580Z [command]/opt/homebrew/bin/git remote add origin https://github.com/kings0527/uke-macos-build
+2026-12-25T07:44:07.2748430Z ##[endgroup]
+2026-12-25T07:44:07.2750440Z ##[group]Disabling automatic garbage collection
+2026-12-25T07:44:07.2754840Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-25T07:44:07.2887120Z ##[endgroup]
+2026-12-25T07:44:07.2890090Z ##[group]Setting up auth
+2026-12-25T07:44:07.2894960Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T07:44:07.3002730Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T07:44:07.5030930Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T07:44:07.5131440Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T07:44:07.7695370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:07.7981370Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T07:44:08.0619130Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T07:44:08.0852710Z ##[endgroup]
+2026-12-25T07:44:08.0863250Z ##[group]Fetching the repository
+2026-12-25T07:44:08.0866560Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a50cebb4aa5bfdd8514db8ca778f48ac5f538078:refs/remotes/origin/main
+2026-12-25T07:44:08.8619840Z From https://github.com/kings0527/uke-macos-build
+2026-12-25T07:44:08.8630020Z  * [new ref]         a50cebb4aa5bfdd8514db8ca778f48ac5f538078 -> origin/main
+2026-12-25T07:44:08.8641170Z ##[endgroup]
+2026-12-25T07:44:08.8643710Z ##[group]Determining the checkout info
+2026-12-25T07:44:08.8645030Z ##[endgroup]
+2026-12-25T07:44:08.8648050Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-25T07:44:08.8755530Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T07:44:08.8906430Z ##[group]Checking out the ref
+2026-12-25T07:44:08.8925300Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-25T07:44:09.2174120Z Switched to a new branch 'main'
+2026-12-25T07:44:09.2194350Z branch 'main' set up to track 'origin/main'.
+2026-12-25T07:44:09.2198760Z ##[endgroup]
+2026-12-25T07:44:09.2371950Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-25T07:44:09.2509680Z a50cebb4aa5bfdd8514db8ca778f48ac5f538078
+2026-12-25T07:44:09.3005980Z ##[group]Run actions/checkout@v4
+2026-12-25T07:44:09.3011610Z with:
+2026-12-25T07:44:09.3012280Z   repository: TongHuaQWQ/UniXNU
+2026-12-25T07:44:09.3013950Z   ref: macos
+2026-12-25T07:44:09.3014260Z   path: UniXNU
+2026-12-25T07:44:09.3014530Z   submodules: recursive
+2026-12-25T07:44:09.3019400Z   token: ***
+2026-12-25T07:44:09.3019720Z   ssh-strict: true
+2026-12-25T07:44:09.3021070Z   ssh-user: git
+2026-12-25T07:44:09.3021500Z   persist-credentials: true
+2026-12-25T07:44:09.3021810Z   clean: true
+2026-12-25T07:44:09.3022470Z   sparse-checkout-cone-mode: true
+2026-12-25T07:44:09.3022770Z   fetch-depth: 1
+2026-12-25T07:44:09.3024020Z   fetch-tags: false
+2026-12-25T07:44:09.3027590Z   show-progress: true
+2026-12-25T07:44:09.3027900Z   lfs: false
+2026-12-25T07:44:09.3028180Z   set-safe-directory: true
+2026-12-25T07:44:09.3028590Z   allow-unsafe-pr-checkout: false
+2026-12-25T07:44:09.3028960Z ##[endgroup]
+2026-12-25T07:44:09.5276820Z Syncing repository: TongHuaQWQ/UniXNU
+2026-12-25T07:44:09.5278170Z ##[group]Getting Git version info
+2026-12-25T07:44:09.5278900Z Working directory is '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU'
+2026-12-25T07:44:09.5279980Z [command]/opt/homebrew/bin/git version
+2026-12-25T07:44:09.5282410Z git version 2.56.1
+2026-12-25T07:44:09.5321520Z ##[endgroup]
+2026-12-25T07:44:09.5331450Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/3b40829d-6dd8-44ed-82e1-d31480d5a20d/.gitconfig'
+2026-12-25T07:44:09.5348650Z Temporarily overriding HOME='/Users/runner/work/_temp/3b40829d-6dd8-44ed-82e1-d31480d5a20d' before making global git config changes
+2026-12-25T07:44:09.5350950Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T07:44:09.5356770Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU
+2026-12-25T07:44:09.5490700Z ##[group]Initializing the repository
+2026-12-25T07:44:09.5495720Z [command]/opt/homebrew/bin/git init /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU
+2026-12-25T07:44:09.5647500Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T07:44:09.5653480Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T07:44:09.5655260Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T07:44:09.5656220Z hint: call:
+2026-12-25T07:44:09.5656840Z hint:
+2026-12-25T07:44:09.5657420Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T07:44:09.5658290Z hint:
+2026-12-25T07:44:09.5658980Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T07:44:09.5660140Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T07:44:09.5661000Z hint:
+2026-12-25T07:44:09.5661460Z hint: 	git branch -m <name>
+2026-12-25T07:44:09.5662040Z hint:
+2026-12-25T07:44:09.5662870Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T07:44:09.5664500Z Initialized empty Git repository in /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/
+2026-12-25T07:44:09.5667220Z [command]/opt/homebrew/bin/git remote add origin https://github.com/TongHuaQWQ/UniXNU
+2026-12-25T07:44:09.5755970Z ##[endgroup]
+2026-12-25T07:44:09.5757150Z ##[group]Disabling automatic garbage collection
+2026-12-25T07:44:09.5759060Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-25T07:44:09.5843180Z ##[endgroup]
+2026-12-25T07:44:09.5843540Z ##[group]Setting up auth
+2026-12-25T07:44:09.5854740Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T07:44:09.5957850Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T07:44:09.7293490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T07:44:09.7412720Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T07:44:09.8942110Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:09.9071230Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T07:44:10.1119960Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T07:44:10.1413090Z ##[endgroup]
+2026-12-25T07:44:10.1522680Z ##[group]Fetching the repository
+2026-12-25T07:44:10.1568470Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/macos*:refs/remotes/origin/macos* +refs/tags/macos*:refs/tags/macos*
+2026-12-25T07:44:11.4965240Z From https://github.com/TongHuaQWQ/UniXNU
+2026-12-25T07:44:11.4970550Z  * [new branch]      macos            -> origin/macos
+2026-12-25T07:44:11.4971230Z  * [new branch]      macos-next       -> origin/macos-next
+2026-12-25T07:44:11.4971800Z  * [new tag]         macos-pre-replay -> macos-pre-replay
+2026-12-25T07:44:11.4973390Z ##[endgroup]
+2026-12-25T07:44:11.4973900Z ##[group]Determining the checkout info
+2026-12-25T07:44:11.4985960Z [command]/opt/homebrew/bin/git branch --list --remote origin/macos
+2026-12-25T07:44:11.5120680Z   origin/macos
+2026-12-25T07:44:11.5128870Z ##[endgroup]
+2026-12-25T07:44:11.5132920Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-25T07:44:11.5346210Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T07:44:11.5505690Z ##[group]Checking out the ref
+2026-12-25T07:44:11.5518410Z [command]/opt/homebrew/bin/git checkout --progress --force -B macos refs/remotes/origin/macos
+2026-12-25T07:44:12.0780830Z Switched to a new branch 'macos'
+2026-12-25T07:44:12.0789940Z branch 'macos' set up to track 'origin/macos'.
+2026-12-25T07:44:12.0799280Z ##[endgroup]
+2026-12-25T07:44:12.0800220Z ##[group]Setting up auth for fetching submodules
+2026-12-25T07:44:12.0806340Z [command]/opt/homebrew/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T07:44:12.0939070Z [command]/opt/homebrew/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-25T07:44:12.1083180Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-25T07:44:12.1170260Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf org-5417480@github.com:
+2026-12-25T07:44:12.1315370Z ##[endgroup]
+2026-12-25T07:44:12.1316500Z ##[group]Fetching submodules
+2026-12-25T07:44:12.1319510Z [command]/opt/homebrew/bin/git submodule sync --recursive
+2026-12-25T07:44:12.2956510Z [command]/opt/homebrew/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-25T07:44:12.4384840Z Submodule 'drivers/Adreno740' (https://github.com/UniXNU/Adreno740.git) registered for path 'drivers/Adreno740'
+2026-12-25T07:44:12.4467580Z Submodule 'drivers/AdrenoMetal' (https://github.com/UniXNU/AdrenoMetal.git) registered for path 'drivers/AdrenoMetal'
+2026-12-25T07:44:12.4532380Z Submodule 'drivers/AppleKeyStoreState' (https://github.com/UniXNU/AppleKeyStoreState.git) registered for path 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:12.4712560Z Submodule 'drivers/ArmCpu' (https://github.com/UniXNU/ArmCpu.git) registered for path 'drivers/ArmCpu'
+2026-12-25T07:44:12.4729110Z Submodule 'drivers/ArmDTPlatform' (https://github.com/UniXNU/ArmDTPlatform.git) registered for path 'drivers/ArmDTPlatform'
+2026-12-25T07:44:12.4755080Z Submodule 'drivers/ArmVirtPlatform' (https://github.com/UniXNU/ArmVirtPlatform.git) registered for path 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:12.4763200Z Submodule 'drivers/DarwinBoot' (https://github.com/TongHuaQWQ/DarwinBoot.git) registered for path 'drivers/DarwinBoot'
+2026-12-25T07:44:12.4769510Z Submodule 'drivers/GopFramebuffer' (https://github.com/UniXNU/GopFramebuffer.git) registered for path 'drivers/GopFramebuffer'
+2026-12-25T07:44:12.4773250Z Submodule 'drivers/QcomBaseband' (https://github.com/UniXNU/QcomBaseband.git) registered for path 'drivers/QcomBaseband'
+2026-12-25T07:44:12.4780490Z Submodule 'drivers/QcomGeniSpi' (https://github.com/UniXNU/QcomGeniSpi.git) registered for path 'drivers/QcomGeniSpi'
+2026-12-25T07:44:12.4790170Z Submodule 'drivers/RamBlock' (https://github.com/UniXNU/RamBlock.git) registered for path 'drivers/RamBlock'
+2026-12-25T07:44:12.4804560Z Submodule 'drivers/SoftwareAES' (https://github.com/UniXNU/SoftwareAES.git) registered for path 'drivers/SoftwareAES'
+2026-12-25T07:44:12.4827340Z Submodule 'drivers/VirtioMmioBlock' (https://github.com/UniXNU/VirtioMmioBlock.git) registered for path 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:12.4849590Z Submodule 'drivers/VirtioMmioConsole' (https://github.com/UniXNU/VirtioMmioConsole.git) registered for path 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:12.4895360Z Submodule 'kits/AdrenoFirmware' (https://github.com/UniXNU/AdrenoFirmware.git) registered for path 'kits/AdrenoFirmware'
+2026-12-25T07:44:12.4896740Z Submodule 'kits/AdrenoPM4' (https://github.com/UniXNU/AdrenoPM4.git) registered for path 'kits/AdrenoPM4'
+2026-12-25T07:44:12.4918010Z Submodule 'kits/AirNir' (https://github.com/UniXNU/AirNir.git) registered for path 'kits/AirNir'
+2026-12-25T07:44:12.4945760Z Submodule 'kits/ArmSmmu4K' (https://github.com/UniXNU/ArmSmmu4K.git) registered for path 'kits/ArmSmmu4K'
+2026-12-25T07:44:12.4982390Z Submodule 'kits/VerifiedRoot' (https://github.com/UniXNU/VerifiedRoot.git) registered for path 'kits/VerifiedRoot'
+2026-12-25T07:44:12.5002810Z Submodule 'kits/XnuPrelink' (https://github.com/TongHuaQWQ/XnuPrelink.git) registered for path 'kits/XnuPrelink'
+2026-12-25T07:44:12.5250010Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/Adreno740'...
+2026-12-25T07:44:13.3147800Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/AdrenoMetal'...
+2026-12-25T07:44:13.9233530Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/AppleKeyStoreState'...
+2026-12-25T07:44:14.8899490Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/ArmCpu'...
+2026-12-25T07:44:15.5384140Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/ArmDTPlatform'...
+2026-12-25T07:44:16.0598080Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/ArmVirtPlatform'...
+2026-12-25T07:44:16.5898830Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/DarwinBoot'...
+2026-12-25T07:44:17.0858330Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/GopFramebuffer'...
+2026-12-25T07:44:17.6654820Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/QcomBaseband'...
+2026-12-25T07:44:18.2284640Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/QcomGeniSpi'...
+2026-12-25T07:44:18.6716590Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/RamBlock'...
+2026-12-25T07:44:19.2528280Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/SoftwareAES'...
+2026-12-25T07:44:19.7204340Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/VirtioMmioBlock'...
+2026-12-25T07:44:20.2511840Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/VirtioMmioConsole'...
+2026-12-25T07:44:20.6861380Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/AdrenoFirmware'...
+2026-12-25T07:44:21.1424570Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/AdrenoPM4'...
+2026-12-25T07:44:21.6192630Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/AirNir'...
+2026-12-25T07:44:22.4777830Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/ArmSmmu4K'...
+2026-12-25T07:44:22.9389660Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/VerifiedRoot'...
+2026-12-25T07:44:23.4338560Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/XnuPrelink'...
+2026-12-25T07:44:24.8720070Z From https://github.com/UniXNU/Adreno740
+2026-12-25T07:44:24.8720960Z  * branch            95789237473c8bc72be86f2bb4166b11ad0f0f20 -> FETCH_HEAD
+2026-12-25T07:44:24.9111450Z Submodule path 'drivers/Adreno740': checked out '95789237473c8bc72be86f2bb4166b11ad0f0f20'
+2026-12-25T07:44:26.0100620Z From https://github.com/UniXNU/AdrenoMetal
+2026-12-25T07:44:26.0101910Z  * branch            5beb6b52427df5805ef140c78cbc5514ba6f4857 -> FETCH_HEAD
+2026-12-25T07:44:26.0615110Z Submodule path 'drivers/AdrenoMetal': checked out '5beb6b52427df5805ef140c78cbc5514ba6f4857'
+2026-12-25T07:44:28.0128620Z From https://github.com/UniXNU/AppleKeyStoreState
+2026-12-25T07:44:28.0130340Z  * branch            6ff4f11d8fdf853351f8d98e1bbe1373fb8da2e6 -> FETCH_HEAD
+2026-12-25T07:44:28.0354480Z Submodule path 'drivers/AppleKeyStoreState': checked out '6ff4f11d8fdf853351f8d98e1bbe1373fb8da2e6'
+2026-12-25T07:44:28.9973070Z From https://github.com/UniXNU/ArmCpu
+2026-12-25T07:44:28.9973880Z  * branch            d90e457b8392623853ec85c860feef546c767621 -> FETCH_HEAD
+2026-12-25T07:44:29.0211720Z Submodule path 'drivers/ArmCpu': checked out 'd90e457b8392623853ec85c860feef546c767621'
+2026-12-25T07:44:30.3009450Z From https://github.com/UniXNU/ArmDTPlatform
+2026-12-25T07:44:30.3015890Z  * branch            e8bd8d5de395c6cbc00d762c1bef57dbd15a448d -> FETCH_HEAD
+2026-12-25T07:44:30.3384110Z Submodule path 'drivers/ArmDTPlatform': checked out 'e8bd8d5de395c6cbc00d762c1bef57dbd15a448d'
+2026-12-25T07:44:30.4129540Z Submodule path 'drivers/ArmVirtPlatform': checked out 'd1423a8bceac4be0478a93d9173587111c040084'
+2026-12-25T07:44:30.4988620Z Submodule path 'drivers/DarwinBoot': checked out '80d1695e9b8f8f83d94ecd04b0d702706dd0f0c9'
+2026-12-25T07:44:31.8737350Z From https://github.com/UniXNU/GopFramebuffer
+2026-12-25T07:44:31.8738730Z  * branch            b0d812d578efa2acb005b66f73168891719af09a -> FETCH_HEAD
+2026-12-25T07:44:31.8989710Z Submodule path 'drivers/GopFramebuffer': checked out 'b0d812d578efa2acb005b66f73168891719af09a'
+2026-12-25T07:44:32.7603490Z From https://github.com/UniXNU/QcomBaseband
+2026-12-25T07:44:32.7604090Z  * branch            dd0199cf3300764ed52b23f4a47761f91fab21a2 -> FETCH_HEAD
+2026-12-25T07:44:32.7848570Z Submodule path 'drivers/QcomBaseband': checked out 'dd0199cf3300764ed52b23f4a47761f91fab21a2'
+2026-12-25T07:44:34.6838370Z From https://github.com/UniXNU/QcomGeniSpi
+2026-12-25T07:44:34.6839610Z  * branch            eac47baefe6a5d2368a70351e6ad1b6361bedbe2 -> FETCH_HEAD
+2026-12-25T07:44:34.7092370Z Submodule path 'drivers/QcomGeniSpi': checked out 'eac47baefe6a5d2368a70351e6ad1b6361bedbe2'
+2026-12-25T07:44:35.6760550Z From https://github.com/UniXNU/RamBlock
+2026-12-25T07:44:35.6761640Z  * branch            737f6dae119ef11990e77dc06bcead945098865e -> FETCH_HEAD
+2026-12-25T07:44:35.6985210Z Submodule path 'drivers/RamBlock': checked out '737f6dae119ef11990e77dc06bcead945098865e'
+2026-12-25T07:44:37.5746230Z From https://github.com/UniXNU/SoftwareAES
+2026-12-25T07:44:37.5747030Z  * branch            da07dd5c7d62bbe960f5bd4fe7789574d3a49d8c -> FETCH_HEAD
+2026-12-25T07:44:37.5935980Z Submodule path 'drivers/SoftwareAES': checked out 'da07dd5c7d62bbe960f5bd4fe7789574d3a49d8c'
+2026-12-25T07:44:37.6407760Z Submodule path 'drivers/VirtioMmioBlock': checked out '4e1013eb8c45077b57f8d38d61b389fe899ea1c3'
+2026-12-25T07:44:37.6749720Z Submodule path 'drivers/VirtioMmioConsole': checked out '70253216890b2afcaa6333948726f896f84fc757'
+2026-12-25T07:44:37.7096410Z Submodule path 'kits/AdrenoFirmware': checked out '20ad3d7aca14bd46aecab6335c780f5413fa054b'
+2026-12-25T07:44:37.7499630Z Submodule path 'kits/AdrenoPM4': checked out '282606b528b2595bc4274ea7490b62b323f35a5f'
+2026-12-25T07:44:38.5373670Z From https://github.com/UniXNU/AirNir
+2026-12-25T07:44:38.5578640Z  * branch            b356371a74cd158c2902f4886f373ebb0f833a36 -> FETCH_HEAD
+2026-12-25T07:44:38.5579250Z Submodule path 'kits/AirNir': checked out 'b356371a74cd158c2902f4886f373ebb0f833a36'
+2026-12-25T07:44:40.2854120Z From https://github.com/UniXNU/ArmSmmu4K
+2026-12-25T07:44:40.2854610Z  * branch            83969cd874503e65997ff7639f7dcf3d0a92cd17 -> FETCH_HEAD
+2026-12-25T07:44:40.3126210Z Submodule path 'kits/ArmSmmu4K': checked out '83969cd874503e65997ff7639f7dcf3d0a92cd17'
+2026-12-25T07:44:40.3538630Z Submodule path 'kits/VerifiedRoot': checked out '974f043d0c71ba2e60331483a41c6c6d35274ee3'
+2026-12-25T07:44:42.0993770Z From https://github.com/TongHuaQWQ/XnuPrelink
+2026-12-25T07:44:42.0995930Z  * branch            a7714579cb9f1243a74abe386dc18a5174da881e -> FETCH_HEAD
+2026-12-25T07:44:42.1414300Z Submodule path 'kits/XnuPrelink': checked out 'a7714579cb9f1243a74abe386dc18a5174da881e'
+2026-12-25T07:44:42.1697470Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-25T07:44:42.3463390Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:42.3739670Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:42.4010960Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:42.4313330Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:42.4580170Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:42.4859550Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:42.5205270Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:42.5444460Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:42.5726730Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:42.5953240Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:42.6207840Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:42.6493820Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:42.6734990Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:42.6980330Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:42.7241480Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:42.7480000Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:42.7741560Z Entering 'kits/AirNir'
+2026-12-25T07:44:42.8046610Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:42.8294700Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:42.8651240Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:42.8866800Z ##[endgroup]
+2026-12-25T07:44:42.8867640Z ##[group]Persisting credentials for submodules
+2026-12-25T07:44:42.8878070Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-25T07:44:43.0304000Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:43.0582050Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:43.1050600Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:43.2546760Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:43.3353920Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:43.3799950Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:43.4206400Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:43.5016360Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:43.5462590Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:43.5944380Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:43.6403580Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:43.6866450Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:43.7300230Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:43.7924100Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:43.8552310Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:43.9158560Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:43.9663180Z Entering 'kits/AirNir'
+2026-12-25T07:44:44.0188250Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:44.0791390Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:44.1314340Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:44.1710790Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-25T07:44:44.3223750Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:44.3886350Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/Adreno740/config	remote.origin.url
+2026-12-25T07:44:44.3965000Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:44.4313520Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AdrenoMetal/config	remote.origin.url
+2026-12-25T07:44:44.4398470Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:44.4643680Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AppleKeyStoreState/config	remote.origin.url
+2026-12-25T07:44:44.4772140Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:44.5156720Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmCpu/config	remote.origin.url
+2026-12-25T07:44:44.5267770Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:44.5604940Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmDTPlatform/config	remote.origin.url
+2026-12-25T07:44:44.5685100Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:44.5958160Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmVirtPlatform/config	remote.origin.url
+2026-12-25T07:44:44.6289470Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:44.6915650Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/DarwinBoot/config	remote.origin.url
+2026-12-25T07:44:44.7006170Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:44.7344690Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/GopFramebuffer/config	remote.origin.url
+2026-12-25T07:44:44.7434630Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:44.7723730Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/QcomBaseband/config	remote.origin.url
+2026-12-25T07:44:44.7818610Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:44.8346680Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/QcomGeniSpi/config	remote.origin.url
+2026-12-25T07:44:44.8473040Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:44.8994810Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/RamBlock/config	remote.origin.url
+2026-12-25T07:44:44.9105370Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:44.9486170Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/SoftwareAES/config	remote.origin.url
+2026-12-25T07:44:44.9576560Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:44.9943520Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/VirtioMmioBlock/config	remote.origin.url
+2026-12-25T07:44:45.0094940Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:45.0503200Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/VirtioMmioConsole/config	remote.origin.url
+2026-12-25T07:44:45.0618110Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:45.0924190Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoFirmware/config	remote.origin.url
+2026-12-25T07:44:45.1014420Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:45.1365890Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoPM4/config	remote.origin.url
+2026-12-25T07:44:45.1486720Z Entering 'kits/AirNir'
+2026-12-25T07:44:45.1763380Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AirNir/config	remote.origin.url
+2026-12-25T07:44:45.1898420Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:45.2202850Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/ArmSmmu4K/config	remote.origin.url
+2026-12-25T07:44:45.2281190Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:45.2653880Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/VerifiedRoot/config	remote.origin.url
+2026-12-25T07:44:45.2745220Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:45.3009640Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/XnuPrelink/config	remote.origin.url
+2026-12-25T07:44:45.3441930Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-25T07:44:45.5123640Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:45.5425880Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:45.5707340Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:45.5966060Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:45.6169040Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:45.6390380Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:45.6712740Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:45.6938220Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:45.7168670Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:45.7496130Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:45.7786170Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:45.7977050Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:45.8163630Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:45.8409730Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:45.8717920Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:45.8938470Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:45.9195120Z Entering 'kits/AirNir'
+2026-12-25T07:44:45.9470640Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:45.9777610Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:46.0047610Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:46.0284220Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-5417480@github.com:'
+2026-12-25T07:44:46.1515930Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:46.1920660Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:46.2312320Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:46.2576710Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:46.2801360Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:46.3022740Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:46.3240630Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:46.3475670Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:46.3680090Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:46.3958590Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:46.4221100Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:46.4434220Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:46.4695240Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:46.4962890Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:46.5178630Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:46.5463750Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:46.5811140Z Entering 'kits/AirNir'
+2026-12-25T07:44:46.6115200Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:46.6368070Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:46.6626590Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:46.7031660Z ##[endgroup]
+2026-12-25T07:44:46.7204480Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-25T07:44:46.7297160Z daafee36c6f16d3d0734cf403170e074755ea6cb
+2026-12-25T07:44:46.7954540Z ##[group]Run set -euo pipefail
+2026-12-25T07:44:46.7955520Z [36;1mset -euo pipefail[0m
+2026-12-25T07:44:46.7956210Z [36;1mpython3 - <<'PY' > /tmp/sm7675.txt[0m
+2026-12-25T07:44:46.7956880Z [36;1mimport tomllib[0m
+2026-12-25T07:44:46.7957620Z [36;1md = tomllib.load(open('UniXNU-uke/feeds.toml', 'rb'))[0m
+2026-12-25T07:44:46.7958540Z [36;1ms = next(x for x in d['source'] if x['name'] == 'sm7675')[0m
+2026-12-25T07:44:46.7959380Z [36;1mprint(s['git'])[0m
+2026-12-25T07:44:46.7959980Z [36;1mprint(s['commit'])[0m
+2026-12-25T07:44:46.7960510Z [36;1mPY[0m
+2026-12-25T07:44:46.7961060Z [36;1murl=$(sed -n 1p /tmp/sm7675.txt)[0m
+2026-12-25T07:44:46.7961720Z [36;1msha=$(sed -n 2p /tmp/sm7675.txt)[0m
+2026-12-25T07:44:46.7962430Z [36;1mgit init -q UniXNU-sm7675-common[0m
+2026-12-25T07:44:46.7963220Z [36;1mgit -C UniXNU-sm7675-common remote add origin "$url"[0m
+2026-12-25T07:44:46.7964670Z [36;1mgit -C UniXNU-sm7675-common fetch -q --depth 1 origin "$sha" || git -C UniXNU-sm7675-common fetch -q origin[0m
+2026-12-25T07:44:46.7967130Z [36;1mgit -C UniXNU-sm7675-common checkout -q "$sha"[0m
+2026-12-25T07:44:46.8137490Z shell: /bin/bash -e {0}
+2026-12-25T07:44:46.8137810Z ##[endgroup]
+2026-12-25T07:44:47.7069790Z ##[group]Run brew install openssl@3 ipsw
+2026-12-25T07:44:47.7070070Z [36;1mbrew install openssl@3 ipsw[0m
+2026-12-25T07:44:47.7130200Z shell: /bin/bash -e {0}
+2026-12-25T07:44:47.7130480Z ##[endgroup]
+2026-12-25T07:44:50.6415320Z [33mWarning:[0m openssl@3 3.5.10 is already installed and up-to-date.
+2026-12-25T07:44:50.6416330Z To reinstall 3.5.10, run:
+2026-12-25T07:44:50.6416830Z   brew reinstall openssl@3
+2026-12-25T07:44:51.7714370Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-25T07:44:51.7802930Z ✔︎ Bottle Manifest ipsw (3.1.762)
+2026-12-25T07:44:51.8479550Z [32m==>[0m [1mFetching downloads for: [32mipsw[39m[0m
+2026-12-25T07:44:55.0008820Z ✔︎ Bottle ipsw (3.1.762)
+2026-12-25T07:44:55.0030090Z [34m==>[0m [1mPouring ipsw--3.1.762.arm64_tahoe.bottle.tar.gz[0m
+2026-12-25T07:44:56.0002490Z 🍺  /opt/homebrew/Cellar/ipsw/3.1.762: 10 files, 87.2MB
+2026-12-25T07:44:56.0105920Z [32m==>[0m [1mCaveats[0m
+2026-12-25T07:44:56.0145490Z Bash completion has been installed to:
+2026-12-25T07:44:56.0463180Z   /opt/homebrew/etc/bash_completion.d
+2026-12-25T07:44:56.0620620Z ##[group]Run set -euo pipefail
+2026-12-25T07:44:56.0621820Z [36;1mset -euo pipefail[0m
+2026-12-25T07:44:56.0622840Z [36;1m./unixnu ipsw fetch OS -D ../UniXNU-uke | tee /tmp/os-member.txt[0m
+2026-12-25T07:44:56.0672830Z shell: /bin/bash -e {0}
+2026-12-25T07:44:56.0673110Z ##[endgroup]
+2026-12-25T07:44:56.7384260Z unixnu: SoC sm7675 is not cached; run unixnu fetch -D /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU-uke
+2026-12-25T07:44:56.7506540Z ##[error]Process completed with exit code 1.
+2026-12-25T07:44:56.7660230Z Post job cleanup.
+2026-12-25T07:44:56.9870740Z [command]/opt/homebrew/bin/git version
+2026-12-25T07:44:57.0020770Z git version 2.56.1
+2026-12-25T07:44:57.0045900Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/f4c35280-5f08-4335-aad2-c4d58ce14c99/.gitconfig'
+2026-12-25T07:44:57.0054830Z Temporarily overriding HOME='/Users/runner/work/_temp/f4c35280-5f08-4335-aad2-c4d58ce14c99' before making global git config changes
+2026-12-25T07:44:57.0057020Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T07:44:57.0058910Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU
+2026-12-25T07:44:57.0149880Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T07:44:57.0239500Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T07:44:57.1813270Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:57.2369380Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:57.2869760Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:57.3155240Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:57.3439770Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:57.3860240Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:57.4191520Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:57.4546380Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:57.4818540Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:57.5077540Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:57.5354330Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:57.5628500Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:57.5936570Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:57.6169970Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:57.6419070Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:57.6673530Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:57.6901580Z Entering 'kits/AirNir'
+2026-12-25T07:44:57.7264100Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:57.7867790Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:57.8269900Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:57.8874660Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T07:44:57.8978660Z http.https://github.com/.extraheader
+2026-12-25T07:44:57.9262480Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T07:44:57.9275290Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T07:44:58.0198280Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:58.0601520Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.0801840Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:58.0984580Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.1136010Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:58.1364710Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.1623330Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:58.1790430Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.1927480Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:58.2110420Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.2249350Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:58.2448890Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.2580990Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:58.2738980Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.2881820Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:58.3048560Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.3248920Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:58.3465600Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.3603730Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:58.3759020Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.3896940Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:58.4058170Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.4222000Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:58.4378010Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.4578840Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:58.4778310Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.4983510Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:58.5163390Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.5308880Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:58.5468960Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.5600210Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:58.5750100Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.5918980Z Entering 'kits/AirNir'
+2026-12-25T07:44:58.6083870Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.6232780Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:58.6412110Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.6580690Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:58.6745920Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.6964760Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:58.7283530Z http.https://github.com/.extraheader
+2026-12-25T07:44:58.7620120Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:58.7757890Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T07:44:58.9427140Z Entering 'drivers/Adreno740'
+2026-12-25T07:44:58.9731590Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/Adreno740/config	remote.origin.url
+2026-12-25T07:44:58.9831640Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:44:59.0033360Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AdrenoMetal/config	remote.origin.url
+2026-12-25T07:44:59.0133890Z Entering 'drivers/AppleKeyStoreState'
+2026-12-25T07:44:59.0235300Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AppleKeyStoreState/config	remote.origin.url
+2026-12-25T07:44:59.0335260Z Entering 'drivers/ArmCpu'
+2026-12-25T07:44:59.0537130Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmCpu/config	remote.origin.url
+2026-12-25T07:44:59.0637410Z Entering 'drivers/ArmDTPlatform'
+2026-12-25T07:44:59.0839360Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmDTPlatform/config	remote.origin.url
+2026-12-25T07:44:59.0940810Z Entering 'drivers/ArmVirtPlatform'
+2026-12-25T07:44:59.1041240Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmVirtPlatform/config	remote.origin.url
+2026-12-25T07:44:59.1141390Z Entering 'drivers/DarwinBoot'
+2026-12-25T07:44:59.1342990Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/DarwinBoot/config	remote.origin.url
+2026-12-25T07:44:59.1444430Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:44:59.1746510Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/GopFramebuffer/config	remote.origin.url
+2026-12-25T07:44:59.1949200Z Entering 'drivers/QcomBaseband'
+2026-12-25T07:44:59.2049200Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/QcomBaseband/config	remote.origin.url
+2026-12-25T07:44:59.2150230Z Entering 'drivers/QcomGeniSpi'
+2026-12-25T07:44:59.2351560Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/QcomGeniSpi/config	remote.origin.url
+2026-12-25T07:44:59.2451780Z Entering 'drivers/RamBlock'
+2026-12-25T07:44:59.2653880Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/RamBlock/config	remote.origin.url
+2026-12-25T07:44:59.2755230Z Entering 'drivers/SoftwareAES'
+2026-12-25T07:44:59.2956340Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/SoftwareAES/config	remote.origin.url
+2026-12-25T07:44:59.3057640Z Entering 'drivers/VirtioMmioBlock'
+2026-12-25T07:44:59.3258000Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/VirtioMmioBlock/config	remote.origin.url
+2026-12-25T07:44:59.3359710Z Entering 'drivers/VirtioMmioConsole'
+2026-12-25T07:44:59.3561580Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/VirtioMmioConsole/config	remote.origin.url
+2026-12-25T07:44:59.3661500Z Entering 'kits/AdrenoFirmware'
+2026-12-25T07:44:59.3862610Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoFirmware/config	remote.origin.url
+2026-12-25T07:44:59.3963720Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:44:59.4064960Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoPM4/config	remote.origin.url
+2026-12-25T07:44:59.4265420Z Entering 'kits/AirNir'
+2026-12-25T07:44:59.4367450Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AirNir/config	remote.origin.url
+2026-12-25T07:44:59.4568240Z Entering 'kits/ArmSmmu4K'
+2026-12-25T07:44:59.4670250Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/ArmSmmu4K/config	remote.origin.url
+2026-12-25T07:44:59.4770630Z Entering 'kits/VerifiedRoot'
+2026-12-25T07:44:59.4981730Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/VerifiedRoot/config	remote.origin.url
+2026-12-25T07:44:59.5073950Z Entering 'kits/XnuPrelink'
+2026-12-25T07:44:59.5258590Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/XnuPrelink/config	remote.origin.url
+2026-12-25T07:44:59.5662010Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/Adreno740/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.5958050Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AdrenoMetal/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6181770Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AppleKeyStoreState/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6291980Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmCpu/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6402990Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmDTPlatform/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6532270Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/ArmVirtPlatform/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6565980Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/DarwinBoot/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6614390Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/GopFramebuffer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6656060Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/QcomBaseband/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6686940Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/QcomGeniSpi/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6724740Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/RamBlock/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6726830Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/SoftwareAES/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6728480Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/VirtioMmioBlock/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6730080Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/VirtioMmioConsole/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6731940Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoFirmware/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6791310Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoPM4/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6857070Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AirNir/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.6927750Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/ArmSmmu4K/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.7010710Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/VerifiedRoot/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.7074920Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/XnuPrelink/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:44:59.7287380Z Post job cleanup.
+2026-12-25T07:44:59.8357020Z [command]/opt/homebrew/bin/git version
+2026-12-25T07:44:59.8388850Z git version 2.56.1
+2026-12-25T07:44:59.8839640Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/62b2a81a-b028-46cd-aaa4-c7a327957512/.gitconfig'
+2026-12-25T07:44:59.8940990Z Temporarily overriding HOME='/Users/runner/work/_temp/62b2a81a-b028-46cd-aaa4-c7a327957512' before making global git config changes
+2026-12-25T07:44:59.8967940Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T07:44:59.8968740Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU-uke
+2026-12-25T07:44:59.8970060Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T07:44:59.8971510Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T07:45:00.0589480Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T07:45:00.0601140Z http.https://github.com/.extraheader
+2026-12-25T07:45:00.0606320Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T07:45:00.0699500Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T07:45:00.2165250Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:45:00.2468010Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T07:45:00.4049590Z Cleaning up orphan processes
+2026-12-25T07:45:01.5068950Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

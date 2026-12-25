@@ -1,0 +1,762 @@
+﻿2026-12-25T07:24:59.5952670Z Current runner version: '2.338.2'
+2026-12-25T07:24:59.5967280Z ##[group]Runner Image Provisioner
+2026-12-25T07:24:59.5967820Z Hosted Compute Agent
+2026-12-25T07:24:59.5968200Z Version: 20261207.648
+2026-12-25T07:24:59.5968620Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-25T07:24:59.5969110Z Build Date: 2026-12-07T12:11:09Z
+2026-12-25T07:24:59.5969550Z Worker ID: {5d6b78ad-c78f-48da-bc48-09479f01070f}
+2026-12-25T07:24:59.5970100Z Region: westus
+2026-12-25T07:24:59.5970500Z Cloud: MacCloud
+2026-12-25T07:24:59.5970880Z ##[endgroup]
+2026-12-25T07:24:59.5972050Z ##[group]Operating System
+2026-12-25T07:24:59.5972470Z macOS
+2026-12-25T07:24:59.5972800Z 15.8.3
+2026-12-25T07:24:59.5973140Z 24H241
+2026-12-25T07:24:59.5973560Z ##[endgroup]
+2026-12-25T07:24:59.5973940Z ##[group]Runner Image
+2026-12-25T07:24:59.5974330Z Image: macos-15-arm64
+2026-12-25T07:24:59.5974710Z Version: 20261215.0602.1
+2026-12-25T07:24:59.5975580Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261215.0602/images/macos/macos-15-arm64-Readme.md
+2026-12-25T07:24:59.5976630Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261215.0602
+2026-12-25T07:24:59.5977300Z ##[endgroup]
+2026-12-25T07:24:59.5978130Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T07:24:59.5979900Z Contents: read
+2026-12-25T07:24:59.5980280Z Metadata: read
+2026-12-25T07:24:59.5980650Z ##[endgroup]
+2026-12-25T07:24:59.5982190Z Secret source: Actions
+2026-12-25T07:24:59.5982850Z Cache mode: write
+2026-12-25T07:24:59.5983320Z Prepare workflow directory
+2026-12-25T07:24:59.6287680Z Prepare all required actions
+2026-12-25T07:24:59.6333700Z Getting action download info
+2026-12-25T07:24:59.8654610Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T07:25:00.2508130Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-25T07:25:00.3347590Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-25T07:25:00.4095900Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T07:25:00.5796180Z Complete job name: addon
+2026-12-25T07:25:00.6247670Z ##[group]Run set -x
+2026-12-25T07:25:00.6248110Z [36;1mset -x[0m
+2026-12-25T07:25:00.6248610Z [36;1mREQ="/Applications/Xcode_16.4.app/Contents/Developer"[0m
+2026-12-25T07:25:00.6249210Z [36;1mif [ -d "$REQ" ]; then[0m
+2026-12-25T07:25:00.6249680Z [36;1m  DEV="$REQ"[0m
+2026-12-25T07:25:00.6250050Z [36;1melse[0m
+2026-12-25T07:25:00.6250740Z [36;1m  LATEST="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -n 1)"[0m
+2026-12-25T07:25:00.6251690Z [36;1m  [ -n "$LATEST" ] && DEV="$LATEST/Contents/Developer" || DEV="$(xcode-select -p)"[0m
+2026-12-25T07:25:00.6252410Z [36;1mfi[0m
+2026-12-25T07:25:00.6252880Z [36;1mecho "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"[0m
+2026-12-25T07:25:00.6253490Z [36;1mexport DEVELOPER_DIR="$DEV"[0m
+2026-12-25T07:25:00.6254130Z [36;1msw_vers[0m
+2026-12-25T07:25:00.6254630Z [36;1muname -m[0m
+2026-12-25T07:25:00.6255020Z [36;1mxcodebuild -version[0m
+2026-12-25T07:25:00.6255510Z [36;1mxcode-select -p[0m
+2026-12-25T07:25:00.6255950Z [36;1mxcrun --sdk macosx --show-sdk-path[0m
+2026-12-25T07:25:00.6293770Z shell: /bin/bash -e {0}
+2026-12-25T07:25:00.6294340Z env:
+2026-12-25T07:25:00.6294720Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:00.6295300Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:00.6295780Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:00.6296150Z ##[endgroup]
+2026-12-25T07:25:00.6630040Z + REQ=/Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:00.6631310Z + '[' -d /Applications/Xcode_16.4.app/Contents/Developer ']'
+2026-12-25T07:25:00.6632080Z + DEV=/Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:00.6633010Z + echo DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:00.6633880Z + export DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:00.6635340Z + DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:00.6636120Z + sw_vers
+2026-12-25T07:25:00.6716140Z ProductName:		macOS
+2026-12-25T07:25:00.6716720Z + uname -m
+2026-12-25T07:25:00.6718140Z ProductVersion:		15.8.3
+2026-12-25T07:25:00.6719310Z BuildVersion:		24H241
+2026-12-25T07:25:00.6753350Z arm64
+2026-12-25T07:25:00.6754520Z + xcodebuild -version
+2026-12-25T07:25:00.7401350Z Xcode 16.4
+2026-12-25T07:25:00.7404000Z + xcode-select -p
+2026-12-25T07:25:00.7404450Z Build version 16F6
+2026-12-25T07:25:00.7457420Z + xcrun --sdk macosx --show-sdk-path
+2026-12-25T07:25:00.7458910Z /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:01.6510490Z /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk
+2026-12-25T07:25:01.6706020Z ##[group]Run actions/checkout@v4
+2026-12-25T07:25:01.6706720Z with:
+2026-12-25T07:25:01.6707480Z   repository: UniXNU/UniXNU
+2026-12-25T07:25:01.6708200Z   ref: 0251c95b021d5bc023f388b63a5d9549106a6e99
+2026-12-25T07:25:01.6709200Z   path: UniXNU
+2026-12-25T07:25:01.6713670Z   token: ***
+2026-12-25T07:25:01.6714080Z   ssh-strict: true
+2026-12-25T07:25:01.6714440Z   ssh-user: git
+2026-12-25T07:25:01.6714810Z   persist-credentials: true
+2026-12-25T07:25:01.6715230Z   clean: true
+2026-12-25T07:25:01.6715670Z   sparse-checkout-cone-mode: true
+2026-12-25T07:25:01.6716070Z   fetch-depth: 1
+2026-12-25T07:25:01.6716410Z   fetch-tags: false
+2026-12-25T07:25:01.6717090Z   show-progress: true
+2026-12-25T07:25:01.6717470Z   lfs: false
+2026-12-25T07:25:01.6717800Z   submodules: false
+2026-12-25T07:25:01.6718150Z   set-safe-directory: true
+2026-12-25T07:25:01.6718560Z   allow-unsafe-pr-checkout: false
+2026-12-25T07:25:01.6719090Z env:
+2026-12-25T07:25:01.6719440Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:01.6719890Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:01.6720370Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:01.6720830Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:01.6721820Z ##[endgroup]
+2026-12-25T07:25:02.0115720Z Syncing repository: UniXNU/UniXNU
+2026-12-25T07:25:02.0117090Z ##[group]Getting Git version info
+2026-12-25T07:25:02.0117850Z Working directory is '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU'
+2026-12-25T07:25:02.0118700Z [command]/opt/homebrew/bin/git version
+2026-12-25T07:25:02.0372540Z git version 2.56.1
+2026-12-25T07:25:02.0385460Z ##[endgroup]
+2026-12-25T07:25:02.0390590Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/1b9ed5c9-e82d-451f-9509-dfd5d9c57471/.gitconfig'
+2026-12-25T07:25:02.0396470Z Temporarily overriding HOME='/Users/runner/work/_temp/1b9ed5c9-e82d-451f-9509-dfd5d9c57471' before making global git config changes
+2026-12-25T07:25:02.0398200Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T07:25:02.0399930Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU
+2026-12-25T07:25:02.0496890Z ##[group]Initializing the repository
+2026-12-25T07:25:02.0501000Z [command]/opt/homebrew/bin/git init /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU
+2026-12-25T07:25:02.1932790Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T07:25:02.1933900Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T07:25:02.1934750Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T07:25:02.1935510Z hint: call:
+2026-12-25T07:25:02.1935880Z hint:
+2026-12-25T07:25:02.1936320Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T07:25:02.1936870Z hint:
+2026-12-25T07:25:02.1937350Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T07:25:02.1938330Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T07:25:02.1939050Z hint:
+2026-12-25T07:25:02.1939480Z hint: 	git branch -m <name>
+2026-12-25T07:25:02.1940340Z hint:
+2026-12-25T07:25:02.1940880Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T07:25:02.2183840Z Initialized empty Git repository in /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/
+2026-12-25T07:25:02.2249800Z [command]/opt/homebrew/bin/git remote add origin https://github.com/UniXNU/UniXNU
+2026-12-25T07:25:02.2535360Z ##[endgroup]
+2026-12-25T07:25:02.2536260Z ##[group]Disabling automatic garbage collection
+2026-12-25T07:25:02.2537280Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-25T07:25:02.2619060Z ##[endgroup]
+2026-12-25T07:25:02.2619950Z ##[group]Setting up auth
+2026-12-25T07:25:02.2621080Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T07:25:02.2696110Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T07:25:02.6464010Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T07:25:02.6547300Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T07:25:02.8586820Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:25:02.8692700Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T07:25:03.0025020Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T07:25:03.0296730Z ##[endgroup]
+2026-12-25T07:25:03.0299550Z ##[group]Fetching the repository
+2026-12-25T07:25:03.0308170Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0251c95b021d5bc023f388b63a5d9549106a6e99
+2026-12-25T07:25:06.1070980Z From https://github.com/UniXNU/UniXNU
+2026-12-25T07:25:06.1072870Z  * branch            0251c95b021d5bc023f388b63a5d9549106a6e99 -> FETCH_HEAD
+2026-12-25T07:25:06.1075910Z ##[endgroup]
+2026-12-25T07:25:06.1076830Z ##[group]Determining the checkout info
+2026-12-25T07:25:06.1077990Z ##[endgroup]
+2026-12-25T07:25:06.1078750Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-25T07:25:06.1168780Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T07:25:06.1242800Z ##[group]Checking out the ref
+2026-12-25T07:25:06.1246300Z [command]/opt/homebrew/bin/git checkout --progress --force 0251c95b021d5bc023f388b63a5d9549106a6e99
+2026-12-25T07:25:07.0035610Z HEAD is now at 0251c95 Merge pull request #332 from CrossDarwin/feat/m50-final-unified
+2026-12-25T07:25:07.0047650Z ##[endgroup]
+2026-12-25T07:25:07.0240370Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-25T07:25:07.0324940Z 0251c95b021d5bc023f388b63a5d9549106a6e99
+2026-12-25T07:25:07.1015680Z ##[group]Run actions/setup-python@v5
+2026-12-25T07:25:07.1016010Z with:
+2026-12-25T07:25:07.1016230Z   python-version: 3.13
+2026-12-25T07:25:07.1016410Z   check-latest: false
+2026-12-25T07:25:07.1018660Z   token: ***
+2026-12-25T07:25:07.1018830Z   update-environment: true
+2026-12-25T07:25:07.1019090Z   allow-prereleases: false
+2026-12-25T07:25:07.1019430Z   freethreaded: false
+2026-12-25T07:25:07.1019610Z env:
+2026-12-25T07:25:07.1019890Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:07.1020170Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:07.1020430Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:07.1020690Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:07.1020960Z ##[endgroup]
+2026-12-25T07:25:07.3008750Z ##[group]Installed versions
+2026-12-25T07:25:07.3102030Z (node:1140) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T07:25:07.3105570Z Successfully set up CPython (3.13.17)
+2026-12-25T07:25:07.3113880Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T07:25:07.3114600Z ##[endgroup]
+2026-12-25T07:25:07.3236390Z ##[group]Run set -x
+2026-12-25T07:25:07.3236660Z [36;1mset -x[0m
+2026-12-25T07:25:07.3237100Z [36;1mgit submodule update --init --depth 1 drivers/Adreno740 drivers/AdrenoMetal drivers/GopFramebuffer kits/AdrenoPM4[0m
+2026-12-25T07:25:07.3237870Z [36;1mgit -C drivers/Adreno740 fetch --depth 1 "https://github.com/Allenwdk/Adreno735.git" "712b83d4af7cbcac6b3f82f3da302720f91099c2"[0m
+2026-12-25T07:25:07.3238420Z [36;1mgit -C drivers/Adreno740 checkout --detach FETCH_HEAD[0m
+2026-12-25T07:25:07.3239000Z [36;1mgit -C drivers/AdrenoMetal fetch --depth 1 "https://github.com/Allenwdk/AdrenoMetal.git" "68c292a533f10e10342b73b18da6a78baa68b244"[0m
+2026-12-25T07:25:07.3239560Z [36;1mgit -C drivers/AdrenoMetal checkout --detach FETCH_HEAD[0m
+2026-12-25T07:25:07.3239950Z [36;1mgit -C drivers/Adreno740 rev-parse HEAD[0m
+2026-12-25T07:25:07.3240270Z [36;1mgit -C drivers/AdrenoMetal rev-parse HEAD[0m
+2026-12-25T07:25:07.3240570Z [36;1mgit -C kits/AdrenoPM4 rev-parse HEAD[0m
+2026-12-25T07:25:07.3319470Z shell: /bin/bash -e {0}
+2026-12-25T07:25:07.3320050Z env:
+2026-12-25T07:25:07.3320530Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:07.3321070Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:07.3321640Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:07.3322320Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:07.3323300Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:07.3324450Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+2026-12-25T07:25:07.3325570Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:07.3326660Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:07.3327720Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:07.3328530Z ##[endgroup]
+2026-12-25T07:25:07.3772660Z + git submodule update --init --depth 1 drivers/Adreno740 drivers/AdrenoMetal drivers/GopFramebuffer kits/AdrenoPM4
+2026-12-25T07:25:07.4867690Z Submodule 'drivers/Adreno740' (https://github.com/UniXNU/Adreno740.git) registered for path 'drivers/Adreno740'
+2026-12-25T07:25:07.4885960Z Submodule 'drivers/AdrenoMetal' (https://github.com/UniXNU/AdrenoMetal.git) registered for path 'drivers/AdrenoMetal'
+2026-12-25T07:25:07.4889470Z Submodule 'drivers/GopFramebuffer' (https://github.com/UniXNU/GopFramebuffer.git) registered for path 'drivers/GopFramebuffer'
+2026-12-25T07:25:07.4962800Z Submodule 'kits/AdrenoPM4' (https://github.com/UniXNU/AdrenoPM4.git) registered for path 'kits/AdrenoPM4'
+2026-12-25T07:25:07.5038430Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/Adreno740'...
+2026-12-25T07:25:08.3195520Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/AdrenoMetal'...
+2026-12-25T07:25:09.2044020Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/GopFramebuffer'...
+2026-12-25T07:25:09.9502750Z Cloning into '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/kits/AdrenoPM4'...
+2026-12-25T07:25:11.8326520Z From https://github.com/UniXNU/Adreno740
+2026-12-25T07:25:11.8326930Z  * branch            18384cb4f5ed73538c05c16ee5e66b8015f39028 -> FETCH_HEAD
+2026-12-25T07:25:11.8623880Z Submodule path 'drivers/Adreno740': checked out '18384cb4f5ed73538c05c16ee5e66b8015f39028'
+2026-12-25T07:25:13.1011990Z From https://github.com/UniXNU/AdrenoMetal
+2026-12-25T07:25:13.1013290Z  * branch            a4f768f65f08cd7c1b1e33588a1d600774641049 -> FETCH_HEAD
+2026-12-25T07:25:13.1422220Z Submodule path 'drivers/AdrenoMetal': checked out 'a4f768f65f08cd7c1b1e33588a1d600774641049'
+2026-12-25T07:25:14.3831940Z From https://github.com/UniXNU/GopFramebuffer
+2026-12-25T07:25:14.3832510Z  * branch            96c183498769aadd9af774ee71588570afb9b5e3 -> FETCH_HEAD
+2026-12-25T07:25:14.4035820Z Submodule path 'drivers/GopFramebuffer': checked out '96c183498769aadd9af774ee71588570afb9b5e3'
+2026-12-25T07:25:14.4299640Z Submodule path 'kits/AdrenoPM4': checked out '282606b528b2595bc4274ea7490b62b323f35a5f'
+2026-12-25T07:25:14.4306410Z + git -C drivers/Adreno740 fetch --depth 1 https://github.com/Allenwdk/Adreno735.git 712b83d4af7cbcac6b3f82f3da302720f91099c2
+2026-12-25T07:25:15.5161700Z From https://github.com/Allenwdk/Adreno735
+2026-12-25T07:25:15.5162920Z  * branch            712b83d4af7cbcac6b3f82f3da302720f91099c2 -> FETCH_HEAD
+2026-12-25T07:25:15.5241110Z + git -C drivers/Adreno740 checkout --detach FETCH_HEAD
+2026-12-25T07:25:15.5511480Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-25T07:25:15.5513010Z any of your branches:
+2026-12-25T07:25:15.5514080Z 
+2026-12-25T07:25:15.5514480Z   18384cb Merge pull request #32 from CrossDarwin/feat/m50-final-unified
+2026-12-25T07:25:15.5514780Z 
+2026-12-25T07:25:15.5529420Z HEAD is now at 712b83d fix(gpu): share recovery reporting and coherent preflight allocation
+2026-12-25T07:25:15.5537980Z + git -C drivers/AdrenoMetal fetch --depth 1 https://github.com/Allenwdk/AdrenoMetal.git 68c292a533f10e10342b73b18da6a78baa68b244
+2026-12-25T07:25:16.6420020Z From https://github.com/Allenwdk/AdrenoMetal
+2026-12-25T07:25:16.6420790Z  * branch            68c292a533f10e10342b73b18da6a78baa68b244 -> FETCH_HEAD
+2026-12-25T07:25:16.6487560Z + git -C drivers/AdrenoMetal checkout --detach FETCH_HEAD
+2026-12-25T07:25:16.6818260Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-25T07:25:16.6818920Z any of your branches:
+2026-12-25T07:25:16.6819390Z 
+2026-12-25T07:25:16.6819890Z   a4f768f Merge pull request #78 from CrossDarwin/feat/m50-final-unified
+2026-12-25T07:25:16.6820440Z 
+2026-12-25T07:25:16.6857370Z HEAD is now at 68c292a fix(compositor): inherit encoder scheduling for runtime workers
+2026-12-25T07:25:16.6862710Z + git -C drivers/Adreno740 rev-parse HEAD
+2026-12-25T07:25:16.6932230Z 712b83d4af7cbcac6b3f82f3da302720f91099c2
+2026-12-25T07:25:16.6933650Z + git -C drivers/AdrenoMetal rev-parse HEAD
+2026-12-25T07:25:16.6993520Z 68c292a533f10e10342b73b18da6a78baa68b244
+2026-12-25T07:25:16.6994500Z + git -C kits/AdrenoPM4 rev-parse HEAD
+2026-12-25T07:25:16.7048800Z 282606b528b2595bc4274ea7490b62b323f35a5f
+2026-12-25T07:25:16.7115860Z ##[group]Run set -x
+2026-12-25T07:25:16.7116100Z [36;1mset -x[0m
+2026-12-25T07:25:16.7116300Z [36;1mfor attempt in 1 2 3; do[0m
+2026-12-25T07:25:16.7116730Z [36;1m  if brew install llvm glslang shaderc spirv-tools bison flex ninja pkg-config; then break; fi[0m
+2026-12-25T07:25:16.7117220Z [36;1m  echo "::warning::brew install attempt $attempt failed; retrying"[0m
+2026-12-25T07:25:16.7117580Z [36;1m  brew update --quiet || true[0m
+2026-12-25T07:25:16.7117850Z [36;1m  sleep $((attempt * 10))[0m
+2026-12-25T07:25:16.7118030Z [36;1mdone[0m
+2026-12-25T07:25:16.7118260Z [36;1mecho "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"[0m
+2026-12-25T07:25:16.7118630Z [36;1mecho "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"[0m
+2026-12-25T07:25:16.7119000Z [36;1mecho "$(brew --prefix flex)/bin" >> "$GITHUB_PATH"[0m
+2026-12-25T07:25:16.7119280Z [36;1mmkdir -p UniXNU/.cache/mesa-tools/bin[0m
+2026-12-25T07:25:16.7119710Z [36;1mln -sf "$(brew --prefix bison)/bin/bison" UniXNU/.cache/mesa-tools/bin/bison[0m
+2026-12-25T07:25:16.7120220Z [36;1mUniXNU/.cache/mesa-tools/bin/bison --version | head -n 2[0m
+2026-12-25T07:25:16.7156720Z shell: /bin/bash -e {0}
+2026-12-25T07:25:16.7157050Z env:
+2026-12-25T07:25:16.7157240Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:16.7157440Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:16.7157790Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:16.7158120Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:16.7158570Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:16.7159120Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+2026-12-25T07:25:16.7159990Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:16.7160420Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:16.7160830Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:16.7161170Z ##[endgroup]
+2026-12-25T07:25:16.7546160Z + for attempt in 1 2 3
+2026-12-25T07:25:16.7546920Z + brew install llvm glslang shaderc spirv-tools bison flex ninja pkg-config
+2026-12-25T07:25:18.1245340Z [33mWarning:[0m ninja 1.13.2 is already installed and up-to-date.
+2026-12-25T07:25:18.1246120Z To reinstall 1.13.2, run:
+2026-12-25T07:25:18.1246550Z   brew reinstall ninja
+2026-12-25T07:25:18.1295570Z [33mWarning:[0m pkgconf 3.0.11 is already installed and up-to-date.
+2026-12-25T07:25:18.1302270Z To reinstall 3.0.11, run:
+2026-12-25T07:25:18.1302690Z   brew reinstall pkgconf
+2026-12-25T07:25:18.8512520Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-25T07:25:18.8561850Z ✔︎ Bottle Manifest llvm (23.1.7_1)
+2026-12-25T07:25:18.8562370Z ✔︎ Bottle Manifest glslang (16.7.0)
+2026-12-25T07:25:18.8562790Z ✔︎ Bottle Manifest shaderc (2026.5)
+2026-12-25T07:25:18.8566460Z ✔︎ Bottle Manifest spirv-tools (1.4.363.0)
+2026-12-25T07:25:18.8566880Z ✔︎ Bottle Manifest bison (3.8.2)
+2026-12-25T07:25:18.8567220Z ✔︎ Bottle Manifest flex (2.7.21)
+2026-12-25T07:25:18.9214940Z [34m==>[0m [1mWould install 6 formulae:[0m
+2026-12-25T07:25:18.9259470Z llvm         23.1.7_1   (456.2MB)
+2026-12-25T07:25:18.9259920Z glslang      16.7.0     (956.3KB)
+2026-12-25T07:25:18.9260300Z shaderc      2026.5     (8.2MB)
+2026-12-25T07:25:18.9260760Z spirv-tools  1.4.363.0  (2.5MB)
+2026-12-25T07:25:18.9261070Z bison        3.8.2      (1.1MB)
+2026-12-25T07:25:18.9261310Z flex         2.7.21     (506.6KB)
+2026-12-25T07:25:18.9262480Z [34m==>[0m [1mWould install 1 dependency for llvm:[0m
+2026-12-25T07:25:18.9262910Z z3 5.5.0
+2026-12-25T07:25:18.9313290Z [34m==>[0m [1mWould install 2 dependencies for glslang:[0m
+2026-12-25T07:25:18.9313880Z spirv-headers  1.4.363.0
+2026-12-25T07:25:18.9314190Z spirv-tools    1.4.363.0
+2026-12-25T07:25:19.0503280Z [32m==>[0m [1mFetching downloads for: [32mllvm[39m, [32mglslang[39m, [32mshaderc[39m, [32mspirv-tools[39m, [32mbison[39m and [32mflex[39m[0m
+2026-12-25T07:25:22.2107350Z ✔︎ Bottle glslang (16.7.0)
+2026-12-25T07:25:22.2206590Z ✔︎ Bottle Manifest z3 (5.5.0)
+2026-12-25T07:25:22.7945230Z ✔︎ Bottle bison (3.8.2)
+2026-12-25T07:25:22.8043300Z ✔︎ Bottle Manifest spirv-headers (1.4.363.0)
+2026-12-25T07:25:22.8454480Z ✔︎ Bottle spirv-tools (1.4.363.0)
+2026-12-25T07:25:22.8556240Z ✔︎ Bottle shaderc (2026.5)
+2026-12-25T07:25:22.8668940Z ✔︎ Bottle flex (2.7.21)
+2026-12-25T07:25:23.7918060Z ✔︎ Bottle spirv-headers (1.4.363.0)
+2026-12-25T07:25:24.4256880Z ✔︎ Bottle z3 (5.5.0)
+2026-12-25T07:25:33.0234670Z ✔︎ Bottle llvm (23.1.7_1)
+2026-12-25T07:25:33.0613350Z [32m==>[0m [1mInstalling llvm dependency: [32mz3[39m (5.5.0)[0m
+2026-12-25T07:25:33.0705800Z [34m==>[0m [1mPouring z3--5.5.0.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:34.6354900Z 🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.9MB
+2026-12-25T07:25:34.6359080Z [32m==>[0m [1mInstalling [32mllvm[39m[0m
+2026-12-25T07:25:34.6361360Z [34m==>[0m [1mPouring llvm--23.1.7_1.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:44.2678280Z 🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+2026-12-25T07:25:44.2779480Z [32m==>[0m [1mInstalling dependencies for glslang:[0m [32mspirv-headers[39m and [32mspirv-tools[39m[0m
+2026-12-25T07:25:44.2782160Z [32m==>[0m [1mInstalling glslang dependency: [32mspirv-headers[39m (1.4.363.0)[0m
+2026-12-25T07:25:44.2809940Z [34m==>[0m [1mPouring spirv-headers--1.4.363.0.all.bottle.tar.gz[0m
+2026-12-25T07:25:45.4307630Z 🍺  /opt/homebrew/Cellar/spirv-headers/1.4.363.0: 98 files, 3.8MB
+2026-12-25T07:25:45.4309680Z [32m==>[0m [1mInstalling glslang dependency: [32mspirv-tools[39m (1.4.363.0)[0m
+2026-12-25T07:25:45.4354940Z [34m==>[0m [1mPouring spirv-tools--1.4.363.0.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:46.7361840Z 🍺  /opt/homebrew/Cellar/spirv-tools/1.4.363.0: 52 files, 10.5MB
+2026-12-25T07:25:46.7363710Z [32m==>[0m [1mInstalling [32mglslang[39m[0m
+2026-12-25T07:25:46.7365300Z [34m==>[0m [1mPouring glslang--16.7.0.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:47.8035960Z 🍺  /opt/homebrew/Cellar/glslang/16.7.0: 36 files, 3.3MB
+2026-12-25T07:25:47.8050650Z [34m==>[0m [1mPouring shaderc--2026.5.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:48.9139910Z 🍺  /opt/homebrew/Cellar/shaderc/2026.5: 21 files, 31.4MB
+2026-12-25T07:25:48.9168620Z [34m==>[0m [1mPouring bison--3.8.2.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:49.4868900Z 🍺  /opt/homebrew/Cellar/bison/3.8.2: 100 files, 3.9MB
+2026-12-25T07:25:49.4959890Z [34m==>[0m [1mPouring flex--2.7.21.arm64_sequoia.bottle.tar.gz[0m
+2026-12-25T07:25:50.5635760Z 🍺  /opt/homebrew/Cellar/flex/2.7.21: 26 files, 1.9MB
+2026-12-25T07:25:50.5646050Z [32m==>[0m [1mCaveats[0m
+2026-12-25T07:25:50.5647360Z [34m==>[0m [1mllvm[0m
+2026-12-25T07:25:50.5648410Z CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+2026-12-25T07:25:50.5649590Z CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+2026-12-25T07:25:50.5650510Z 
+2026-12-25T07:25:50.5651340Z LLD and LLDB are now provided in separate formulae:
+2026-12-25T07:25:50.5652310Z   brew install lld
+2026-12-25T07:25:50.5653410Z   brew install lldb
+2026-12-25T07:25:50.5654320Z 
+2026-12-25T07:25:50.5655350Z Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+2026-12-25T07:25:50.5656790Z see https://github.com/llvm/llvm-project/pull/205370
+2026-12-25T07:25:50.5757470Z 
+2026-12-25T07:25:50.5810030Z Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+2026-12-25T07:25:50.5818190Z If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+2026-12-25T07:25:50.5821690Z SDK at ~/.config/clang.
+2026-12-25T07:25:50.5821990Z 
+2026-12-25T07:25:50.5822300Z To use the bundled libunwind please use the following LDFLAGS:
+2026-12-25T07:25:50.5823400Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+2026-12-25T07:25:50.5823710Z 
+2026-12-25T07:25:50.5824030Z To use the bundled libc++ please use the following LDFLAGS:
+2026-12-25T07:25:50.5831860Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+2026-12-25T07:25:50.5832530Z Features newer than system libc++ will require the following define to enable
+2026-12-25T07:25:50.5832980Z (support for this may be removed in a future major LLVM release):
+2026-12-25T07:25:50.5833370Z   CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+2026-12-25T07:25:50.5833580Z 
+2026-12-25T07:25:50.5833890Z NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+2026-12-25T07:25:50.5834210Z 
+2026-12-25T07:25:50.5834400Z llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+2026-12-25T07:25:50.5834900Z because macOS already provides this software and installing another version in
+2026-12-25T07:25:50.5835280Z parallel can cause all kinds of trouble.
+2026-12-25T07:25:50.5835490Z 
+2026-12-25T07:25:50.5835660Z If you need to have llvm first in your PATH, run:
+2026-12-25T07:25:50.5836080Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+2026-12-25T07:25:50.5836420Z 
+2026-12-25T07:25:50.5836570Z For compilers to find llvm you may need to set:
+2026-12-25T07:25:50.5836930Z   export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+2026-12-25T07:25:50.5837270Z   export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+2026-12-25T07:25:50.5837480Z 
+2026-12-25T07:25:50.5837610Z For cmake to find llvm you may need to set:
+2026-12-25T07:25:50.5837930Z   export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+2026-12-25T07:25:50.5838400Z [34m==>[0m [1mbison[0m
+2026-12-25T07:25:50.5838710Z bison is keg-only, which means it was not symlinked into /opt/homebrew,
+2026-12-25T07:25:50.5839220Z because macOS already provides this software and installing another version in
+2026-12-25T07:25:50.5840010Z parallel can cause all kinds of trouble.
+2026-12-25T07:25:50.5840220Z 
+2026-12-25T07:25:50.5840360Z If you need to have bison first in your PATH, run:
+2026-12-25T07:25:50.5840850Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/bison/bin:\$PATH >> /Users/runner/.bash_profile
+2026-12-25T07:25:50.5841130Z 
+2026-12-25T07:25:50.5841280Z For compilers to find bison you may need to set:
+2026-12-25T07:25:50.5841650Z   export LDFLAGS=-L/opt/homebrew/opt/bison/lib
+2026-12-25T07:25:50.5841970Z [34m==>[0m [1mflex[0m
+2026-12-25T07:25:50.5842330Z flex is keg-only, which means it was not symlinked into /opt/homebrew,
+2026-12-25T07:25:50.5842760Z because macOS already provides this software and installing another version in
+2026-12-25T07:25:50.5843180Z parallel can cause all kinds of trouble.
+2026-12-25T07:25:50.5843370Z 
+2026-12-25T07:25:50.5843510Z If you need to have flex first in your PATH, run:
+2026-12-25T07:25:50.5843910Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/flex/bin:\$PATH >> /Users/runner/.bash_profile
+2026-12-25T07:25:50.5844250Z 
+2026-12-25T07:25:50.5844390Z For compilers to find flex you may need to set:
+2026-12-25T07:25:50.5844710Z   export LDFLAGS=-L/opt/homebrew/opt/flex/lib
+2026-12-25T07:25:50.5845060Z   export CPPFLAGS=-I/opt/homebrew/opt/flex/include
+2026-12-25T07:25:50.5845320Z 
+2026-12-25T07:25:50.5845400Z For pkgconf to find flex you may need to set:
+2026-12-25T07:25:50.5845810Z   export PKG_CONFIG_PATH=/opt/homebrew/opt/flex/lib/pkgconfig
+2026-12-25T07:25:50.5897930Z + break
+2026-12-25T07:25:50.5902750Z ++ brew --prefix llvm
+2026-12-25T07:25:50.6141100Z + echo /opt/homebrew/opt/llvm/bin
+2026-12-25T07:25:50.6147170Z ++ brew --prefix bison
+2026-12-25T07:25:50.6301790Z + echo /opt/homebrew/opt/bison/bin
+2026-12-25T07:25:50.6309230Z ++ brew --prefix flex
+2026-12-25T07:25:50.6464440Z + echo /opt/homebrew/opt/flex/bin
+2026-12-25T07:25:50.6466360Z + mkdir -p UniXNU/.cache/mesa-tools/bin
+2026-12-25T07:25:50.6498900Z ++ brew --prefix bison
+2026-12-25T07:25:50.6667370Z + ln -sf /opt/homebrew/opt/bison/bin/bison UniXNU/.cache/mesa-tools/bin/bison
+2026-12-25T07:25:50.6703230Z + head -n 2
+2026-12-25T07:25:50.6705160Z + UniXNU/.cache/mesa-tools/bin/bison --version
+2026-12-25T07:25:50.6762260Z bison (GNU Bison) 3.8.2
+2026-12-25T07:25:50.6764120Z Written by Robert Corbett and Richard Stallman.
+2026-12-25T07:25:50.6928920Z ##[group]Run set -x
+2026-12-25T07:25:50.6929280Z [36;1mset -x[0m
+2026-12-25T07:25:50.6929550Z [36;1mif ! command -v rustup >/dev/null 2>&1; then[0m
+2026-12-25T07:25:50.6931520Z [36;1m  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.98.0 --profile minimal --component rust-src[0m
+2026-12-25T07:25:50.6932170Z [36;1melse[0m
+2026-12-25T07:25:50.6932320Z [36;1m  rustup self update || true[0m
+2026-12-25T07:25:50.6932630Z [36;1m  rustup toolchain install 1.98.0 --profile minimal --component rust-src[0m
+2026-12-25T07:25:50.6933000Z [36;1mfi[0m
+2026-12-25T07:25:50.6933250Z [36;1mif [ -d "$HOME/.cargo/bin" ]; then[0m
+2026-12-25T07:25:50.6933620Z [36;1m  echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"[0m
+2026-12-25T07:25:50.6933950Z [36;1m  export PATH="$HOME/.cargo/bin:$PATH"[0m
+2026-12-25T07:25:50.6934150Z [36;1mfi[0m
+2026-12-25T07:25:50.6934640Z [36;1mif command -v brew >/dev/null 2>&1 && brew --prefix rustup >/dev/null 2>&1; then[0m
+2026-12-25T07:25:50.6935080Z [36;1m  RUSTUP_BIN="$(brew --prefix rustup)/bin"[0m
+2026-12-25T07:25:50.6935480Z [36;1m  echo "$RUSTUP_BIN" >> "$GITHUB_PATH"[0m
+2026-12-25T07:25:50.6935800Z [36;1m  export PATH="$RUSTUP_BIN:$PATH"[0m
+2026-12-25T07:25:50.6936140Z [36;1mfi[0m
+2026-12-25T07:25:50.6936360Z [36;1mwhich rustup cargo rustc[0m
+2026-12-25T07:25:50.6936680Z [36;1mcargo +1.98.0 --version[0m
+2026-12-25T07:25:50.6936930Z [36;1mrustc +1.98.0 --version[0m
+2026-12-25T07:25:50.6937390Z [36;1mwhich llvm-as llvm-objcopy glslc spirv-val glslangValidator ninja pkg-config python3[0m
+2026-12-25T07:25:50.6937920Z [36;1mpython3 --version[0m
+2026-12-25T07:25:50.7018560Z shell: /bin/bash -e {0}
+2026-12-25T07:25:50.7018850Z env:
+2026-12-25T07:25:50.7019010Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:50.7019390Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:50.7019660Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:50.7020090Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:50.7020560Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:50.7021090Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+2026-12-25T07:25:50.7021650Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:50.7022080Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:50.7022550Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:50.7022910Z ##[endgroup]
+2026-12-25T07:25:50.7667000Z + command -v rustup
+2026-12-25T07:25:50.7667790Z + rustup self update
+2026-12-25T07:25:50.8270910Z error: self-update is disabled for this build of rustup
+2026-12-25T07:25:50.8271570Z error: you should probably use your system package manager to update rustup
+2026-12-25T07:25:50.8291840Z + true
+2026-12-25T07:25:50.8295240Z + rustup toolchain install 1.98.0 --profile minimal --component rust-src
+2026-12-25T07:25:50.8461190Z info: syncing channel updates for 1.98.0-aarch64-apple-darwin
+2026-12-25T07:25:50.9922650Z info: latest update on 2026-08-20 for version 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-25T07:25:50.9927970Z info: downloading 4 components
+2026-12-25T07:25:57.4881540Z 
+2026-12-25T07:25:57.5239260Z   1.98.0-aarch64-apple-darwin installed - rustc 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-25T07:25:57.5239790Z info: self-update is disabled for this build of rustup
+2026-12-25T07:25:57.5240290Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-25T07:25:57.5240630Z 
+2026-12-25T07:25:57.5283340Z + '[' -d /Users/runner/.cargo/bin ']'
+2026-12-25T07:25:57.5284230Z + command -v brew
+2026-12-25T07:25:57.5285990Z + brew --prefix rustup
+2026-12-25T07:25:57.5467440Z ++ brew --prefix rustup
+2026-12-25T07:25:57.5643030Z + RUSTUP_BIN=/opt/homebrew/opt/rustup/bin
+2026-12-25T07:25:57.5643650Z + echo /opt/homebrew/opt/rustup/bin
+2026-12-25T07:25:57.5647040Z + export PATH=/opt/homebrew/opt/rustup/bin:/opt/homebrew/opt/flex/bin:/opt/homebrew/opt/bison/bin:/opt/homebrew/opt/llvm/bin:/Users/runner/hostedtoolcache/Python/3.13.17/arm64/bin:/Users/runner/hostedtoolcache/Python/3.13.17/arm64:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.3.0/bin:/opt/homebrew/opt/ruby@3.3/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+2026-12-25T07:25:57.5656000Z + PATH=/opt/homebrew/opt/rustup/bin:/opt/homebrew/opt/flex/bin:/opt/homebrew/opt/bison/bin:/opt/homebrew/opt/llvm/bin:/Users/runner/hostedtoolcache/Python/3.13.17/arm64/bin:/Users/runner/hostedtoolcache/Python/3.13.17/arm64:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.3.0/bin:/opt/homebrew/opt/ruby@3.3/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+2026-12-25T07:25:57.5658720Z + which rustup cargo rustc
+2026-12-25T07:25:57.5690740Z /opt/homebrew/opt/rustup/bin/rustup
+2026-12-25T07:25:57.5691010Z + cargo +1.98.0 --version
+2026-12-25T07:25:57.5691970Z /opt/homebrew/opt/rustup/bin/cargo
+2026-12-25T07:25:57.5692280Z /opt/homebrew/opt/rustup/bin/rustc
+2026-12-25T07:25:57.6191190Z cargo 1.98.0 (797e8a9bc 2026-08-05)
+2026-12-25T07:25:57.6198990Z + rustc +1.98.0 --version
+2026-12-25T07:25:57.6451230Z rustc 1.98.0 (88d9e12ae 2026-08-18)
+2026-12-25T07:25:57.6456390Z + which llvm-as llvm-objcopy glslc spirv-val glslangValidator ninja pkg-config python3
+2026-12-25T07:25:57.6481780Z /opt/homebrew/opt/llvm/bin/llvm-as
+2026-12-25T07:25:57.6482090Z /opt/homebrew/opt/llvm/bin/llvm-objcopy
+2026-12-25T07:25:57.6482720Z + python3 --version
+2026-12-25T07:25:57.6482940Z /opt/homebrew/bin/glslc
+2026-12-25T07:25:57.6483320Z /opt/homebrew/bin/spirv-val
+2026-12-25T07:25:57.6483620Z /opt/homebrew/bin/glslangValidator
+2026-12-25T07:25:57.6484010Z /opt/homebrew/bin/ninja
+2026-12-25T07:25:57.6484290Z /opt/homebrew/bin/pkg-config
+2026-12-25T07:25:57.6484730Z /Users/runner/hostedtoolcache/Python/3.13.17/arm64/bin/python3
+2026-12-25T07:25:57.7562600Z Python 3.13.17
+2026-12-25T07:25:57.7640780Z ##[group]Run actions/cache@v4
+2026-12-25T07:25:57.7640990Z with:
+2026-12-25T07:25:57.7641220Z   path: UniXNU/.cache/mesa-venv
+~/.cargo/registry
+~/.cargo/git
+
+2026-12-25T07:25:57.7641750Z   key: macos27-gpu-addon-v2-ARM64-0251c95b021d5bc023f388b63a5d9549106a6e99-68c292a533f10e10342b73b18da6a78baa68b244
+2026-12-25T07:25:57.7642230Z   enableCrossOsArchive: false
+2026-12-25T07:25:57.7642430Z   fail-on-cache-miss: false
+2026-12-25T07:25:57.7642620Z   lookup-only: false
+2026-12-25T07:25:57.7642780Z   save-always: false
+2026-12-25T07:25:57.7642950Z env:
+2026-12-25T07:25:57.7643110Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:57.7643310Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:57.7643600Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:57.7643840Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:57.7644210Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:57.7644690Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+2026-12-25T07:25:57.7645120Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:57.7645510Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:57.7645870Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:57.7646170Z ##[endgroup]
+2026-12-25T07:25:58.0702100Z (node:2375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T07:25:58.0702800Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T07:25:58.1358090Z Cache not found for input keys: macos27-gpu-addon-v2-ARM64-0251c95b021d5bc023f388b63a5d9549106a6e99-68c292a533f10e10342b73b18da6a78baa68b244
+2026-12-25T07:25:58.1412280Z ##[group]Run python3 - <<'PY'
+2026-12-25T07:25:58.1412580Z [36;1mpython3 - <<'PY'[0m
+2026-12-25T07:25:58.1412800Z [36;1mimport difflib[0m
+2026-12-25T07:25:58.1413060Z [36;1mimport importlib.util[0m
+2026-12-25T07:25:58.1413250Z [36;1mimport json[0m
+2026-12-25T07:25:58.1413430Z [36;1mfrom pathlib import Path[0m
+2026-12-25T07:25:58.1413620Z [36;1mimport shutil[0m
+2026-12-25T07:25:58.1413800Z [36;1mimport subprocess[0m
+2026-12-25T07:25:58.1413970Z [36;1mimport sys[0m
+2026-12-25T07:25:58.1414120Z [36;1m[0m
+2026-12-25T07:25:58.1414270Z [36;1msys.path.insert(0, 'scripts')[0m
+2026-12-25T07:25:58.1414550Z [36;1mfrom mesa_patch_identity import validate_recorded_patches[0m
+2026-12-25T07:25:58.1414810Z [36;1m[0m
+2026-12-25T07:25:58.1415220Z [36;1mspec = importlib.util.spec_from_file_location('build_boot_runtime', 'scripts/build-boot-runtime.py')[0m
+2026-12-25T07:25:58.1415700Z [36;1mbbr = importlib.util.module_from_spec(spec)[0m
+2026-12-25T07:25:58.1416010Z [36;1mspec.loader.exec_module(bbr)[0m
+2026-12-25T07:25:58.1416220Z [36;1m[0m
+2026-12-25T07:25:58.1416450Z [36;1minputs_path = Path('scripts/data/adreno-compiler-inputs.json')[0m
+2026-12-25T07:25:58.1417050Z [36;1mpins = json.loads(inputs_path.read_text())[0m
+2026-12-25T07:25:58.1417370Z [36;1mmesa = Path('.cache/mesa-work')[0m
+2026-12-25T07:25:58.1417590Z [36;1mif mesa.exists():[0m
+2026-12-25T07:25:58.1417780Z [36;1m    shutil.rmtree(mesa)[0m
+2026-12-25T07:25:58.1418020Z [36;1mbbr.checkout(mesa, pins['mesa'])[0m
+2026-12-25T07:25:58.1418260Z [36;1mfor patch in pins['patches']:[0m
+2026-12-25T07:25:58.1418630Z [36;1m    subprocess.run(['git', '-C', str(mesa), 'apply', str(Path(patch).resolve())], check=True)[0m
+2026-12-25T07:25:58.1419070Z [36;1m[0m
+2026-12-25T07:25:58.1419350Z [36;1mfd_dev = (mesa / 'src/freedreno/common/freedreno_devices.py').read_text()[0m
+2026-12-25T07:25:58.1419680Z [36;1mif '0x43030b00' not in fd_dev.lower():[0m
+2026-12-25T07:25:58.1420070Z [36;1m    raise SystemExit('0x43030b00 (Adreno 732) absent from pinned Mesa freedreno_devices.py!')[0m
+2026-12-25T07:25:58.1420490Z [36;1mprint('Verified 0x43030b00 present in freedreno_devices.py')[0m
+2026-12-25T07:25:58.1420750Z [36;1m[0m
+2026-12-25T07:25:58.1420960Z [36;1mrel = 'src/freedreno/vulkan/tu_knl_darwin.cc'[0m
+2026-12-25T07:25:58.1421190Z [36;1mtarget = mesa / rel[0m
+2026-12-25T07:25:58.1421390Z [36;1mold = target.read_text()[0m
+2026-12-25T07:25:58.1421690Z [36;1manchor = '   if (info->chip_id == 0x43050a01)\n      device->dev_id.gpu_id = 740;\n'[0m
+2026-12-25T07:25:58.1422110Z [36;1massert anchor in old, f'{rel} anchor not found after applying recorded patches'[0m
+2026-12-25T07:25:58.1422430Z [36;1mreplacement = ([0m
+2026-12-25T07:25:58.1422620Z [36;1m    '   if (info->chip_id == 0x43050a01)\n'[0m
+2026-12-25T07:25:58.1422870Z [36;1m    '      device->dev_id.gpu_id = 740;\n'[0m
+2026-12-25T07:25:58.1423150Z [36;1m    '   else if (info->chip_id == 0x43030b00)\n'[0m
+2026-12-25T07:25:58.1423400Z [36;1m    '      device->dev_id.gpu_id = 735;\n'[0m
+2026-12-25T07:25:58.1423610Z [36;1m)[0m
+2026-12-25T07:25:58.1423780Z [36;1mnew = old.replace(anchor, replacement, 1)[0m
+2026-12-25T07:25:58.1424060Z [36;1mdiff_lines = list(difflib.unified_diff([0m
+2026-12-25T07:25:58.1424300Z [36;1m    old.splitlines(keepends=True),[0m
+2026-12-25T07:25:58.1424520Z [36;1m    new.splitlines(keepends=True),[0m
+2026-12-25T07:25:58.1424730Z [36;1m    fromfile='a/' + rel,[0m
+2026-12-25T07:25:58.1424910Z [36;1m    tofile='b/' + rel,[0m
+2026-12-25T07:25:58.1425090Z [36;1m    n=3,[0m
+2026-12-25T07:25:58.1425260Z [36;1m))[0m
+2026-12-25T07:25:58.1425470Z [36;1mpatch_rel = 'patches/mesa/turnip-uke-a732-chip-id.patch'[0m
+2026-12-25T07:25:58.1425740Z [36;1mpatch_file = Path(patch_rel)[0m
+2026-12-25T07:25:58.1426040Z [36;1mpatch_file.write_text(f'diff --git a/{rel} b/{rel}\n' + ''.join(diff_lines))[0m
+2026-12-25T07:25:58.1426640Z [36;1msubprocess.run(['git', '-C', str(mesa), 'apply', str(patch_file.resolve())], check=True)[0m
+2026-12-25T07:25:58.1426990Z [36;1m[0m
+2026-12-25T07:25:58.1427140Z [36;1mpins['patches'].append(patch_rel)[0m
+2026-12-25T07:25:58.1427420Z [36;1minputs_path.write_text(json.dumps(pins, indent=2) + '\n')[0m
+2026-12-25T07:25:58.1427790Z [36;1mvalidate_recorded_patches(Path('.').resolve(), mesa.resolve(), pins)[0m
+2026-12-25T07:25:58.1428110Z [36;1mprint('Recorded and validated', patch_rel)[0m
+2026-12-25T07:25:58.1428330Z [36;1mPY[0m
+2026-12-25T07:25:58.1473410Z shell: /bin/bash -e {0}
+2026-12-25T07:25:58.1473590Z env:
+2026-12-25T07:25:58.1473800Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:25:58.1474070Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:25:58.1474280Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:25:58.1474520Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:25:58.1474870Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:58.1475260Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+2026-12-25T07:25:58.1475650Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:58.1475990Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:58.1476510Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:25:58.1476760Z ##[endgroup]
+2026-12-25T07:26:08.2250360Z From https://chromium.googlesource.com/external/gitlab.freedesktop.org/mesa/mesa
+2026-12-25T07:26:08.2252200Z  * branch            85fda3b36405bcaea8bffc64aa4f2651dc90770d -> FETCH_HEAD
+2026-12-25T07:26:10.1310020Z HEAD is now at 85fda3b freedreno/qrisc: Refactor section disassembly
+2026-12-25T07:26:11.4700110Z Verified 0x43030b00 present in freedreno_devices.py
+2026-12-25T07:26:11.4701520Z Recorded and validated patches/mesa/turnip-uke-a732-chip-id.patch
+2026-12-25T07:26:11.4848810Z ##[group]Run set -x
+2026-12-25T07:26:11.4849400Z [36;1mset -x[0m
+2026-12-25T07:26:11.4849940Z [36;1m# Mesa's meson header probe misses dlfcn.h with the arm64e macos27 target; disk_cache.h needs it.[0m
+2026-12-25T07:26:11.4850440Z [36;1mpython3 - <<'PY'[0m
+2026-12-25T07:26:11.4850800Z [36;1mfrom pathlib import Path[0m
+2026-12-25T07:26:11.4851100Z [36;1mp = Path('scripts/build-turnip-darwin.py')[0m
+2026-12-25T07:26:11.4865770Z [36;1ms = p.read_text()[0m
+2026-12-25T07:26:11.4866040Z [36;1mold = "'-fstack-protector-strong']"[0m
+2026-12-25T07:26:11.4866300Z [36;1massert old in s[0m
+2026-12-25T07:26:11.4866840Z [36;1mp.write_text(s.replace(old, "'-fstack-protector-strong', '-DHAVE_DLFCN_H=1', '-D_DARWIN_C_SOURCE=1']", 1))[0m
+2026-12-25T07:26:11.4867300Z [36;1mPY[0m
+2026-12-25T07:26:11.4867530Z [36;1mpython3 - <<'PY'[0m
+2026-12-25T07:26:11.4867820Z [36;1mimport importlib.util[0m
+2026-12-25T07:26:11.4868070Z [36;1mimport json[0m
+2026-12-25T07:26:11.4868280Z [36;1mimport os[0m
+2026-12-25T07:26:11.4868460Z [36;1mfrom pathlib import Path[0m
+2026-12-25T07:26:11.4868650Z [36;1mimport plistlib[0m
+2026-12-25T07:26:11.4868850Z [36;1mimport shutil[0m
+2026-12-25T07:26:11.4869010Z [36;1mimport subprocess[0m
+2026-12-25T07:26:11.4869180Z [36;1mimport tempfile[0m
+2026-12-25T07:26:11.4869400Z [36;1m[0m
+2026-12-25T07:26:11.4869950Z [36;1mspec = importlib.util.spec_from_file_location('build_boot_runtime', 'scripts/build-boot-runtime.py')[0m
+2026-12-25T07:26:11.4870500Z [36;1mbbr = importlib.util.module_from_spec(spec)[0m
+2026-12-25T07:26:11.4870830Z [36;1mspec.loader.exec_module(bbr)[0m
+2026-12-25T07:26:11.4871100Z [36;1m[0m
+2026-12-25T07:26:11.4871270Z [36;1mout_dir = Path('build/addon-out').resolve()[0m
+2026-12-25T07:26:11.4871500Z [36;1mif out_dir.exists():[0m
+2026-12-25T07:26:11.4871680Z [36;1m    shutil.rmtree(out_dir)[0m
+2026-12-25T07:26:11.4871880Z [36;1mout_dir.mkdir(parents=True)[0m
+2026-12-25T07:26:11.4872060Z [36;1m[0m
+2026-12-25T07:26:11.4872270Z [36;1mplugin = bbr.build_plugin('macos27')[0m
+2026-12-25T07:26:11.4872580Z [36;1mbase_addon = out_dir / 'gpuaddon-base.bin'[0m
+2026-12-25T07:26:11.4872950Z [36;1menv = dict(os.environ, ADRENO_PLUGIN_DIR=str(plugin))[0m
+2026-12-25T07:26:11.4873250Z [36;1msubprocess.run([0m
+2026-12-25T07:26:11.4873640Z [36;1m    ['python3', 'scripts/make-gpu-addon.py', '--publish', '--no-daemon', '--prefix', 'GPUBundles', str(base_addon)],[0m
+2026-12-25T07:26:11.4874130Z [36;1m    env=env,[0m
+2026-12-25T07:26:11.4874340Z [36;1m    check=True,[0m
+2026-12-25T07:26:11.4874590Z [36;1m)[0m
+2026-12-25T07:26:11.4874810Z [36;1m[0m
+2026-12-25T07:26:11.4875140Z [36;1mwith tempfile.TemporaryDirectory(prefix='addon-work-', dir='build') as td:[0m
+2026-12-25T07:26:11.4875500Z [36;1m    work = Path(td)[0m
+2026-12-25T07:26:11.4875820Z [36;1m    shimmed = bbr.build_boot_shims(work, base_addon)[0m
+2026-12-25T07:26:11.4876160Z [36;1m[0m
+2026-12-25T07:26:11.4876350Z [36;1m    absent = work / 'absent'[0m
+2026-12-25T07:26:11.4876640Z [36;1m    bbr.script('absent-service/build.py', absent, 'macos27')[0m
+2026-12-25T07:26:11.4877030Z [36;1m    with_absent = work / 'addon-absent.bin'[0m
+2026-12-25T07:26:11.4877540Z [36;1m    bbr.script('addon-add-dir.py', shimmed, with_absent, 'bin', absent / 'bin')[0m
+2026-12-25T07:26:11.4877910Z [36;1m[0m
+2026-12-25T07:26:11.4878160Z [36;1m    tmpl = work / 'user-template'[0m
+2026-12-25T07:26:11.4881030Z [36;1m    tmpl.mkdir()[0m
+2026-12-25T07:26:11.4881310Z [36;1m    (tmpl / '.skipbuddy').write_bytes(b'\n')[0m
+2026-12-25T07:26:11.4881540Z [36;1m[0m
+2026-12-25T07:26:11.4881700Z [36;1m    jobs = work / 'desktop-jobs'[0m
+2026-12-25T07:26:11.4881960Z [36;1m    jobs.mkdir()[0m
+2026-12-25T07:26:11.4882120Z [36;1m    command = ([0m
+2026-12-25T07:26:11.4882370Z [36;1m        "source='/Library/GPUBundles/Shader Cache.app'; "[0m
+2026-12-25T07:26:11.4882820Z [36;1m        '[ -d "$source" ] || source=\'/private/var/ngpu/Applications/Shader Cache.app\'; '[0m
+2026-12-25T07:26:11.4883540Z [36;1m        "destination='/Applications/Shader Cache.app'; "[0m
+2026-12-25T07:26:11.4883900Z [36;1m        '[ -d "$source" ] || exit 0; /bin/mkdir -p /Applications; '[0m
+2026-12-25T07:26:11.4884290Z [36;1m        'if [ -L "$destination" ] || [ ! -e "$destination" ]; then '[0m
+2026-12-25T07:26:11.4884670Z [36;1m        '/bin/ln -sfn "$source" "$destination"; fi'[0m
+2026-12-25T07:26:11.4884930Z [36;1m    )[0m
+2026-12-25T07:26:11.4885230Z [36;1m    (jobs / 'org.unixnu.shader-cache.install.plist').write_bytes([0m
+2026-12-25T07:26:11.4885530Z [36;1m        plistlib.dumps([0m
+2026-12-25T07:26:11.4886030Z [36;1m            dict(Label='org.unixnu.shader-cache.install', RunAtLoad=True, ProgramArguments=['/bin/sh', '-c', command]),[0m
+2026-12-25T07:26:11.4886600Z [36;1m            fmt=plistlib.FMT_XML,[0m
+2026-12-25T07:26:11.4886910Z [36;1m        )[0m
+2026-12-25T07:26:11.4887120Z [36;1m    )[0m
+2026-12-25T07:26:11.4887530Z [36;1m    (jobs / 'org.unixnu.icon-cache.generation.plist').write_bytes([0m
+2026-12-25T07:26:11.4888020Z [36;1m        plistlib.dumps(bbr.icon_cache_job(), fmt=plistlib.FMT_XML)[0m
+2026-12-25T07:26:11.4888350Z [36;1m    )[0m
+2026-12-25T07:26:11.4888650Z [36;1m[0m
+2026-12-25T07:26:11.4888860Z [36;1m    manual = work / 'desktop-share'[0m
+2026-12-25T07:26:11.4889210Z [36;1m    manual.mkdir()[0m
+2026-12-25T07:26:11.4889490Z [36;1m    (manual / 'manual-session').write_text('1\n')[0m
+2026-12-25T07:26:11.4889890Z [36;1m[0m
+2026-12-25T07:26:11.4890180Z [36;1m    final_addon = out_dir / 'gpuaddon-macos27.bin'[0m
+2026-12-25T07:26:11.4890550Z [36;1m    bbr.script([0m
+2026-12-25T07:26:11.4890840Z [36;1m        'addon-add-dir.py',[0m
+2026-12-25T07:26:11.4891190Z [36;1m        with_absent,[0m
+2026-12-25T07:26:11.4891420Z [36;1m        final_addon,[0m
+2026-12-25T07:26:11.4891730Z [36;1m        'Library/User Template/Non_localized',[0m
+2026-12-25T07:26:11.4892040Z [36;1m        tmpl,[0m
+2026-12-25T07:26:11.4892240Z [36;1m        'Library/LaunchDaemons',[0m
+2026-12-25T07:26:11.4892580Z [36;1m        jobs,[0m
+2026-12-25T07:26:11.4892840Z [36;1m        'test/share',[0m
+2026-12-25T07:26:11.4893140Z [36;1m        manual,[0m
+2026-12-25T07:26:11.4893340Z [36;1m    )[0m
+2026-12-25T07:26:11.4893690Z [36;1m    hashes = bbr.addon_hashes(final_addon, work / 'verify')[0m
+2026-12-25T07:26:11.4894010Z [36;1m[0m
+2026-12-25T07:26:11.4894420Z [36;1m(out_dir / 'cdhashes.json').write_text(json.dumps(dict(cdhashes=hashes), indent=2) + '\n')[0m
+2026-12-25T07:26:11.4894930Z [36;1mshutil.copy2(plugin / 'trust.json', out_dir / 'trust.json')[0m
+2026-12-25T07:26:11.4895350Z [36;1mprint('CDHashes:', hashes)[0m
+2026-12-25T07:26:11.4895810Z [36;1mprint('Output:', sorted(p.name for p in out_dir.iterdir()))[0m
+2026-12-25T07:26:11.4896120Z [36;1mPY[0m
+2026-12-25T07:26:11.4939050Z shell: /bin/bash -e {0}
+2026-12-25T07:26:11.4939330Z env:
+2026-12-25T07:26:11.4939620Z   HOMEBREW_NO_AUTO_UPDATE: 1
+2026-12-25T07:26:11.4939880Z   HOMEBREW_NO_INSTALL_CLEANUP: 1
+2026-12-25T07:26:11.4940260Z   HOMEBREW_NO_ENV_HINTS: 1
+2026-12-25T07:26:11.4940600Z   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+2026-12-25T07:26:11.4941080Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:26:11.4941600Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.13.17/arm64/lib/pkgconfig
+2026-12-25T07:26:11.4942060Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:26:11.4942920Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:26:11.4943280Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.13.17/arm64
+2026-12-25T07:26:11.4943700Z ##[endgroup]
+2026-12-25T07:26:11.5304180Z + python3 -
+2026-12-25T07:26:11.5744200Z + python3 -
+2026-12-25T07:26:26.4001300Z From https://github.com/UniXNU/metal2vulkan
+2026-12-25T07:26:26.4004460Z  * branch            87a869f7fc4b73265d4812c40d8cccb6a83c7b17 -> FETCH_HEAD
+2026-12-25T07:26:27.7951180Z HEAD is now at 87a869f translator: Restore entry-return floor tail guard across shader stages
+2026-12-25T07:26:27.9044790Z error: patch failed: crates/metal2vulkan-runtime/src/counters.rs:869
+2026-12-25T07:26:27.9051050Z error: crates/metal2vulkan-runtime/src/counters.rs: patch does not apply
+2026-12-25T07:26:27.9060560Z error: patch failed: crates/metal2vulkan-runtime/src/over.rs:524
+2026-12-25T07:26:27.9062600Z error: crates/metal2vulkan-runtime/src/over.rs: patch does not apply
+2026-12-25T07:26:27.9141600Z Traceback (most recent call last):
+2026-12-25T07:26:27.9175170Z   File "/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/scripts/build-adreno-metal-bridge.py", line 66, in <module>
+2026-12-25T07:26:27.9176490Z     states = [git_tree(*[['apply', '--cached', str(patch)] for patch in PATCHES[:count]]) for count in range(len(PATCHES) + 1)]
+2026-12-25T07:26:27.9177020Z               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T07:26:27.9179110Z   File "/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/scripts/build-adreno-metal-bridge.py", line 59, in git_tree
+2026-12-25T07:26:27.9181040Z     subprocess.run(['git', '-C', str(SOURCE)] + step, env=env, check=True)
+2026-12-25T07:26:27.9182460Z     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T07:26:27.9187320Z   File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+2026-12-25T07:26:27.9187910Z     raise CalledProcessError(retcode, process.args,
+2026-12-25T07:26:27.9189890Z                              output=stdout, stderr=stderr)
+2026-12-25T07:26:27.9191280Z subprocess.CalledProcessError: Command '['git', '-C', '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.cache/gpu-reference/metal2vulkan', 'apply', '--cached', '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/drivers/AdrenoMetal/bridge/patches/0001-runtime-phase1-observation.patch']' returned non-zero exit status 1.
+2026-12-25T07:26:27.9265660Z Traceback (most recent call last):
+2026-12-25T07:26:27.9284950Z   File "<stdin>", line 19, in <module>
+2026-12-25T07:26:27.9285930Z   File "/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/scripts/build-boot-runtime.py", line 105, in build_plugin
+2026-12-25T07:26:27.9286750Z     script('build-adreno-metal-bridge.py', '--target', target, '--manifest-only')
+2026-12-25T07:26:27.9287230Z     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T07:26:27.9288170Z   File "/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/scripts/build-boot-runtime.py", line 32, in script
+2026-12-25T07:26:27.9288850Z     run(sys.executable, ROOT / 'scripts' / name, *args, **kwargs)
+2026-12-25T07:26:27.9289280Z     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T07:26:27.9289930Z   File "/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/scripts/build-boot-runtime.py", line 28, in run
+2026-12-25T07:26:27.9290500Z     subprocess.run([str(part) for part in command], check=True, **kwargs)
+2026-12-25T07:26:27.9290920Z     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T07:26:27.9291430Z   File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+2026-12-25T07:26:27.9292050Z     raise CalledProcessError(retcode, process.args,
+2026-12-25T07:26:27.9292470Z                              output=stdout, stderr=stderr)
+2026-12-25T07:26:27.9299000Z subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', '/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/scripts/build-adreno-metal-bridge.py', '--target', 'macos27', '--manifest-only']' returned non-zero exit status 1.
+2026-12-25T07:26:27.9380950Z ##[error]Process completed with exit code 1.
+2026-12-25T07:26:27.9540240Z Post job cleanup.
+2026-12-25T07:26:28.0998220Z [command]/opt/homebrew/bin/git version
+2026-12-25T07:26:28.1057820Z git version 2.56.1
+2026-12-25T07:26:28.1076790Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/20951663-1cba-4c19-a373-d06f62efa6cb/.gitconfig'
+2026-12-25T07:26:28.1083710Z Temporarily overriding HOME='/Users/runner/work/_temp/20951663-1cba-4c19-a373-d06f62efa6cb' before making global git config changes
+2026-12-25T07:26:28.1084310Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T07:26:28.1086410Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU
+2026-12-25T07:26:28.1162610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T07:26:28.1218540Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T07:26:28.2120980Z Entering 'drivers/Adreno740'
+2026-12-25T07:26:28.2302410Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:26:28.2495120Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:26:28.2684870Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:26:28.2863700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T07:26:28.2906180Z http.https://github.com/.extraheader
+2026-12-25T07:26:28.2915490Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T07:26:28.2991950Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T07:26:28.3660190Z Entering 'drivers/Adreno740'
+2026-12-25T07:26:28.3819810Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:26:28.3974440Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:26:28.4266790Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:26:28.4482580Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:26:28.4546960Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T07:26:28.5200820Z Entering 'drivers/Adreno740'
+2026-12-25T07:26:28.5403920Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/Adreno740/config	remote.origin.url
+2026-12-25T07:26:28.5503440Z Entering 'drivers/AdrenoMetal'
+2026-12-25T07:26:28.5705420Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AdrenoMetal/config	remote.origin.url
+2026-12-25T07:26:28.5807350Z Entering 'drivers/GopFramebuffer'
+2026-12-25T07:26:28.6012140Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/GopFramebuffer/config	remote.origin.url
+2026-12-25T07:26:28.6113420Z Entering 'kits/AdrenoPM4'
+2026-12-25T07:26:28.6273530Z file:/Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoPM4/config	remote.origin.url
+2026-12-25T07:26:28.6339170Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/Adreno740/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:26:28.6399050Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/AdrenoMetal/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:26:28.6534630Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/drivers/GopFramebuffer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:26:28.6577070Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/uke-macos-build/uke-macos-build/UniXNU/.git/modules/kits/AdrenoPM4/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T07:26:28.6790550Z Cleaning up orphan processes
+2026-12-25T07:26:29.8595680Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
