@@ -1036,6 +1036,18 @@ if (KITS / 'UkeVideoProbe.cpp').is_file() and (iris_dir / 'src/IrisCore.c').is_f
     run(['xcrun', 'clang', '-target', TRIPLE, '-isysroot', sdk, '-c', video_asm, '-o', video_fw_obj])
     extra_objects.append(video_fw_obj)
     print(f'Video(SM7675/QcomIris): compiled {len(iris_c)} C + 5 C++ + firmware ({video_fw.stat().st_size} B, sha256={sha(video_fw)[:16]})')
+else:
+    # Video is optional on this build: the Iris stack needs the unit's VPU firmware
+    # (.cache/firmware/uke-video-4.0.4/vpu30_2v.mbn) and the locked Linux iris source
+    # (QcomIris/tools/fetch-sources.py). Without them LegacyDisplayProbe.cpp's weak_import
+    # uke_video_probe still leaves an undefined arm64e authenticated symbol that fails the
+    # kernel link, so provide the empty probe here; the display path is unaffected.
+    video_stub = OUT / 'video-probe-stub.c'
+    video_stub.write_text('void uke_video_probe(void) {}\n')
+    video_obj = OUT / 'video-probe-stub.o'
+    run(['xcrun', 'clang', '-target', TRIPLE, '-isysroot', sdk, '-c', video_stub, '-o', video_obj])
+    extra_objects.append(video_obj)
+    print('Video(SM7675/QcomIris): skipped (no VPU firmware); stubbed uke_video_probe')
 
 keystore_source = ROOT / 'kits/uke/KeyStoreProbe.cpp'
 compile_cpp(keystore_source, OUT / 'KeyStoreProbe.o')
