@@ -1,0 +1,3 @@
+echo "== id =="; /data/local/tmp/su -c 'id; getenforce' 2>&1
+echo "== bt dirs =="; /data/local/tmp/su -c 'ls -la /vendor/bt_firmware /vendor/bt_firmware/image /vendor/firmware_mnt /vendor/firmware_mnt/image /mnt/vendor/bt_firmware /mnt/vendor/firmware_mnt/image 2>&1 | head -60' 2>&1
+echo "== find msbt =="; /data/local/tmp/su -c 'find /vendor /odm /system /mnt/vendor -iname "*msbt*" -o -iname "*msnv*" -o -iname "*BTFM*" 2>/dev/null | head -20' 2>&1

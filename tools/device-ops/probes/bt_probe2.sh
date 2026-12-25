@@ -1,0 +1,3 @@
+echo "== bt_firmware/image full list =="; /data/local/tmp/su -c 'ls -la /vendor/bt_firmware/image | grep -iE "msbt|msnv|BTFM|bin|tlv" | grep -viE "hmtnv" | head -40' 2>&1
+echo "== find msbt/msnv/BTFM =="; /data/local/tmp/su -c 'find /vendor /odm /mnt/vendor /vendor/firmware_mnt -iname "*msbt*" -o -iname "*msnv*" -o -iname "*BTFM*" 2>/dev/null | head -20' 2>&1
+echo "== firmware_mnt =="; /data/local/tmp/su -c 'ls /vendor/firmware_mnt/image 2>&1 | head -40' 2>&1
