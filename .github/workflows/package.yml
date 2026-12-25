@@ -187,15 +187,22 @@ jobs:
           cp "$BS/kernel/kernel.macho" "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi/kernel.macho"
           ls -l "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi/"
 
-      # The runtime builder (build-boot-runtime.py -> build-bluetooth-userspace.py) stages the WCN6750 Bluetooth
-      # firmware from device/.cache/firmware/qca before assembling the payload; the pinned files of
-      # firmware/bluetooth/manifest.json are carried in firmware/bluetooth/qca of this repository.
-      - name: Stage the pinned Bluetooth firmware
+      # Device firmware the runtime/archive builders read from device/.cache/firmware (git-ignored, so it has to be
+      # staged here). All of it is this 128 GB unit's own extracted data, carried under firmware/ of this repository:
+      #   qca/       WCN6750 Bluetooth (msbtfw12.mbn/.tlv, msnv12.bin): build-bluetooth-userspace.py, pinned by
+      #              firmware/bluetooth/manifest.json.
+      #   uke-gpu/   Adreno 732 gen71100 GMU/SQE/ZAP: prepare-uke-gmu.py + build-native-adreno-kits.py embed them in
+      #              libAdreno740.a (the kernel's GPU firmware images), pinned by board.toml [gpu.firmware_pins].
+      #   novatek/   NT36532 touch firmware; this unit's panel is CSOT (dmesg: "lcd_id_value = 1, this panel is CSOT"),
+      #              so gen-touch-firmware.py's default novatek_nt36532_o82_fw_csot.bin is the one used.
+      - name: Stage the pinned device firmware
         run: |
           set -euo pipefail
-          mkdir -p device/.cache/firmware/qca
+          mkdir -p device/.cache/firmware/qca device/.cache/firmware/uke-gpu device/.cache/firmware/novatek
           cp device/firmware/bluetooth/qca/msbtfw12.mbn device/firmware/bluetooth/qca/msbtfw12.tlv device/firmware/bluetooth/qca/msnv12.bin device/.cache/firmware/qca/
-          sha256sum device/.cache/firmware/qca/*
+          cp device/firmware/uke-gpu/gen71100_gmu.bin device/firmware/uke-gpu/gen71100_sqe.fw device/firmware/uke-gpu/gen71100_zap.mbn device/.cache/firmware/uke-gpu/
+          cp device/firmware/novatek/novatek_nt36532_o82_fw_csot.bin device/firmware/novatek/novatek_nt36532_o82_fw_tm.bin device/.cache/firmware/novatek/
+          sha256sum device/.cache/firmware/qca/* device/.cache/firmware/uke-gpu/* device/.cache/firmware/novatek/*
 
       - name: package
         working-directory: device
