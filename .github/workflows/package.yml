@@ -255,6 +255,26 @@ jobs:
           fi
           scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-uke "${EXTRA[@]}"
 
+      # cmd_release clears args.ramdisk before cmd_bootimg, so cmd_bootimg auto-picks payload.img as
+      # the boot ramdisk. This board's boot image must have NO ramdisk (the payload is the vendor_boot
+      # vendor ramdisk; a boot ramdisk makes the stock UEFI fastboot reboot fail with Bad Buffer Size).
+      # Make the pinned core pass "none" so the manifest and verify cover the no-ramdisk image.
+      - name: Make release pack a no-ramdisk boot.img
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('UniXNU/scripts/unixnu/cli.py')
+          text = path.read_text()
+          marker = "    args.fd = args.ramdisk = args.output = None\n"
+          addition = "    args.ramdisk = 'none'  # uke: boot.img has no ramdisk; the payload is vendor_boot's\n"
+          if addition not in text:
+              assert marker in text, 'cmd_release marker not found'
+              text = text.replace(marker, marker + addition, 1)
+              path.write_text(text)
+          print('release bootimg ramdisk override:', addition.strip())
+          PY
+
       # On failure, keep the per-step logs (compile logs, archive logs, runtime logs) so the failing
       # command can be read without another 30-minute round trip.
       - name: Upload build logs on failure
