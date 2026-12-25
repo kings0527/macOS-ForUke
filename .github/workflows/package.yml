@@ -240,6 +240,17 @@ jobs:
           fi
           scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-uke "${EXTRA[@]}"
 
+      # On failure, keep the per-step logs (compile logs, archive logs, runtime logs) so the failing
+      # command can be read without another 30-minute round trip.
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: UniXNU/out/uke/macos-27.3-uke/uke-macos/logs
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: images
         uses: actions/upload-artifact@v4
         with:

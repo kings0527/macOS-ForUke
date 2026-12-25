@@ -107,7 +107,10 @@ def compile_unit(source, record, obj, extra, language):
     result = subprocess.run(out, cwd=record['directory'], text=True, capture_output=True)
     (obj.with_suffix('.log')).write_text(result.stdout + result.stderr)
     if result.returncode:
-        raise SystemExit(f'{source.name} failed:\n' + result.stdout + result.stderr)
+        text = result.stdout + result.stderr
+        errors = [line for line in text.splitlines()
+                  if ' error:' in line or line.startswith('error:') or 'fatal error:' in line]
+        raise SystemExit(f'{source.name} failed ({len(errors)} error lines):\n' + '\n'.join(errors[:60]) + '\n--- last lines ---\n' + text[-1500:])
 
 
 def defined_symbols(archive):
