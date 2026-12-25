@@ -93,10 +93,18 @@ jobs:
 
       # The device firmware: board.toml [firmware] names Platforms/Xiaomi/ukePkg/uke.dsc and
       # Resources/Configs/uke.toml of this checkout, and the boot image step takes it as --uefi.
+      # The uke UEFI for this board is TongHuaQWQ/uefi-uke branch uke + PR #7
+      # (williammeow0/uefi-uke fix/os3-sec-platformpeilib-null @ 4961aab7): PlatformPeiLibNull so the
+      # OS3 SEC 0xA700DFAC exception is gone, UKE_VENDOR_BUTTONS=0 (UkeButtonsDxe instead), and
+      # UKE_VENDOR_HW=0 gates the O82 panel XML and SecParti.cfg in RAW.inc (no Binaries/uke raw files
+      # are needed at UKE_VENDOR_HW=0 / USE_CUSTOM_DISPLAY_DRIVER=0). Allenwdk/uefi-uke main still has
+      # the old N81A RAW.inc and an unconditional SecParti.cfg, which fails the build without
+      # Binaries/uke/RawFiles/SecParti.cfg.
       - name: Check out the device firmware
         uses: actions/checkout@v4
         with:
-          repository: Allenwdk/uefi-uke
+          repository: williammeow0/uefi-uke
+          ref: 4961aab7ed51042868467df819caa8cfe9f8c78c
           path: uefi-uke
           submodules: recursive
 
