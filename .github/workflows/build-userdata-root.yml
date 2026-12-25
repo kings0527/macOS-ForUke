@@ -1,0 +1,101 @@
+name: build-uke-userdata-root
+
+# Builds the raw SHNGROOT userdata image (root windows OS + SystemOS + App and their signed
+# block-hash tables) for this 128 GB uke unit from the macOS 27.3 (26C5035r) IPSW.
+#
+# The tables (hashes.bin, <window>.vroot) are local inputs that are not committed; they are
+# derived here from the IPSW images and checked against the committed signed headers
+# (scripts/policies/26C5035r/*/manifest.header.bin) before the userdata image is assembled.
+# The result is gzipped (the raw image is ~17.5 GiB); decompress before flashing:
+#   gzip -dc userdata-root.img.gz > userdata-root.img
+#   fastboot -S 256M flash userdata userdata-root.img
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label"
+        type: choice
+        options:
+          - macos-26
+          - macos-15
+        default: macos-26
+
+permissions:
+  contents: read
+
+jobs:
+  userdata:
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 240
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Check out the device repository
+        uses: actions/checkout@v4
+        with:
+          path: device
+
+      - name: Check out UniXNU (pinned, the commit package.yml uses)
+        uses: actions/checkout@v4
+        with:
+          repository: TongHuaQWQ/UniXNU
+          ref: 1b9e53a2e38b80a716c920d438b28b8d55bfe2cc
+          path: UniXNU
+          submodules: recursive
+
+      - name: Check out the SM7675 SoC layer
+        uses: actions/checkout@v4
+        with:
+          repository: Allenwdk/UniXNU-sm7675-common
+          ref: 98618c197e789acfd7ac6755ad23bf7e04881780
+          path: UniXNU-sm7675-common
+
+      - name: Check out the device firmware
+        uses: actions/checkout@v4
+        with:
+          repository: Allenwdk/uefi-uke
+          path: uefi-uke
+          submodules: recursive
+
+      - name: tools
+        run: |
+          brew install ipsw dtc
+          for t in aea ipsw hdiutil; do command -v "$t" || { echo "missing $t"; exit 1; }; done
+
+      - name: Fetch the macOS 27.3 disk images
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          ./unixnu ipsw fetch OS Cryptex1,SystemOS Cryptex1,AppOS -D ../device | tee /tmp/ipsw-members.txt
+          ls -la out/ipsw/26C5035r/ | head -30
+
+      - name: Build vroot tables and the userdata root image
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          python3 ../device/scripts/build-userdata-root-img.py --core "$PWD" --device ../device \
+            --output build/userdata-root/userdata-root.img
+          ls -lh build/userdata-root/
+          shasum -a 256 build/userdata-root/userdata-root.img | tee build/userdata-root/userdata-root.img.sha256
+
+      - name: Compress the image
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          gzip -1 -c build/userdata-root/userdata-root.img > build/userdata-root/userdata-root.img.gz
+          ls -lh build/userdata-root/userdata-root.img.gz
+          shasum -a 256 build/userdata-root/userdata-root.img.gz | tee build/userdata-root/userdata-root.img.gz.sha256
+
+      - name: Upload the userdata root image
+        uses: actions/upload-artifact@v4
+        with:
+          name: uke-userdata-root
+          path: |
+            UniXNU/build/userdata-root/userdata-root.img.gz
+            UniXNU/build/userdata-root/userdata-root.json
+            UniXNU/build/userdata-root/userdata-root.img.sha256
+            UniXNU/build/userdata-root/userdata-root.img.gz.sha256
+          retention-days: 7
+          compression-level: 0
