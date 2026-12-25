@@ -209,7 +209,8 @@ jobs:
         run: |
           set -euo pipefail
           EXTRA=()
-          for a in $KERNEL_ARGS_EXTRA; do EXTRA+=(--kernel-arg "$a"); done
+          # The equals form keeps argparse from reading values such as -v as an option.
+          for a in $KERNEL_ARGS_EXTRA; do EXTRA+=("--kernel-arg=$a"); done
           if [ -n "$SEED_RUN" ]; then
             EXTRA+=(--data-ramdisk "$PWD/../inputs/seed/data.dbr")
           else
