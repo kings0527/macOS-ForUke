@@ -213,7 +213,9 @@ skip_setup = false
 trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
 bluetooth_tool = "scripts/build-bluetooth-userspace.py"
 bluetooth_target = "macos27"
-enabled = false
+# enabled 2026-12-25: the owner-root configs (bf1d485) and payload.check_data_input need the runtime builder;
+# package.yml now passes --data-ramdisk/--gpu-addon (prebuilt artifacts) or --init-data (first install).
+enabled = true
 
 [kernel]
 defconfig = "uke_defconfig"

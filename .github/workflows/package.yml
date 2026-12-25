@@ -22,17 +22,37 @@ on:
           # upstream's own 27.3 profile, the identity [ipsw] declares -> uke_defconfig (no archives).
           - macos-27.3-26C5035r
         default: macos-27.3-uke
+      runner:
+        description: "Runner label: macos-15 (pool was available on a non-fork repo) or macos-26"
+        type: choice
+        options:
+          - macos-15
+          - macos-26
+        default: macos-15
+      seed_run:
+        description: "Optional run id of a uke-macos-data-seed-* artifact (build-data-seed.yml) to pass as --data-ramdisk"
+        type: string
+        default: ""
+      seed_gib:
+        description: "GiB of the seed artifact name to download (must match the build-data-seed run)"
+        type: string
+        default: "87"
+      addon_run:
+        description: "Optional run id of a macos27-gpu-addon artifact (build-macos27-gpu-addon.yml) to pass as --gpu-addon"
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: package-${{ github.ref }}
+  group: package-${{ github.ref }}-${{ inputs.runner || 'macos-15' }}
   cancel-in-progress: true
 
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 360
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -119,13 +139,47 @@ jobs:
             exit 1
           fi
 
+      # Optional prebuilt runtime inputs. The kernel configuration has the owner Data mount on, so the payload
+      # needs a Data seed; the GPU addon is built from source by build-macos27-gpu-addon.yml. Both are optional:
+      # when a run id is empty the official runtime builder tries to make that input inside this job.
+      - name: Download the macOS Data seed
+        if: inputs.seed_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: uke-macos-data-seed-${{ inputs.seed_gib || '87' }}g
+          run-id: ${{ inputs.seed_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inputs/seed
+
+      - name: Download the GPU addon
+        if: inputs.addon_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: macos27-gpu-addon
+          run-id: ${{ inputs.addon_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inputs/addon
+
       - name: package
         working-directory: device
         env:
           UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
           GITHUB_TOKEN: ${{ github.token }}
           OS_PROFILE: ${{ inputs.os }}
-        run: scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-uke
+          SEED_RUN: ${{ inputs.seed_run }}
+          ADDON_RUN: ${{ inputs.addon_run }}
+        run: |
+          set -euo pipefail
+          EXTRA=()
+          if [ -n "$SEED_RUN" ]; then
+            EXTRA+=(--data-ramdisk "$PWD/../inputs/seed/data.dbr")
+          else
+            EXTRA+=(--init-data)
+          fi
+          if [ -n "$ADDON_RUN" ]; then
+            EXTRA+=(--gpu-addon "$PWD/../inputs/addon/gpuaddon-macos27.bin")
+          fi
+          scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-uke "${EXTRA[@]}"
 
       - name: images
         uses: actions/upload-artifact@v4

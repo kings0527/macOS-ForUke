@@ -10,10 +10,29 @@ name: build-uke-data-seed
 on:
   workflow_dispatch:
     inputs:
+      runner:
+        description: "Runner label"
+        type: choice
+        options:
+          - macos-15
+          - macos-26
+        default: macos-15
+      skip_setup:
+        description: "Mark Setup Assistant as done"
+        type: boolean
+        default: true
+      user:
+        description: "Local admin NAME:PASSWORD to create"
+        type: string
+        default: "uke:uke1234"
+      auto_login:
+        description: "Enable automatic login of that user"
+        type: boolean
+        default: true
       data_gib:
         description: "Logical APFS container size in GiB (must fit uke 225 GiB userdata)"
         required: false
-        default: "192"
+        default: "87"
       volume_uuid:
         description: "CONFIG_XNU_OWNER_DATA_VOLUME_UUID"
         required: false
@@ -24,7 +43,7 @@ permissions:
 
 jobs:
   data-seed:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
 
     steps:
@@ -67,7 +86,7 @@ jobs:
           set -euo pipefail
           ./unixnu ipsw fetch OS -D ../UniXNU-uke | tee /tmp/os-member.txt
 
-      - name: Build the 192 GiB macOS Data seed
+      - name: Build the macOS Data seed
         working-directory: UniXNU
         run: |
           set -euo pipefail
@@ -93,7 +112,7 @@ jobs:
       - name: Upload the macOS Data seed
         uses: actions/upload-artifact@v4
         with:
-          name: uke-macos-data-seed-192g
+          name: uke-macos-data-seed-${{ inputs.data_gib || '87' }}g
           path: |
             UniXNU/build/macos-data-seed/data.dbr
             UniXNU/build/macos-data-seed/data.dbr.sha256
