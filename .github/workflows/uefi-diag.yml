@@ -38,7 +38,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: uefi-diag-${{ github.ref }}
+  group: uefi-diag-${{ github.ref }}-${{ inputs.runner }}
   cancel-in-progress: true
 
 jobs:
@@ -76,7 +76,9 @@ jobs:
           repository: ${{ inputs.uefi_repo }}
           ref: ${{ inputs.uefi_ref }}
           path: uefi-uke
-          submodules: recursive
+          # firmware.py initializes the four Mu-Silicium submodules it needs; the full recursive
+          # checkout (Binaries/OpenSSL/...) costs minutes and is not needed at UKE_VENDOR_HW=0.
+          submodules: false
 
       - name: tools
         run: |
