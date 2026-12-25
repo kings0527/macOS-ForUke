@@ -256,7 +256,10 @@ zzzzzzzzzz-sheng-sigp-reinit-assert.patch
 
 # macos-awdl-wifip2pd-unblock: remove /usr/libexec/wifip2pd from native_deny_exec so
 # real macOS 27 wifip2pd starts and drives awdl0 / AirDrop.
-../xnu-12377/macos-awdl-wifip2pd-unblock.patch
+# NOT applied on core daafee36 (2026-12-06): its macos-droidvm-k27-parity.patch already defaults
+# deny-exec to mobileactivationd,cryptexd (no wifip2pd), so the unblock is a no-op and the patch
+# (written for a newer core) does not apply. Re-enable when the core pin moves past daafee36.
+# ../xnu-12377/macos-awdl-wifip2pd-unblock.patch
 
 # uke-shutdown-howto: publish reboot_kernel(howto) before kIOMessageSystemPagingOff so
 # UkeSleep's shutdown watchdog distinguishes RB_HALT (PSCI SYSTEM_OFF) vs reboot (SYSTEM_RESET).

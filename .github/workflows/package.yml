@@ -70,12 +70,13 @@ jobs:
 
       # The driver. Pinned: profiles/os/macos-27.3-uke (the profile [board] os_profile names) exists in
       # this fork only; upstream UniXNU/UniXNU carries macos-27.3-26C5035r and no uke profile. The commit
-      # is the fork's macos tip of 2026-11-11.
+      # is the fork's macos tip of 2026-12-06: it has the [userdata] objects / tables_in_userdata support
+      # the Dec-19 board.toml needs (the Nov-11 commit 1b9e53a2 predates it).
       - name: Check out UniXNU
         uses: actions/checkout@v4
         with:
           repository: TongHuaQWQ/UniXNU
-          ref: 1b9e53a2e38b80a716c920d438b28b8d55bfe2cc
+          ref: daafee36c6f16d3d0734cf403170e074755ea6cb
           path: UniXNU
           submodules: recursive
 
