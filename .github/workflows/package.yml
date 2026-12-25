@@ -165,6 +165,28 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: inputs/addon
 
+      # uke-macos_defconfig turns CONFIG_XNU_BUILD_LTO on; an LTO XNU link writes no link.filelist, so the archive
+      # builders (scripts/xnu_symbols.py) need the recorded checkpoint kernel, which is the linked kernel of a
+      # bootstrap_defconfig pass (no archives, non-LTO). This is what build-kernel-min.yml's Pass 1 does; the official
+      # package pipeline does not, so seed it here before running scripts/package.sh.
+      - name: Bootstrap kernel (compile records and the LTO symbol checkpoint)
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          ./unixnu defconfig bootstrap_defconfig -D ../device
+          ./unixnu build kernel --skip-prelink -D ../device
+          BS=$(./unixnu status --json -D ../device | python3 -c 'import json,sys; print(json.load(sys.stdin)["output"])')
+          echo "bootstrap output: $BS"
+          ls -l "$BS/kernel"
+          test -f "$BS/kernel/kernel.macho"
+          ./unixnu defconfig uke-macos_defconfig -D ../device
+          ./unixnu tree -D ../device
+          OUT=$(./unixnu status --json -D ../device | python3 -c 'import json,sys; print(json.load(sys.stdin)["output"])')
+          echo "target output: $OUT"
+          mkdir -p "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi"
+          cp "$BS/kernel/kernel.macho" "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi/kernel.macho"
+          ls -l "$OUT/tree/build/xnu/checkpoints/native-4k-user-abi/"
+
       # The runtime builder (build-boot-runtime.py -> build-bluetooth-userspace.py) stages the WCN6750 Bluetooth
       # firmware from device/.cache/firmware/qca before assembling the payload; the pinned files of
       # firmware/bluetooth/manifest.json are carried in firmware/bluetooth/qca of this repository.
