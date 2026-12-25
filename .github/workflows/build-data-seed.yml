@@ -80,6 +80,13 @@ jobs:
       - name: Host tools
         run: brew install openssl@3 ipsw
 
+      # The feeds cache is otherwise populated only by 'unixnu fetch'; ipsw fetch resolves the SoC first.
+      - name: Cache the SM7675 SoC layer (feeds)
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          ./unixnu fetch sm7675 -D ../UniXNU-uke
+
       - name: Fetch the macOS 27.3 OS member
         working-directory: UniXNU
         run: |
