@@ -566,7 +566,12 @@ packages = [
 ]
 
 [firmware.defines]
-ENABLE_SECUREBOOT = "1"
+# 0: the verified bring-up build (build_uefi.py -d uke -r DEBUG, without -s) uses the EDK II default
+# ENABLE_SECUREBOOT=0. With 1, SiliciumPkg installs DxeImageVerificationLib + AuthVariableLib and
+# SecureBootHandlerLib enrolls the Project Silicium PK/KEK/db, so the unsigned UniXNU / DarwinBoot /
+# Uke* DXE drivers this board loads are refused and the tablet resets back to fastboot ~6 s after
+# reboot (2026-12-26, runs 51852623022/51853685833 experiments).
+ENABLE_SECUREBOOT = "0"
 DEVICE_MODEL = "uke"
 MEMORY_PROTECTION = "TRUE"
 SHIP_MODE = "FALSE"
