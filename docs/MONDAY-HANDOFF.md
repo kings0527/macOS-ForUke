@@ -3,7 +3,8 @@
 ## 当前状态（一句话）
 
 - **构建已全绿**：最新 `images-macos-27.3-uke`（run 51867173403，artifact 17883225325）已下载并验证：boot.img **无 ramdisk**（1,155,072 B，kernel_size 1,143,549，ramdisk_size=0），payload.img 80 MiB，UEFI 已包含 6 个 Mu_Basecore 板级补丁并关闭 Secure Boot（ENABLE_SECUREBOOT=0）。
-- **但首启尚未确认**：之前两次刷机（DEBUG+SB1 缺 Mu 补丁；RELEASE+SB0 也缺 Mu 补丁）都在约 5.6 秒回到 fastboot；之后补上 Mu 补丁重新构建出最终产物，但平板从 22:27Z 起**从 USB 消失**（adb/fastboot/全部 USB 设备均无，已 2.5 小时）。怀疑平板自动关机/休眠，没有物理按键可唤醒。
+- **但首启尚未确认**：之前两次刷机（DEBUG+SB1 缺 Mu 补丁；RELEASE+SB0 也缺 Mu 补丁）都在约 5.6 秒回到 fastboot；之后补上 Mu 补丁重新构建出最终产物，但平板从 22:27Z（06:27 CST）起**从 USB 消失**（adb/fastboot/全部 USB 设备均无）。怀疑平板自动关机/休眠，没有物理按键可唤醒。
+- **重要提醒（不要误以为“只差重启”）**：带 Mu 补丁的最终镜像（`boot-final-part.img` + `vendor_boot_final.img`）是在平板离线之后才构建的，**从未在实机上跑过**。所以目前只能确定到“构建全绿 + 补丁修好了已知缺陷”；“重启后就能进 macOS”是假设、不是已验证事实。平板重新上电后，auto-test 会先刷入最终镜像并重启；若仍 ~5–6 秒回 fastboot，说明 Mu 补丁假设不成立，需按下面“失败排查”继续（OrangeFox 已下载在 `D:\mipad\orangefox\`，可刷 `recovery_a` 读 logfs；也可试 `fastboot oem ramdump fat`）。
 - 所以周一你看到的状态可能是：**平板黑屏/关机**（需要你按电源键），也可能是它自己已经跑起来（未验证）。请按下面步骤。
 
 ## 周一请先做
