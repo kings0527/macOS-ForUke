@@ -1,0 +1,365 @@
+
+<<<MISSING BLOCK 0>>>
+06.555 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA760D000 - 0xA770CFFF
+00:00:06.568 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA770D000 - 0xA7798FFF
+00:00:06.581 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7799000 - 0xA7B98FFF
+00:00:06.594 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7B99000 - 0xA7F98FFF
+00:00:06.607 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7F99000 - 0xA80BFFFF
+00:00:06.620 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0xA80C0000 - 0xB1FFFFFF
+00:00:06.634 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0xBAB00000 - 0xC39FFFFF
+00:00:06.647 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0xC8000000 - 0xC9FFFFFF
+00:00:06.660 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0xF3800000 - 0xF7BFFFFF
+00:00:06.673 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0xF7C00000 - 0xFC7FFFFF
+00:00:06.686 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0x880000000 - 0x8AF9FFFFF
+00:00:06.699 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0x8B0000000 - 0x8B9DFFFFF
+00:00:06.712 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0x8BA200000 - 0x8BBDFFFFF
+00:00:06.726 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0x8C0000000 - 0x9FFDEFFFF
+00:00:06.739 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0x9FFDF0000 - 0x9FFDFFFFF
+00:00:06.752 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0x9FFE00000 - 0x9FFFFFFFF
+00:00:06.765 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FFF000 - 0xB1FFFFFF
+00:00:06.778 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FFE000 - 0xB1FFEFFF
+00:00:06.791 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FFD000 - 0xB1FFDFFF
+00:00:06.805 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FFC000 - 0xB1FFCFFF
+00:00:06.818 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FFB000 - 0xB1FFBFFF
+00:00:06.831 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FFA000 - 0xB1FFAFFF
+00:00:06.851 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF9000 - 0xB1FF9FFF
+00:00:06.864 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF8000 - 0xB1FF8FFF
+00:00:06.877 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF7000 - 0xB1FF7FFF
+00:00:06.890 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF6000 - 0xB1FF6FFF
+00:00:06.903 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF5000 - 0xB1FF5FFF
+00:00:06.916 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF4000 - 0xB1FF4FFF
+00:00:06.929 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF3000 - 0xB1FF3FFF
+00:00:06.943 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF2000 - 0xB1FF2FFF
+00:00:06.956 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF1000 - 0xB1FF1FFF
+00:00:06.969 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FF0000 - 0xB1FF0FFF
+00:00:06.982 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FEF000 - 0xB1FEFFFF
+00:00:06.995 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FEE000 - 0xB1FEEFFF
+00:00:07.008 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FED000 - 0xB1FEDFFF
+00:00:07.021 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FEC000 - 0xB1FECFFF
+00:00:07.035 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FEB000 - 0xB1FEBFFF
+00:00:07.048 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FEA000 - 0xB1FEAFFF
+00:00:07.061 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE9000 - 0xB1FE9FFF
+00:00:07.074 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE8000 - 0xB1FE8FFF
+00:00:07.087 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE7000 - 0xB1FE7FFF
+00:00:07.100 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE6000 - 0xB1FE6FFF
+00:00:07.113 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE5000 - 0xB1FE5FFF
+00:00:07.127 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE4000 - 0xB1FE4FFF
+00:00:07.140 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE3000 - 0xB1FE3FFF
+00:00:07.153 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE2000 - 0xB1FE2FFF
+00:00:07.166 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE1000 - 0xB1FE1FFF
+00:00:07.179 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FE0000 - 0xB1FE0FFF
+00:00:07.192 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FDF000 - 0xB1FDFFFF
+00:00:07.206 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FDE000 - 0xB1FDEFFF
+00:00:07.219 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FDD000 - 0xB1FDDFFF
+00:00:07.232 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FDC000 - 0xB1FDCFFF
+00:00:07.245 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FDB000 - 0xB1FDBFFF
+00:00:07.258 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FDA000 - 0xB1FDAFFF
+00:00:07.271 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD9000 - 0xB1FD9FFF
+00:00:07.284 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD8000 - 0xB1FD8FFF
+00:00:07.298 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD7000 - 0xB1FD7FFF
+00:00:07.317 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD6000 - 0xB1FD6FFF
+00:00:07.330 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD5000 - 0xB1FD5FFF
+00:00:07.343 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD4000 - 0xB1FD4FFF
+00:00:07.357 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD3000 - 0xB1FD3FFF
+00:00:07.370 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD2000 - 0xB1FD2FFF
+00:00:07.383 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FD1000 - 0xB1FD1FFF
+00:00:07.396 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA760D000 - 0xA770CFFF
+00:00:07.409 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1FC1000 - 0xB1FD0FFF
+00:00:07.422 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1B94000 - 0xB1FC0FFF
+00:00:07.435 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xB1768000 - 0xB1B93FFF
+00:00:07.449 : [DXE  ] [LOAD] Memory Allocation 0x00000003 0xB16D1000 - 0xB1767FFF
+00:00:07.462 : [DXE  ] [LOAD] Memory Allocation 0x00000003 0xB16D1000 - 0xB1767FFF
+00:00:07.475 : [DXE  ] [LOAD] FV Hob            0xA7100000 - 0xA75FFFFF
+00:00:07.488 : [DXE  ] [LOAD] FV Hob            0xB1768000 - 0xB1B92FFF
+00:00:07.501 : [DXE  ] [LOAD] FV2 Hob           0xB1768000 - 0xB1B92FFF
+00:00:07.514 : [DXE  ] [LOAD]                   00000000-0000-0000-0000-000000000000 - 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792
+00:00:07.527 : [DXE  ] [LOAD] FV3 Hob           0xB1768000 - 0xB1B92FFF - 0x0 - 0x1
+00:00:07.541 : [DXE  ] [LOAD]                   00000000-0000-0000-0000-000000000000 - 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792
+00:00:07.564 : [DXE  ] [LOAD] Loading driver at 0x000B1233000 EntryPoint=0x000B1234050 PcdDxe.efi
+00:00:07.587 : [DXE  ] [LOAD] Loading driver at 0x000B0B80000 EntryPoint=0x000B0B90104 ReportStatusCodeRouterRuntimeDxe.efi
+00:00:07.610 : [DXE  ] [LOAD] Loading driver at 0x000B04C0000 EntryPoint=0x000B04D0050 StatusCodeHandlerRuntimeDxe.efi
+00:00:07.633 : [DXE  ] [LOAD] Loading driver at 0x000AFE10000 EntryPoint=0x000AFE20050 RuntimeDxe.efi
+00:00:07.654 : [DXE  ] [LOAD] Loading driver at 0x000AFD7F000 EntryPoint=0x000AFD811AC ArmCpuDxe.efi
+00:00:07.677 : [DXE  ] [LOAD] Loading driver at 0x000AFD1B000 EntryPoint=0x000AFD1D050 ArmGicDxe.efi
+00:00:07.703 : [DXE  ] [LOAD] Loading driver at 0x000AFD00000 EntryPoint=0x000AFD01050 MetronomeDxe.efi
+00:00:07.723 : [DXE  ] [LOAD] Loading driver at 0x000AFCB8000 EntryPoint=0x000AFCB9050 ArmTimerDxe.efi
+00:00:07.744 : [DXE  ] [LOAD] Loading driver at 0x000B0B6D000 EntryPoint=0x000B0B6E050 UkeProgressDxe.efi
+00:00:07.757 : [DXE  ] [WARN] UKE-PREV: no stage log (first boot into this image)
+00:00:07.770 : [DXE  ] [WARN] UKE-PREV: flags 00000001 (exception dump 1, reset on crash 0), crashes so far 1667593071
+00:00:07.784 : [DXE  ] [WARN] UKE-BEAT entry: marker=0 stallhook=0
+00:00:07.797 : [DXE  ] [WARN] UKE-GCC: bcr=00000000 cfg_gdscr=04070000 cbcr 00000001 00000001 00000001 00000001 00000001
+00:00:07.811 : [DXE  ] [WARN] UKE-GCC: gdsc_powered=1 reset_deasserted=1 usb_clocks_running=3/3
+00:00:07.824 : [DXE  ] [WARN] UKE-GCC: dwc3 gsnpsid=33313130 gctl=00102000 phycfg=00102500 dcfg=00080805 dctl=00F00000 dsts=00420004
+00:00:07.838 : [DXE  ] [WARN] UKE-BEAT entry: pet + mark done
+00:00:09.851 : [DXE  ] [WARN] UKE-BEAT timer probe: 0 callbacks in 2 s (Success)
+00:00:09.871 : [DXE  ] [WARN] UKE-BEAT stall hook disabled by PCD
+00:00:09.891 : [DXE  ] [LOAD] Loading driver at 0x000B0B63000 EntryPoint=0x000B0B64050 UkeHandoffDxe.efi
+00:00:09.904 : [DXE  ] [WARN] UKE-WDOG: off (PcdUkeHandoffReset=FALSE), a stalled hand-off will not reset the board
+00:00:09.918 : [DXE  ] [WARN] UKE-WDOG: kernel-launch stamp armed (notify only)
+00:00:09.940 : [DXE  ] [LOAD] Loading driver at 0x000AF600000 EntryPoint=0x000AF610050 ResetSystemRuntimeDxe.efi
+00:00:09.960 : [DXE  ] [LOAD] Loading driver at 0x000AFE01000 EntryPoint=0x000AFE02050 DiskIoDxe.efi
+00:00:09.980 : [DXE  ] [LOAD] Loading driver at 0x000AF5ED000 EntryPoint=0x000AF5EE050 PartitionDxe.efi
+00:00:10.000 : [DXE  ] [LOAD] Loading driver at 0x000AFDFA000 EntryPoint=0x000AFDFB050 EnglishDxe.efi
+00:00:10.020 : [DXE  ] [LOAD] Loading driver at 0x000AF5D3000 EntryPoint=0x000AF5D41DC Fat.efi
+00:00:10.043 : [DXE  ] [LOAD] Loading driver at 0x000AEF10000 EntryPoint=0x000AEF20104 VariableRuntimeDxe.efi
+00:00:10.062 : [DXE  ] [LOAD] Loading driver at 0x000AF5C7000 EntryPoint=0x000AF5C8050 AcpiTableDxe.efi
+00:00:10.082 : [DXE  ] [LOAD] Loading driver at 0x000AF5BE000 EntryPoint=0x000AF5BF050 SimpleFbDxe.efi
+00:00:10.103 : [DXE  ] [LOAD] Loading driver at 0x000AF5E2000 EntryPoint=0x000AF5E3050 WatchdogTimer.efi
+00:00:10.124 : [DXE  ] [LOAD] Loading driver at 0x000AEEFA000 EntryPoint=0x000AEEFB050 SecurityStubDxe.efi
+00:00:10.147 : [DXE  ] [LOAD] Loading driver at 0x000AE850000 EntryPoint=0x000AE860050 EmbeddedMonotonicCounter.efi
+00:00:10.167 : [DXE  ] [LOAD] Loading driver at 0x000AE1B0000 EntryPoint=0x000AE1C0050 RealTimeClock.efi
+00:00:10.201 : [DXE  ] [LOAD] Loading driver at 0x000AEEEF000 EntryPoint=0x000AEEF0050 PrintDxe.efi
+00:00:10.220 : [DXE  ] [LOAD] Loading driver at 0x000AE189000 EntryPoint=0x000AE18A050 DevicePathDxe.efi
+00:00:10.241 : [DXE  ] [LOAD] Loading driver at 0x000ADAD0000 EntryPoint=0x000ADAE0050 CapsuleRuntimeDxe.efi
+00:00:10.261 : [DXE  ] [LOAD] Loading driver at 0x000ADA89000 EntryPoint=0x000ADA8A050 HiiDatabase.efi
+00:00:10.282 : [DXE  ] [LOAD] Loading driver at 0x000AD97E000 EntryPoint=0x000AD97F050 BdsDxe.efi
+00:00:10.295 : [DXE  ] [ERR ] PrepareRfsProtection: Failed to Locate SCM Protocol! Status = Not Found
+00:00:10.317 : [DXE  ] [LOAD] Loading driver at 0x000AE17B000 EntryPoint=0x000AE17C050 UsbBusDxe.efi
+00:00:10.337 : [DXE  ] [LOAD] Loading driver at 0x000AE19D000 EntryPoint=0x000AE19E050 UsbKbDxe.efi
+00:00:10.358 : [DXE  ] [LOAD] Loading driver at 0x000ADABB000 EntryPoint=0x000ADABC050 UsbMassStorageDxe.efi
+00:00:10.379 : [DXE  ] [LOAD] Loading driver at 0x000AD911000 EntryPoint=0x000AD913050 SimpleTextInOutSerial.efi
+00:00:10.399 : [DXE  ] [LOAD] Loading driver at 0x000ADAB2000 EntryPoint=0x000ADAB3050 ConPlatformDxe.efi
+00:00:10.420 : [DXE  ] [LOAD] Loading driver at 0x000ADA7D000 EntryPoint=0x000ADA7E050 ConSplitterDxe.efi
+00:00:10.440 : [DXE  ] [LOAD] Loading driver at 0x000ADA73000 EntryPoint=0x000ADA74050 GraphicsConsoleDxe.efi
+00:00:10.460 : [DXE  ] [LOAD] Loading driver at 0x000ADA68000 EntryPoint=0x000ADA69050 UkeBootMemoryDxe.efi
+00:00:10.473 : [DXE  ] [WARN] UKEMEM: gunyah wdt time    0x0/0xFFFF
+00:00:10.486 : [DXE  ] [WARN] UKEMEM: gunyah wdt arm(1,65000) 0x1/0x1
+00:00:10.499 : [DXE  ] [WARN] UKEMEM: gunyah wdt pet 0x0/0x0
+00:00:10.512 : [DXE  ] [WARN] UKEMEM: gunyah wdt time after arm 0x0/0xFFFF
+00:00:10.531 : [DXE  ] [WARN] UKEMEM: gunyah wdt pet     0x0/0x0
+00:00:10.554 : [DXE  ] [WARN] UKELOG: slot 0 at 0x9FFFC0000 rejected: magic 0x0
+00:00:10.567 : [DXE  ] [WARN] UKELOG: slot 1 at 0x9FFFE0000 rejected: magic 0x0
+00:00:10.580 : [DXE  ] [WARN] UKELOG: no record at 0x9FFFC0000 (slot magics 0x0/0x0, commits 0x0/0x0, panic-magic 0x0)
+00:00:10.594 : [DXE  ] [ERR ] UKEMEM: crash record at pram+0x400 is not usable (magic 0x73616C66 version 1852383336 size 0x73207469)
+00:00:10.608 : [DXE  ] [WARN] UKEMARK: no kernel boot marks in 0x9FFDFD000 (the kernel wrote nothing this boot)
+00:00:10.621 : [DXE  ] [WARN] UKEMARK: below the window 0x9FFDFF000 gcd type 2 (1 = reserved, 4 = system memory)
+00:00:10.635 : [DXE  ] [WARN] UKEMARK: below the window 0x9FFDFF000 was "................................" (count 0), raw 00 00 00 00 00 00 00 00
+00:00:10.659 : [DXE  ] [WARN] UKEMARK: below the window 0x9FFDFF000 wrote "UKEMARK0-1......................"
+00:00:10.673 : [DXE  ] [WARN] UKEMARK: inside the window 0x9FFE30000 gcd type 2 (1 = reserved, 4 = system memory)
+00:00:10.687 : [DXE  ] [WARN] UKEMARK: inside the window 0x9FFE30000 was "................................" (count 0), raw 00 00 00 00 00 00 00 00
+00:00:10.711 : [DXE  ] [WARN] UKEMARK: inside the window 0x9FFE30000 wrote "UKEMARK1-1......................"
+00:00:10.725 : [DXE  ] [WARN] UKEMARK: kernel launch 0x9FFDFD000 gcd type 2 (1 = reserved, 4 = system memory)
+00:00:10.738 : [DXE  ] [WARN] UKEMARK: kernel launch 0x9FFDFD000 was "................................" (count 0), raw 00 00 00 00 00 00 00 00
+00:00:10.762 : [DXE  ] [WARN] UKEMARK: kernel launch 0x9FFDFD000 wrote "UKEMARK2-1-NO..................."
+00:00:10.776 : [DXE  ] [WARN] UKEMARK: hand-off stamp re-read armed
+00:00:10.789 : [DXE  ] [WARN] UKEGPIO: gicd 0x17100000 ctlr 0xD2 pidr2 0x30 (arch 3), gicr window 0x17180000+0x200000
+00:00:10.803 : [DXE  ] [WARN] UKEGPIO: rd0 0x17180000 typer 0x1 (aff 0x0 last 0 vlpis 0) waker 0x2
+00:00:10.816 : [DXE  ] [WARN] UKEGPIO: rd1 0x171C0000 typer 0x10000000101 (aff 0x100 last 0 vlpis 0) waker 0x6
+00:00:10.830 : [DXE  ] [WARN] UKEGPIO: rd2 0x17200000 typer 0x20000000201 (aff 0x200 last 0 vlpis 0) waker 0x0
+00:00:10.843 : [DXE  ] [WARN] UKEGPIO: rd3 0x17240000 typer 0x30000000301 (aff 0x300 last 0 vlpis 0) waker 0x0
+00:00:10.857 : [DXE  ] [WARN] UKEGPIO: rd4 0x17280000 typer 0x40000000401 (aff 0x400 last 0 vlpis 0) waker 0x0
+00:00:10.871 : [DXE  ] [WARN] UKEGPIO: rd5 0x172C0000 typer 0x50000000501 (aff 0x500 last 0 vlpis 0) waker 0x0
+00:00:10.884 : [DXE  ] [WARN] UKEGPIO: rd6 0x17300000 typer 0x60000000601 (aff 0x600 last 0 vlpis 0) waker 0x0
+00:00:10.898 : [DXE  ] [WARN] UKEGPIO: rd7 0x17340000 typer 0x70000000711 (aff 0x700 last 1 vlpis 0) waker 0x0
+00:00:10.912 : [DXE  ] [WARN] UKEGPIO: sgi frame read ok: igroupr0 0xFFFFFFFF isenabler0 0x6C000000
+00:00:10.925 : [DXE  ] [WARN] UKEGPIO: sgi frame write ok: igroupr0 wrote 0xFFFFFFFF read 0xFFFFFFFF
+00:00:10.938 : [DXE  ] [WARN] UKEGPIO: sgi frame restored to 0xFFFFFFFF
+00:00:10.951 : [DXE  ] [WARN] UKEMEM: status table Success
+00:00:10.964 : [DXE  ] [WARN] UKEMEM: device tree at 0xB24B1000, 979592 bytes, source 1
+00:00:11.520 : [DXE  ] [WARN] UKEMEM: DT has 9 memory ranges and 47 reserved ranges
+00:00:11.533 : [DXE  ] [WARN] UKEMEM: DT memory 0: 0x80000000-0x81200000
+00:00:11.553 : [DXE  ] [WARN] UKEMEM: DT memory 1: 0x816E0000-0x825A0000
+00:00:11.565 : [DXE  ] [WARN] UKEMEM: DT memory 2: 0xD8040000-0xD8060000
+00:00:11.578 : [DXE  ] [WARN] UKEMEM: DT memory 3: 0xE34B0000-0x100000000
+00:00:11.591 : [DXE  ] [WARN] UKEMEM: DT memory 4: 0x880000000-0x8AFB00000
+00:00:11.604 : [DXE  ] [WARN] UKEMEM: DT memory 5: 0x8B0000000-0x8B9F00000
+00:00:11.617 : [DXE  ] [WARN] UKEMEM: DT memory 6: 0x8C0000000-0xA00000000
+00:00:11.630 : [DXE  ] [WARN] UKEMEM: DT memory 7: 0x8BA100000-0x8BBF00000
+00:00:11.643 : [DXE  ] [WARN] UKEMEM: DT memory 8: 0x82600000-0xD8000000
+00:00:11.657 : [DXE  ] [WARN] UKEMEM: system memory 0xE6600000-0xF37FFFFF Success
+00:00:11.670 : [DXE  ] [WARN] UKEMEM: system memory 0xFC800000-0xFF7FFFFF Success
+00:00:11.683 : [DXE  ] [WARN] UKEMEM: system memory 0x84C00000-0x869FFFFF Success
+00:00:11.696 : [DXE  ] [WARN] UKEMEM: system memory 0x8A200000-0x8BBFFFFF Success
+00:00:11.709 : [DXE  ] [WARN] UKEMEM: system memory 0xA1A00000-0xA63FFFFF Success
+00:00:11.723 : [DXE  ] [WARN] UKEMEM: system memory 0xB8000000-0xBA9FFFFF Success
+00:00:11.736 : [DXE  ] [WARN] UKEMEM: system memory 0xC3A00000-0xC7FFFFFF Success
+00:00:11.749 : [DXE  ] [WARN] UKEMEM: system memory 0xCA000000-0xD7FFFFFF Success
+00:00:11.762 : [DXE  ] [WARN] UKEMEM: added 0x2D400000 bytes of system memory
+00:00:11.776 : [DXE  ] [WARN] UKEMEM: initrd end rounded to 0xB7FFE600
+00:00:11.789 : [DXE  ] [WARN] UKEMEM: initrd memory 0xB26B2000-0xB7FFE5FF Access Denied
+00:00:11.802 : [DXE  ] [WARN] UKEMEM: initrd block device 0xB26B2000 size 0x594C600 Success
+00:00:11.821 : [DXE  ] [LOAD] Loading driver at 0x000ADA51000 EntryPoint=0x000ADA52050 DarwinBoot.efi
+00:00:11.841 : [DXE  ] [LOAD] Loading driver at 0x000ADA26000 EntryPoint=0x000ADA27050 AdvancedLogDxe.efi
+00:00:11.855 : [DXE  ] [ERR ] Advanced Logger Info = B14C6000, Min = B14C6058, Max = B1506000
+00:00:11.876 : [DXE  ] [LOAD] Loading driver at 0x000AD8F0000 EntryPoint=0x000AD8F1058 UkeButtonsDxe.efi
+00:00:11.888 : [DXE  ] [WARN] UkeButtonsDxe: 97044B58-FEA4-4AD0-9D0B-E417D60F11A1 is not installed yet (Not Found); retrying on the first key poll
+00:00:12.302 : [DXE  ] [WARN] UkeButtonsDxe: SPMI arbiter at 0x2EC28 has no chnls window; pad configuration unavailable
+00:00:12.317 : [DXE  ] [WARN] UkeButtonsDxe: SPMI bus 0 at core 0xC400000/0x3000 obsrvr 0xC440000/0x80000 chnls 0xC500000/0x400000 cnfg 0xC42D000: version 0x70010000, ee 0, apid 0+896
+00:00:12.349 : [DXE  ] [WARN] UkeButtonsDxe: PON sid 0 base 0x1300 subtype 0x9
+00:00:12.363 : [DXE  ] [WARN] UkeButtonsDxe: key pon linux,code 116 -> scan 0x102, sid 0, reg 0x1310, bit 128, active high
+00:00:12.377 : [DXE  ] [WARN] UkeButtonsDxe: key pon linux,code 114 -> scan 0x2, sid 0, reg 0x1310, bit 64, active high
+00:00:12.480 : [DXE  ] [WARN] UkeButtonsDxe: SPMI arbiter at 0x330E8 has no chnls window; pad configuration unavailable
+00:00:12.495 : [DXE  ] [WARN] UkeButtonsDxe: SPMI bus 1 at core 0xC400000/0x3000 obsrvr 0xC440000/0x80000 chnls 0xC500000/0x400000 cnfg 0xC432000: version 0x70010000, ee 0, apid 896+128
+00:00:16.312 : [DXE  ] [WARN] UkeButtonsDxe: gpio key: dt pad cell 6 -> pad 5, ctrl sid 1 base 0x8800, flags 0x1 (active low), reg 0x8D10, linux,code 115
+00:00:16.342 : [DXE  ] [WARN] UkeButtonsDxe: gpio pad 5 (sid 1) type 0x10 subtype 0x13
+00:00:17.398 : [DXE  ] [WARN] UkeButtonsDxe: gpio pad 5 (GPIO_MV_VIN3) before: rt_sts 0x1 en_ctl 0x80 mode 0x0 pull 0x0 vin 0x1 dig_in 0x0; tree asks input yes, pull-up yes, power-source set
+00:00:17.442 : [DXE  ] [WARN] UkeButtonsDxe: gpio pad 5 (GPIO_MV_VIN3) after: rt_sts 0x1 en_ctl 0x80 mode 0x0 pull 0x0; a released active-low key should read 1\nUkeButtonsDxe: key gpio linux,code 115 -> scan 0x1, sid 1, reg 0x8D10, bit 1, active low
+00:00:17.466 : [DXE  ] [WARN] UkeButtonsDxe: 3 PMIC key(s) readable over SPMI
+00:00:17.482 : [DXE  ] [WARN] UkeButtonsDxe: sweep controller sid 1 base 0x8800: key pad cell 6 -> pad 5, flags 0x1, RT_STS 0x8D10, type 0x10 subtype 0x13
+00:00:17.594 : [DXE  ] [WARN] UkeButtonsDxe: sweep pad 0 (gpio1) reg 0x8800 type 0x10 sub 0x12 (GPIO_LV_VIN2) rt_sts 0x0 en_ctl 0x80 mode 0x1 pull 0x4 vin 0x1 dig_in 0x0 dir 1 o--iia-nuUkeButtonsDxe: sweep pad 1 (gpio2) reg 0x8900 type 0x10 sub 0x12 (GPIO_LV_VIN2) rt_sts 0x0 en_ctl 0x80 mode 0x1 pull 0x4 vin 0x1 dig_in 0x0 dir 1 o--iia-nuUkeButtonsDxe: sweep pad 2 (gpio3) reg 0x8A00 type 0x10 sub 0x12 (GPIO_LV_VIN2) rt_sts 0x0 en_ctl 0x0 mode 0x0 pull 0x4 vin 0x0 dig_in 0x0 dir 0 a-o-nbeUkeButtonsDxe: sweep pad 3 (gpio4) reg 0x8B00 ty
+00:00:17.666 : [DXE  ] [WARN] pe 0x10 sub 0x12 (GPIO_LV_VIN2) rt_sts 0x0 en_ctl 0x0 mode 0x0 pull 0x4 vin 0x0 dig_in 0x0 dir 0 a-o-nbeUkeButtonsDxe: sweep pad 4 (gpio5) reg 0x8C00 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x1 en_ctl 0x80 mode 0x0 pull 0x2 vin 0x0 dig_in 0x0 dir 0UkeButtonsDxe: sweep pad 5 (gpio6) reg 0x8D00 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x1 en_ctl 0x80 mode 0x0 pull 0x0 vin 0x1 dig_in 0x0 dir 0UkeButtonsDxe: sweep pad 6 (gpio7) reg 0x8E00 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x0 en_ctl 0x80 mode 0x0 pull
+00:00:17.777 : [DXE  ] [WARN]  0x4 vin 0x0 dig_in 0x0 dir 0UkeButtonsDxe: sweep pad 7 (gpio8) reg 0x8F00 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x0 en_ctl 0x80 mode 0x1 pull 0x4 vin 0x0 dig_in 0x0 dir 1 o--iia-nuUkeButtonsDxe: sweep pad 8 (gpio9) reg 0x9000 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x0 en_ctl 0x80 mode 0x0 pull 0x4 vin 0x0 dig_in 0x0 dir 0UkeButtonsDxe: sweep pad 9 (gpio10) reg 0x9100 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x0 en_ctl 0x80 mode 0x0 pull 0x4 vin 0x0 dig_in 0x0 dir 0UkeButtonsDxe: sweep pad 10 (gpio11
+00:00:17.816 : [DXE  ] [WARN] ) reg 0x9200 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x0 en_ctl 0x80 mode 0x0 pull 0x4 vin 0x0 dig_in 0x0 dir 0UkeButtonsDxe: sweep pad 11 (gpio12) reg 0x9300 type 0x10 sub 0x13 (GPIO_MV_VIN3) rt_sts 0x0 en_ctl 0x0 mode 0x0 pull 0x4 vin 0x1 dig_in 0x0 dir 0 a-o-nbeUkeButtonsDxe: sweep pad 12 (gpio13) reg 0x9410: no RT_STS (Not Found)
+00:00:17.841 : [DXE  ] [WARN] UkeButtonsDxe: sweep pad 13 (gpio14) reg 0x9510: no RT_STS (Not Found)
+00:00:17.857 : [DXE  ] [WARN] UkeButtonsDxe: sweep pad 14 (gpio15) reg 0x9610: no RT_STS (Not Found)
+00:00:17.872 : [DXE  ] [WARN] UkeButtonsDxe: sweep pad 15 (gpio16) reg 0x9710: no RT_STS (Not Found)
+00:00:17.886 : [DXE  ] [WARN] UkeButtonsDxe: sweep key 0 pon scan 0x102 sid 0 reg 0x1310 raw 0x10 bit 0x80 active high -> released
+00:00:17.901 : [DXE  ] [WARN] UkeButtonsDxe: sweep key 1 pon scan 0x2 sid 0 reg 0x1310 raw 0x10 bit 0x40 active high -> released
+00:00:17.916 : [DXE  ] [WARN] UkeButtonsDxe: sweep key 2 gpio scan 0x1 sid 1 reg 0x8D10 raw 0x1 bit 0x1 active low -> released
+00:00:17.937 : [DXE  ] [WARN] UkeButtonsDxe: sweep pon sid 0 base 0x1300 subtype 0x9 rt_sts 0x10
+00:00:17.958 : [DXE  ] [LOAD] Loading driver at 0x000ADA47000 EntryPoint=0x000ADA48050 SmbiosDxe.efi
+00:00:17.978 : [DXE  ] [LOAD] Loading driver at 0x000AD887000 EntryPoint=0x000AD888050 SmBiosTableDxe.efi
+00:00:17.991 : [DXE  ] [ERR ] Failed to Locate Clock Protocol! Status = Not Found
+00:00:18.005 : [DXE  ] [ERR ] Failed to Locate DDR Info Protocol! Status = Not Found
+00:00:18.018 : [DXE  ] [ERR ] Failed to Locate Chip Info Protocol! Status = Not Found
+00:00:18.032 : [DXE  ] [ERR ] PlatformUpdateSmBiosType1: Failed to get Chip ID String! Status = Not Ready
+00:00:18.045 : [DXE  ] [ERR ] PlatformUpdateSmBiosType4: Failed to get Cluster 2 Speeds! Status = Not Ready
+00:00:18.059 : [DXE  ] [ERR ] PlatformUpdateSmBiosType17: Failed to get DDR Details! Status = Not Ready
+00:00:18.072 : [DXE  ] [ERR ] PlatformUpdateSmBiosType17: Failed to get DDR Speeds! Status = Not Ready
+00:00:18.092 : [DXE  ] [LOAD] Loading driver at 0x000AD8E9000 EntryPoint=0x000AD8EA050 UniXNUDxe.efi
+00:00:18.113 : [DXE  ] [LOAD] Loading driver at 0x000AD713000 EntryPoint=0x000AD714050 UkeUsbLogDxe.efi
+00:00:18.126 : [DXE  ] [WARN] UKE-LOG: driver entry
+00:00:18.146 : [DXE  ] [LOAD] Loading driver at 0x000AD8E0000 EntryPoint=0x000AD8E1050 IortDtDxe.efi
+00:00:19.154 : [DXE  ] [ERR ] Failed to Find UFS IORT Node!
+00:00:19.167 : [DXE  ] [ERR ] Error: Image at 000AD8E0000 start failed: Aborted
+00:00:19.187 : [DXE  ] [LOAD] Loading driver at 0x000AD8E2000 EntryPoint=0x000AD8E3050 BootGraphicsResourceTableDxe.efi
+00:00:19.207 : [DXE  ] [LOAD] Loading driver at 0x000AD69D000 EntryPoint=0x000AD69E050 SetupBrowser.efi
+00:00:22.237 : [DXE  ] [WARN] UKE-LOG: ready-to-boot hold=20
+00:00:22.250 : [DXE  ] [WARN] --- pram 0xFF800000 (3584 KiB) from the previous boot ---
+00:00:22.264 : [DXE  ] [WARN] pram head: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:22.277 : [DXE  ] [WARN] pram slot 0x1000: <no printable text>
+00:00:22.290 : [DXE  ] [WARN] pram slot 0x1100: <no printable text>
+00:00:22.303 : [DXE  ] [WARN] pram slot 0x1200: <no printable text>
+00:00:22.316 : [DXE  ] [WARN] pram slot 0x1000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:22.330 : [DXE  ] [WARN] pram slot 0x1200 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:22.914 : [DXE  ] [WARN] pram find "UKEUSB": not present in 3584 KiB
+00:00:23.498 : [DXE  ] [WARN] pram find "UKELASTLOG": not present in 3584 KiB
+00:00:23.511 : [DXE  ] [WARN] pram slot 0x37F000: <no printable text>
+00:00:23.524 : [DXE  ] [WARN] pram slot 0x37F100: <no printable text>
+00:00:23.537 : [DXE  ] [WARN] pram slot 0x37F000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.550 : [DXE  ] [WARN] pram slot 0x37F010 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.564 : [DXE  ] [WARN] pram slot 0x37F020 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.577 : [DXE  ] [WARN] pram slot 0x37F030 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.591 : [DXE  ] [WARN] pram slot 0x37F040 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.611 : [DXE  ] [WARN] pram slot 0x37F100 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.624 : [DXE  ] [WARN] pram slot 0x37F110 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.638 : [DXE  ] [WARN] pram slot 0x37F120 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.651 : [DXE  ] [WARN] pram slot 0x37F130 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:23.665 : [DXE  ] [WARN] pram slot 0x37F140 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:24.249 : [DXE  ] [WARN] pram find "QCOMUSB": not present in 3584 KiB
+00:00:24.801 : [DXE  ] [WARN] --- pram end: 0 KiB of text kept in 0 lines ---
+00:00:24.815 : [DXE  ] [WARN] pram first text: <none: DRAM did not survive, or the kernel never wrote>
+00:00:24.988 : [DXE  ] [WARN] --- boot log page 1 (vol-up next, vol-down continue) ---
+00:00:25.001 : [DXE  ] [WARN] UKE-LOG: driver entry
+00:00:25.001 : [DXE  ] [WARN] UKE-LOG: ready-to-boot hold=20
+00:00:25.001 : [DXE  ] [WARN] --- pram 0xFF800000 (3584 KiB) from the previous boot ---
+00:00:25.001 : [DXE  ] [WARN] pram head: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.001 : [DXE  ] [WARN] pram slot 0x1000: <no printable text>
+00:00:25.001 : [DXE  ] [WARN] pram slot 0x1100: <no printable text>
+00:00:25.068 : [DXE  ] [WARN] pram sloUKE-LOG: ready-to-boot hold=20
+00:00:25.068 : [DXE  ] [WARN] --- pram 0xFF800000 (3584 KiB) from the previous boot ---
+00:00:25.068 : [DXE  ] [WARN] pram head: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.068 : [DXE  ] [WARN] pram slot 0x1000: <no printable text>
+00:00:25.068 : [DXE  ] [WARN] pram slot 0x1100: <no printable text>
+00:00:25.125 : [DXE  ] [WARN] pram slot 0x1200: <no printabl--- pram 0xFF800000 (3584 KiB) from the previous boot ---
+00:00:25.125 : [DXE  ] [WARN] pram head: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.125 : [DXE  ] [WARN] pram slot 0x1000: <no printable text>
+00:00:25.125 : [DXE  ] [WARN] pram slot 0x1100: <no printable text>
+00:00:25.125 : [DXE  ] [WARN] pram slot 0x1200: <no printable text>
+00:00:25.181 : [DXE  ] [WARN] pram slot 0x1000 raw: Fpram head: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.181 : [DXE  ] [WARN] pram slot 0x1000: <no printable text>
+00:00:25.181 : [DXE  ] [WARN] pram slot 0x1100: <no printable text>
+00:00:25.181 : [DXE  ] [WARN] pram slot 0x1200: <no printable text>
+00:00:25.181 : [DXE  ] [WARN] pram slot 0x1000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.238 : [DXE  ] [WARN] pram slot pram slot 0x1000: <no printable text>
+00:00:25.238 : [DXE  ] [WARN] pram slot 0x1100: <no printable text>
+00:00:25.238 : [DXE  ] [WARN] pram slot 0x1200: <no printable text>
+00:00:25.238 : [DXE  ] [WARN] pram slot 0x1000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.285 : [DXE  ] [WARN] pram slot 0x1200 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FFpram slot 0x1100: <no printable text>
+00:00:25.285 : [DXE  ] [WARN] pram slot 0x1200: <no printable text>
+00:00:25.285 : [DXE  ] [WARN] pram slot 0x1000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.285 : [DXE  ] [WARN] pram slot 0x1200 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.348 : [DXE  ] [WARN] pram find "UKEUSB": not present in 35pram slot 0x1200: <no printable text>
+00:00:25.348 : [DXE  ] [WARN] pram slot 0x1000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.348 : [DXE  ] [WARN] pram slot 0x1200 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.348 : [DXE  ] [WARN] pram find "UKEUSB": not present in 3584 KiB
+00:00:25.394 : [DXE  ] [WARN] pram find "UKELASTLOG": not prepram slot 0x1000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.394 : [DXE  ] [WARN] pram slot 0x1200 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.394 : [DXE  ] [WARN] pram find "UKEUSB": not present in 3584 KiB
+00:00:25.394 : [DXE  ] [WARN] pram find "UKELASTLOG": not present in 3584 KiB
+00:00:25.441 : [DXE  ] [WARN] pram slot 0x37F000: <pram slot 0x1200 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.441 : [DXE  ] [WARN] pram find "UKEUSB": not present in 3584 KiB
+00:00:25.441 : [DXE  ] [WARN] pram find "UKELASTLOG": not present in 3584 KiB
+00:00:25.441 : [DXE  ] [WARN] pram slot 0x37F000: <no printable text>
+00:00:25.441 : [DXE  ] [WARN] pram slot 0x37F100: <no printable text>
+00:00:25.498 : [DXE  ] [WARN] pram slot 0xpram find "UKEUSB": not present in 3584 KiB
+00:00:25.498 : [DXE  ] [WARN] pram find "UKELASTLOG": not present in 3584 KiB
+00:00:25.498 : [DXE  ] [WARN] pram slot 0x37F000: <no printable text>
+00:00:25.498 : [DXE  ] [WARN] pram slot 0x37F100: <no printable text>
+00:00:25.498 : [DXE  ] [WARN] pram slot 0x37F000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.554 : [DXE  ] [WARN] pram slot pram find "UKELASTLOG": not present in 3584 KiB
+00:00:25.554 : [DXE  ] [WARN] pram slot 0x37F000: <no printable text>
+00:00:25.554 : [DXE  ] [WARN] pram slot 0x37F100: <no printable text>
+00:00:25.554 : [DXE  ] [WARN] pram slot 0x37F000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.601 : [DXE  ] [WARN] pram slot 0x37F010 raw: FF FF FF FF FF FF FF FF  FF FFpram slot 0x37F000: <no printable text>
+00:00:25.601 : [DXE  ] [WARN] pram slot 0x37F100: <no printable text>
+00:00:25.601 : [DXE  ] [WARN] pram slot 0x37F000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.601 : [DXE  ] [WARN] pram slot 0x37F010 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.648 : [DXE  ] [WARN] pram slot 0x37F020 raw: FF FFpram slot 0x37F100: <no printable text>
+00:00:25.648 : [DXE  ] [WARN] pram slot 0x37F000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.648 : [DXE  ] [WARN] pram slot 0x37F010 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.684 : [DXE  ] [WARN] pram slot 0x37F020 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FFpram slot 0x37F000 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.684 : [DXE  ] [WARN] pram slot 0x37F010 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.684 : [DXE  ] [WARN] pram slot 0x37F020 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.737 : [DXE  ] [WARN] pram slot 0x37F030 raw: FF FF FF FF pram slot 0x37F010 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.737 : [DXE  ] [WARN] pram slot 0x37F020 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.737 : [DXE  ] [WARN] pram slot 0x37F030 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.788 : [DXE  ] [WARN] pram slot 0x37F040 raw: FF FF FF FF pram slot 0x37F020 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.788 : [DXE  ] [WARN] pram slot 0x37F030 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.788 : [DXE  ] [WARN] pram slot 0x37F040 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.839 : [DXE  ] [WARN] pram slot 0x37F100 raw: FF FF FF FF pram slot 0x37F030 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.839 : [DXE  ] [WARN] pram slot 0x37F040 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.839 : [DXE  ] [WARN] pram slot 0x37F100 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.889 : [DXE  ] [WARN] pram slot 0x37F110 raw: FF FF FF FF pram slot 0x37F040 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.889 : [DXE  ] [WARN] pram slot 0x37F100 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.889 : [DXE  ] [WARN] pram slot 0x37F110 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.940 : [DXE  ] [WARN] pram slot 0x37F120 raw: FF FF FF FF pram slot 0x37F100 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.940 : [DXE  ] [WARN] pram slot 0x37F110 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.940 : [DXE  ] [WARN] pram slot 0x37F120 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.991 : [DXE  ] [WARN] pram slot 0x37F130 raw: FF FF FF FF pram slot 0x37F110 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.991 : [DXE  ] [WARN] pram slot 0x37F120 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:25.991 : [DXE  ] [WARN] pram slot 0x37F130 raw: FF FF FF FF FF FF FF FF  FF FF FF FF FF FF FF FF
+00:00:26.041 : [DXE  ] [WARN] pram slot 0x37F140 raw: FF FF FF FF pram slot 0x37F120 raw: FF F
+<<<MISSING BLOCK 47>>>
+
+<<<MISSING BLOCK 48>>>
+
+<<<MISSING BLOCK 49>>>
+6.993 : [DXE  ] [WARN] UKE-CORE: mode=2 en_pwropt=2 mdwidth_bits=64 ram1_depth=3462 ram2_depth=2208
+00:00:27.006 : [DXE  ] [WARN] UKE-CORE: gctl=00102000 dcfg=00080805 ghw0=4020400A ghw1=17013C42 ghw7=08A00D86
+00:00:27.020 : [DXE  ] [WARN] UKE-FIFO: txfifo 00000043 0043030D 03500083 03D3030D (0xc300..0xc30c)
+00:00:27.033 : [DXE  ] [WARN] UKE-RCG: cmd=00000000 cfg=00100105 m=00000000 n=00000000 d=00000000 (usb30_prim_master_clk_src)
+00:00:27.047 : [DXE  ] [WARN] UKE-PHYD: eusb2 088e3000 window, 85 words, 8 per line
+00:00:27.060 : [DXE  ] [WARN] UKE-PHYD: 000 00000000 00000000 01010101 20202020 00000000 00000000 00000000 00000000
+00:00:27.074 : [DXE  ] [WARN] UKE-PHYD: 020 03030303 00000000 00000000 00000000 0000
+<<<MISSING BLOCK 51>>>
+
+<<<MISSING BLOCK 52>>>
+rds)
+00:00:27.270 : [DXE  ] [WARN] UKE-QMP: [0] +1C14 48484848
+00:00:27.282 : [DXE  ] [WARN] UKE-QMP: [1] +1F08 C0C0C0C0
+00:00:27.295 : [DXE  ] [WARN] UKE-QMP: [2] +1F14 00000000
+00:00:27.308 : [DXE  ] [WARN] UKE-QMP: [3] +1C40 00000000
+00:00:27.320 : [DXE  ] [WARN] UKE-QMP: [4] +1C00 01010101
+00:00:27.333 : [DXE  ] [WARN] UKE-QMP: [5] +1C44 00000000
+00:00:27.346 : [DXE  ] [WARN] UKE-QMP: [6] absent in qcom,qmp-phy-reg-offset
+00:00:27.359 : [DXE  ] [WARN] UKE-QMP: [7] +0008 00000000
+00:00:27.372 : [DXE  ] [WARN] UKE-QMP: [8] +0004 01010101
+00:00:27.384 : [DXE  ] [WARN] UKE-QMP: [9] +001C 00000000
+00:00:27.397 : [DXE  ] [WARN] UKE-QMP: [10] +0000 01010101
+00:00:27.410 : [DXE  ] [WARN] UKE-QMP: [11] +0010 0000000
+<<<MISSING BLOCK 54>>>
+
+<<<MISSING BLOCK 55>>>
+
+<<<MISSING BLOCK 56>>>

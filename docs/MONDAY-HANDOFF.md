@@ -1,65 +1,60 @@
-# 周末无人值守结果 / 周一操作说明（2026-12-26 08:57 CST）
+# 小米平板 7（uke）macOS 27.3 刷机 — 当前状态与操作（2026-12-28 18:10 CST 更新）
 
-## 当前状态（一句话）
+## 一句话
 
-- **构建已全绿**：最新 `images-macos-27.3-uke`（run 51867173403，artifact 17883225325）已下载并验证：boot.img **无 ramdisk**（1,155,072 B，kernel_size 1,143,549，ramdisk_size=0），payload.img 80 MiB，UEFI 已包含 6 个 Mu_Basecore 板级补丁并关闭 Secure Boot（ENABLE_SECUREBOOT=0）。
-- **但首启尚未确认**：之前两次刷机（DEBUG+SB1 缺 Mu 补丁；RELEASE+SB0 也缺 Mu 补丁）都在约 5.6 秒回到 fastboot；之后补上 Mu 补丁重新构建出最终产物，但平板从 22:27Z（06:27 CST）起**从 USB 消失**（adb/fastboot/全部 USB 设备均无）。怀疑平板自动关机/休眠，没有物理按键可唤醒。
-- **重要提醒（不要误以为“只差重启”）**：带 Mu 补丁的最终镜像（`boot-final-part.img` + `vendor_boot_final.img`）是在平板离线之后才构建的，**从未在实机上跑过**。所以目前只能确定到“构建全绿 + 补丁修好了已知缺陷”；“重启后就能进 macOS”是假设、不是已验证事实。平板重新上电后，auto-test 会先刷入最终镜像并重启；若仍 ~5–6 秒回 fastboot，说明 Mu 补丁假设不成立，需按下面“失败排查”继续（OrangeFox 已下载在 `D:\mipad\orangefox\`，可刷 `recovery_a` 读 logfs；也可试 `fastboot oem ramdump fat`）。
-- 所以周一你看到的状态可能是：**平板黑屏/关机**（需要你按电源键），也可能是它自己已经跑起来（未验证）。请按下面步骤。
+- **构建全绿**（run 51867173403）；**UEFI 卡点已查明并修复**：自编 boot 必须带 AVB footer 且 footer 里要有 `com.android.build.boot.os_version` 等 3 个 stock 属性。补好 footer 的 `boot-props-avb.img` 已实机证明能让 UEFI 真正跑起来（17:20 刷入后设备不再 6 秒回 fastboot；用户录屏的 UniXNU 二维码日志解出 48/57 块，Uke*/UniXNU/DarwinBoot 全部加载）。
+- **UEFI 的定时器是坏的**（日志 `UKE-BEAT timer probe: 0 callbacks in 2 s`）→ UniXNU 菜单的 timeout 永远不会触发，会一直停在菜单/二维码页等按键；而平板只有 3 个键（音量上/下/电源），电源键=SCAN_SUSPEND，二维码页只在 Enter/ESC 退出 → **只能用长按电源 15–20 秒强制关机**。
+- 已做 **免按键自动启动的 payload**：`vendor_boot_auto.img`（`unixnu.toml`: `timeout = 0`, `default = "xnu"`, `data-reset=1`），进菜单立即启动 macOS，不需按键。
+- 后台 `flash-macos-autoboot.ps1`（job pwsh-8627b0f29b304068）正等 fastboot，一出现且电量合格（`battery-soc-ok: yes` 且 ≥3700 mV）就自动：刷 `userdata-root.img`（17.6 GB）→ `boot_a = boot-props-avb.img` → `vendor_boot_a = vendor_boot_auto.img` → 重启进 macOS。日志 `D:\mipad\flash-macos-auto.log`。
 
-## 周一实况（12-28 09:38 CST）
+## 现在请做（一步）
 
-- 用户长按电源键后：**屏幕显示开机 log，随即出现“没电”图标** → 平板电池已耗尽（离线 50+ 小时，且离线前刷的是 stock boot_a + OrangeFox recovery_a + 自定义 vendor_boot_a，可能一直停在 OrangeFox/充放电循环里把电耗光）。USB 上仍无枚举（空电充电时只显示电池图标）。
-- **第一步：充电**。用原装充电器（或 PD 充电头 + 原装线）充 30–60 分钟到 ≥40–50% 再动；期间 `auto-watch` 看不到设备是正常的。不要靠电脑 USB 口慢充来等（功率太低）。
-- 充好电后：拔掉充电器，把平板用**数据线**接回这台电脑；若没自动开机就长按电源键 10–15 秒开机。`auto-watch`（job pwsh-4bd181ce492d47a5，运行到 12-30 03:04 CST）会检测到 uke 的 fastboot/adb，自动刷最终 `boot-final-part.img` + `vendor_boot_final.img`（不碰 userdata）并重启验证；失败自动进 OrangeFox 抓 logfs。
-- 注意：**首次启动 `data-reset=1` 会向 UFS 写 17 GB 的 Data 卷**，电量太低时可能中途断电，所以务必先充到 ≥40–50%。成功进桌面后再换 `vendor_boot_daily.img`（见下文第 5 条）。
-- 平板离线时设备上的状态：`boot_a` = stock Android boot，`vendor_boot_a` = 自定义 payload（data-reset=1），`recovery_a` = OrangeFox；userdata 已刷好 macOS root（17.6 GiB 镜像已写入，除非被重置否则不用重刷）。
+1. 长按平板电源键 **15–20 秒**强制关机（它现在停在 UniXNU 的 Advanced Logger 二维码页，按键退不出去）。
+2. 关机后，**按住音量下键不放**，把数据线插到这台电脑 → 屏幕出现 **FASTBOOT** 小字松手。
+3. 之后不用管：脚本会自动刷（约 7 分钟），然后自动重启进 macOS 首启（`data-reset=1` 初始化 Data，耐心等几分钟）。
+   - 如果脚本已经过期（45 分钟窗口），手动重跑：
+     `pwsh -NoProfile -ExecutionPolicy Bypass -File D:\mipad\tools\flash-macos-autoboot.ps1`
+   - 电量不够时脚本会等（不会硬刷）；如它提示电量低，就用小米原装充电器充到 60%+ 后重进 fastboot。
 
-## 12-28 10:36 CST 更新：插超级快充后自动开机卡在 “powered by android”
+## 关键文件（本机 D:\mipad）
 
-- 分区现状（离线前留下）：`boot_a` = 原厂 Android boot，`vendor_boot_a` = macOS payload，`recovery_a` = OrangeFox → 插电自动开机时 Android 内核因 vendor_ramdisk 不是 Android 的而卡在 “powered by android”（不是 macOS），所以耗电、几乎不充电。
-- 需要进 **fastboot**：电源键 + 音量下键按住约 10–15 s（或长按电源键 15 s 强制断电，再按住音量下同时插 USB/按电源）。看到 FASTBOOT 小字后连到电脑，auto-watch 会自动刷 `boot-final-part.img` + `vendor_boot_final.img` 并重启验证 macOS。
-## 周一请先做
+| 文件 | 说明 |
+|---|---|
+| `.pi-board\fields\flux-1798449249942--field-1798449249974\artifacts\boot-props-avb.img` | **可用 boot_a**：BootShim + RELEASE SB0 + 6 Mu 补丁 UEFI FD（`8afc69f2`）+ stock 3 props AVB footer（sha256 `5b7e3c27…`） |
+| `build\images-final\vendor_boot_auto.img` | payload `timeout=0 default=xnu data-reset=1`（首次进 macOS 用） |
+| `build\images-final\vendor_boot_final.img` | payload `timeout=3 default=xnu data-reset=1`（需按键，不建议） |
+| `build\images-final\vendor_boot_charge.img` | payload `timeout=3 default=shutdown data-reset=0`（充电安全测试用） |
+| `build\images-final\vendor_boot_daily.img` | payload `data-reset=0`（macOS 跑起来之后的日常版） |
+| `build\userdata\userdata-root.img` | 17.6 GB SHNGROOT v2 macOS root/Data 镜像（sha256 `35b1c581…`） |
+| `qrlog\partial_raw_text.txt` | 从 OPPO 录屏二维码解出的 UEFI 日志（48/57 块，35 KB） |
+| `tools\flash-macos-autoboot.ps1` | 自动刷 macOS 脚本（带电量门限） |
+| `tools\avbtool.py` | 已修 `/dev/urandom` → `os.urandom`（Windows 可用） |
+| `D:\uke-rom\rom\uke_images_OS3.0.306.0.WOZCNXM_16.0\images\boot.img` / `vendor_boot.img` | 原厂 Android（回滚 Android 用；userdata 也已是原厂） |
 
-1. 看平板屏幕：如果已是 macOS 桌面（自动登录），任务完成，直接告诉我即可。
-2. 如果是黑屏/无反应：**长按电源键约 10–15 秒**强制重启/开机（USB 已连着电脑）。如果进的是 Android/OrangeFox，也没关系，下一步会自动处理。
-3. 保证这台 Windows 和 DSH 还在运行（后台 `auto-test` job `pwsh-288ef12883d840ee`，72 小时等待；它每 5 秒检查 adb/fastboot，一出现就会自动刷机并重启，日志 `D:\mipad\auto-test.log`）。
-   - 如果 job 不在了，在 PowerShell 运行：
-     `pwsh -NoProfile -ExecutionPolicy Bypass -File D:\mipad\tools\auto-test.ps1`
-   - 它会：若 adb 在则 `adb reboot bootloader` → `fastboot flash boot_a D:\mipad\build\images-final\boot-final-part.img` → `fastboot flash vendor_boot_a D:\mipad\build\images-final\vendor_boot_final.img` → `fastboot set_active a` → `fastboot reboot` → 观察 150 秒。
-4. 若不想自动、手动刷：
-   ```powershell
-   fastboot flash boot_a        D:\mipad\build\images-final\boot-final-part.img
-   fastboot flash vendor_boot_a D:\mipad\build\images-final\vendor_boot_final.img
-   fastboot set_active a
-   fastboot reboot
-   ```
-   userdata 已经刷好（`userdata-root.img` 17.6 GB 在 `D:\mipad\build\userdata\`，无需重刷；只有想重置 Data 才需要）。
-5. 首启（data-reset=1）需要几分钟；屏幕会有 `-v -uketextconsole` 文字，之后进入 macOS 桌面（seed 已做 skip-setup + 自动登录 `uke:uke1234`）。
-   - **首启成功进入桌面后**，请把 vendor_boot 换成日常版（只把 `data-reset=1` 改成 `0`，不碰 userdata/boot）：
-     ```powershell
-     adb reboot bootloader      # 或在 macOS 里无法 adb 时，关机后按 电源+音量下 进 fastboot
-     fastboot flash vendor_boot_a D:\mipad\build\images-final\vendor_boot_daily.img
-     fastboot set_active a
-     fastboot reboot
-     ```
-     当前 `vendor_boot_final.img` 是**首启一次性镜像**（带 `data-reset=1`），不要长期带着它重启；`vendor_boot_daily.img` 已去掉 `data-reset=1`（其余参数相同），Data 不会每次重置。
+## 复现 boot-props-avb.img（如文件丢失）
 
-## 若刷入后仍然 ~6 秒回 fastboot（失败排查）
+```powershell
+# 1) 取 boot-final-part.img 前 1,155,072 字节（真实 boot 大小：4096 + align(1,143,549)）
+python -c "d=open(r'D:\mipad\build\images-final\boot-final-part.img','rb').read(1155072); open(r'D:\mipad\build\images-final\boot-base-1155072.bin','wb').write(d)"
+# 2) 加未签名 AVB footer + 3 个 stock prop
+python D:\mipad\tools\avbtool.py add_hash_footer --image D:\mipad\build\images-final\boot-base-1155072.bin `
+  --partition_size 100663296 --partition_name boot --algorithm NONE --rollback_index 1769904000 `
+  --prop "com.android.build.boot.os_version:14" `
+  --prop "com.android.build.boot.fingerprint:Xiaomi/uke/uke:14/UKQ1.240624.001/OS3.0.306.0.WOZCNXM:user/release-keys" `
+  --prop "com.android.build.boot.security_patch:2026-02-01"
+```
+（`avbtool.py` 在 `D:\mipad\tools\`，已把 `open('/dev/urandom')` 改成 `os.urandom`，否则 Windows 上失败；输出文件即输入文件原地加 footer，注意先备份。）
 
-- 先保留现场：不要 wipe；记录 `fastboot getvar slot-retry-count:a` / `slot-unbootable:a`，日志 `D:\mipad\auto-test.log`。
-- 之前已确认失败与 payload/vendor_boot 无关（stock vendor_boot 也是 6 s 回 fastboot）。
-- 现在产物已包含正确 Mu 补丁（Gic-Spurious/Auth-Service/Boot-Manager/Timer/Usb-Bus/Cpu-Exception-Persist）和 PlatformPeiLibNull、SB0；若仍失败，下一步建议：
-  1. 用 `D:\mipad\orangefox\orangefox-r12-uke-modded-v003.img` 刷 `recovery_a`（boot_a 只能装 96 MiB，OrangeFox 100 MiB；但 `fastboot flash recovery_a` 可以，100 MiB 分区），先刷 stock boot_a/vendor_boot_a 再 `fastboot reboot recovery` 进 OrangeFox root adb，dump `logfs` 看 stock UEFI 是否拒绝 boot_a/AVB；
-  2. 尝试带 AVB footer 的 hybrid boot（`D:\mipad\build\uefi-diag\boot-RELEASE-hybrid-avb.img`）或 permissive vbmeta；
-  3. 用 `fastboot oem ramdump fat`（存在此命令）抓 DRAM 里的 UEFI pram/UkePersist 日志（UKE_PERSIST_BASE=0xA7605000，crash 块 +0x400；UEFI Advanced Logger 在内存）。
-- 详细时间线与证据都在 `docs/WORKLOG-2026-12-25.md`（仓库）和 `D:\mipad\PROGRESS.md`。
+## 为什么之前一直失败（根因链，已验证）
 
-## 关键文件
+1. **缺 AVB footer** → ABL 报 `avb_footer.c:41 Footer magic is incorrect` / `invalid vbmeta header` → 6 秒回 fastboot。
+2. **有 footer 但没 props** → 解锁 orange 下 `OK_NOT_SIGNED` 不致命，但接着报 `Footer osP_version prop not found` + `Boot image header OS version == 0` → `LoadImageAndAuthVB2() status: Invalid Parameter` → `No bootable slots found` → fastboot。
+3. **补上 3 个 props + rollback_index 1769904000** → ABL 放行，BootShim+UEFI 执行（实机证实）。
+4. UEFI 起来后，**旧 SB0 FD（无 SB1 DEBUG）** 与 **timer 失效** 导致菜单永不超时；用 `timeout=0` 的 payload 绕过。
 
-- 最终产物：`D:\mipad\build\images-final\`（`boot-final-part.img`、`vendor_boot_final.img`、`macos-27.3-uke/` 原始 artifact 内容）。
-- userdata：`D:\mipad\build\userdata\userdata-root.img`（已刷入平板，sha256 35b1c581…）。
-- 原始 stock 备份/恢复：`D:\uke-dump\stock\`（boot_a.img、vendor_boot_a.img、vbmeta_a.img 等）；OrangeFox：`D:\mipad\orangefox\orangefox-r12-uke-modded-v003.img`（需刷到 recovery_a）。
-- 绝对不要 `fastboot oem lock` / `flash_all_lock`。
-- 代理 selector 可能在结束时恢复为 `♻️ Auto`；若需访问 GitHub 用 `127.0.0.1:7890`。
+## 其它已验证事实
 
+- `adb devices` 里的 `3B164Q009U000000 product:PME110` 是 **OPPO/一加手机**，不是平板；脚本只认 `717d9bc1`。
+- 平板串口/USB adb 在 UniXNU 阶段没有；唯一日志通道是面板二维码（Tools → Advanced Logger）或 UEFI 的 `UKE-LOG` USB MSD 窗口（20 秒）。
+- 二维码 OneSend 帧格式（`AdvancedLogDxe.c`）：帧 752 B = 28 B 头（`OS` magic, ver, flags, session u32, seq u32, blockCount u32, blockLen u16, rsv u16, payloadLen u32, payloadChecksum u32）+ 720 B payload + 4 B CRC32（前缀 CRC，小端）。seq 与 block 的关系 `seq = block + block/4`。解码脚本：`D:\mipad\qrlog\decode_multiscale.py`（pyzbar 多尺度 0.35/0.5/0.75/1.0）→ 块存 `qrlog\blocks\NNN.bin` → `assemble_log.py` 拼文本。
+- 不要把 `boot-final-part.img`（无 footer）直接刷 `boot_a`；不要 `oem lock`；用户 data 里没有任何 macOS 数据（从未启动过）。
