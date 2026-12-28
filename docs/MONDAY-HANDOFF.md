@@ -1,3 +1,10 @@
+# 最新状态（20:47 UTC / 04:47 CST 12-29）
+
+- **19:46:48 已刷好 macOS 首启组合并重启**：`boot_a = boot-props-avb.img`（已验证的 UEFI+AVB props）、`vendor_boot_a = vendor_boot_auto.img`（payload timeout=0, default=xnu, data-reset=1）、`userdata = userdata-root.img`（17.6 GB，19:01 已刷 57/57 OKAY）。
+- 设备自 19:46:49 起 **away 满 60 分钟**（无 fastboot/adb/USB 枚举），期间没有人为打扰。比 19:01 第一次尝试（706 s 后被用户手动重启）长得多——**可能 macOS 正在首启（慢），也可能 xnu 挂了**，需看屏幕确认。
+- 用户回来先看屏幕：若是 macOS 桌面/登录界面 → 成功；若黑屏/卡死 → 长按电源 15–20 s 再进 fastboot 告知；届时按下面步骤抓 `last panic`（UniXNU 菜单 Info 行）和 Tools→Advanced Logger 二维码（OPPO 录屏，我解码）。
+- 注意：`adb devices` 里的 `3B164Q009U000000` 是 OPPO 手机（PME110），不是平板。
+- 19:01 第一次尝试的 706 s：19:01:43 reboot → 19:13:29 fastboot（用户手动重启）。期间 19:04 用户按过电源键（当时以为菜单/卡屏）。
 # 小米平板 7（uke）macOS 27.3 刷机 — 当前状态与操作（2026-12-28 18:10 CST 更新）
 
 ## 一句话
@@ -58,3 +65,4 @@ python D:\mipad\tools\avbtool.py add_hash_footer --image D:\mipad\build\images-f
 - 平板串口/USB adb 在 UniXNU 阶段没有；唯一日志通道是面板二维码（Tools → Advanced Logger）或 UEFI 的 `UKE-LOG` USB MSD 窗口（20 秒）。
 - 二维码 OneSend 帧格式（`AdvancedLogDxe.c`）：帧 752 B = 28 B 头（`OS` magic, ver, flags, session u32, seq u32, blockCount u32, blockLen u16, rsv u16, payloadLen u32, payloadChecksum u32）+ 720 B payload + 4 B CRC32（前缀 CRC，小端）。seq 与 block 的关系 `seq = block + block/4`。解码脚本：`D:\mipad\qrlog\decode_multiscale.py`（pyzbar 多尺度 0.35/0.5/0.75/1.0）→ 块存 `qrlog\blocks\NNN.bin` → `assemble_log.py` 拼文本。
 - 不要把 `boot-final-part.img`（无 footer）直接刷 `boot_a`；不要 `oem lock`；用户 data 里没有任何 macOS 数据（从未启动过）。
+
