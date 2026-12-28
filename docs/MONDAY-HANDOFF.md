@@ -15,6 +15,10 @@
 - 注意：**首次启动 `data-reset=1` 会向 UFS 写 17 GB 的 Data 卷**，电量太低时可能中途断电，所以务必先充到 ≥40–50%。成功进桌面后再换 `vendor_boot_daily.img`（见下文第 5 条）。
 - 平板离线时设备上的状态：`boot_a` = stock Android boot，`vendor_boot_a` = 自定义 payload（data-reset=1），`recovery_a` = OrangeFox；userdata 已刷好 macOS root（17.6 GiB 镜像已写入，除非被重置否则不用重刷）。
 
+## 12-28 10:36 CST 更新：插超级快充后自动开机卡在 “powered by android”
+
+- 分区现状（离线前留下）：`boot_a` = 原厂 Android boot，`vendor_boot_a` = macOS payload，`recovery_a` = OrangeFox → 插电自动开机时 Android 内核因 vendor_ramdisk 不是 Android 的而卡在 “powered by android”（不是 macOS），所以耗电、几乎不充电。
+- 需要进 **fastboot**：电源键 + 音量下键按住约 10–15 s（或长按电源键 15 s 强制断电，再按住音量下同时插 USB/按电源）。看到 FASTBOOT 小字后连到电脑，auto-watch 会自动刷 `boot-final-part.img` + `vendor_boot_final.img` 并重启验证 macOS。
 ## 周一请先做
 
 1. 看平板屏幕：如果已是 macOS 桌面（自动登录），任务完成，直接告诉我即可。
@@ -58,3 +62,4 @@
 - 原始 stock 备份/恢复：`D:\uke-dump\stock\`（boot_a.img、vendor_boot_a.img、vbmeta_a.img 等）；OrangeFox：`D:\mipad\orangefox\orangefox-r12-uke-modded-v003.img`（需刷到 recovery_a）。
 - 绝对不要 `fastboot oem lock` / `flash_all_lock`。
 - 代理 selector 可能在结束时恢复为 `♻️ Auto`；若需访问 GitHub 用 `127.0.0.1:7890`。
+
