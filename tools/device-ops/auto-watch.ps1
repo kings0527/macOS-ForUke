@@ -88,6 +88,14 @@ while ((Get-Date) -lt $end) {
         }
     }
     Log "fastboot: $($f -replace "`n",' ')"
+    # Do not flash or boot a critically empty battery: the bootloader reports battery-soc-ok=no then.
+    # Ask the user to charge with the wall charger; keep waiting until the battery is ready.
+    $socOk = (& $fb getvar battery-soc-ok 2>&1 | Out-String)
+    if ($socOk -match 'battery-soc-ok:\s*no') {
+        Log 'battery-soc-ok=no (battery too low); waiting for charge; not flashing'
+        Start-Sleep -Seconds 60
+        continue
+    }
     & $fb set_active a 2>&1 | ForEach-Object { Log "set_active: $_" }
     Log 'flashing patched final boot.img (6 Mu patches + SB0, no ramdisk)'
     & $fb flash boot_a $bootImg 2>&1 | ForEach-Object { Log "flash boot_a: $_" }
