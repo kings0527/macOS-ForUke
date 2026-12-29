@@ -23,11 +23,12 @@ on:
           - macos-27.3-26C5035r
         default: macos-27.3-uke
       runner:
-        description: "Runner label: macos-15 (pool was available on a non-fork repo) or macos-26"
+        description: "Runner label: macos-15 (Xcode 16.4, cannot build this tree), macos-26, or macos-latest (the image build-kernel-min uses and builds on)"
         type: choice
         options:
           - macos-15
           - macos-26
+          - macos-latest
         default: macos-15
       seed_run:
         description: "Optional run id of a uke-macos-data-seed-* artifact (build-data-seed.yml) to pass as --data-ramdisk"
