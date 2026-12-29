@@ -317,6 +317,28 @@ jobs:
           print('release bootimg ramdisk override:', addition.strip())
           PY
 
+      # The 16K device tree declares the SM7675 3-cluster AMP layout as E (3x A520) + M (4x A720) +
+      # P (1x X4), and patches/exp-16k/uke-sm7675-x4-scheduler.patch maps M to physical cluster 1
+      # under HAS_MCORE=1. The pinned core's ADT generator only accepts E/P ("XNU reads the cluster
+      # type as an integer character: 'E' or 'P'"), so payload/ADT generation stops at
+      # "cpu@300: unixnu,cluster-type must be 'E' or 'P'". Accept M and pass it through as ord('M')
+      # (the core's own encoding for the other two); no other change to the generator.
+      - name: Accept the 16K M cluster type in the core ADT generator
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('UniXNU/scripts/unixnu/devicetree.py')
+          text = path.read_text()
+          old = "            if kind not in (['E'], ['P']):\n"
+          new = "            if kind not in (['E'], ['M'], ['P']):\n"
+          if old in text:
+              text = text.replace(old, new, 1)
+              path.write_text(text)
+          assert new in path.read_text(), 'devicetree cluster-type check not found'
+          print('devicetree: cluster type M accepted (16K 3-cluster AMP)')
+          PY
+
       - name: package
         working-directory: device
         env:
