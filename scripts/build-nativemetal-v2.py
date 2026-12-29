@@ -214,10 +214,9 @@ def main() -> None:
         '-framework', 'IOKit', *iogpu, '-o', executable,
     )
 
-    # 6. Rewrite Rust PAC indirect calls + strip + ad-hoc sign
+    # 6. Rewrite Rust PAC indirect calls + strip
     run(sys.executable, pac_py, executable, linkmap, archive.name)
     run(strip, '-x', executable)
-    run('codesign', '--force', '--sign', '-', '--identifier', IDENTIFIER, str(executable))
 
     # 7. Bundle metadata
     pin = json.loads((source / 'manifests/mesa_pin.json').read_text(encoding='utf-8'))
@@ -238,6 +237,12 @@ def main() -> None:
         'rust_toolchain': read('rustc', '--version'),
     }
     (res_dir / 'gpu-build.json').write_text(json.dumps(identity, indent=2) + '\n', encoding='utf-8')
+    # 8. Sign the complete bundle, after Info.plist and Resources exist: the bundle signature seals
+    # them through CodeResources. Signing the executable alone before the metadata is written left
+    # `codesign --verify --strict` failing in build-boot-runtime.py's addon_hashes with
+    # "a sealed resource is missing or invalid". The 4 KiB CodeDirectory is the page size the
+    # owner trust cache and AMFI expect for this arm64e bundle.
+    run('codesign', '--force', '--sign', '-', '--pagesize', '4096', '--identifier', IDENTIFIER, str(bundle))
     digest = hashlib.sha256(executable.read_bytes()).hexdigest()
     (output / f'{BUNDLE}.sha256').write_text(f'{digest}  {BUNDLE}.bundle/Contents/MacOS/{BUNDLE}\n', encoding='utf-8')
     print(f'\n[OK] Built {executable} ({executable.stat().st_size} B) sha256={digest}', flush=True)

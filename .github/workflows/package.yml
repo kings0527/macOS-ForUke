@@ -203,6 +203,16 @@ jobs:
           chmod 755 inputs/nmv2-stage/NativeAdrenoMetalV2.bundle/Contents/MacOS/NativeAdrenoMetalV2
           printf '1\n' > inputs/nmv2-stage/NativeAdrenoMetalV2.publish
           printf '1\n' > inputs/nmv2-stage/NativeAdrenoMetal.publish
+          # build-nativemetal-v2.py of the V2 artifact signed the executable before Info.plist and
+          # Resources/gpu-build.json were written, so its bundle signature fails codesign --verify
+          # --strict ("a sealed resource is missing or invalid") in build-boot-runtime.py's
+          # addon_hashes. Re-sign the complete bundle here with a 4 KiB CodeDirectory; the CDHash
+          # that addon_hashes then records is the one this signed bundle actually carries.
+          codesign --force --sign - --pagesize 4096 --identifier org.unixnu.NativeAdrenoMetalV2 \
+            inputs/nmv2-stage/NativeAdrenoMetalV2.bundle
+          codesign --verify --strict --verbose=2 inputs/nmv2-stage/NativeAdrenoMetalV2.bundle
+          codesign --verify --strict --verbose=2 \
+            inputs/nmv2-stage/NativeAdrenoMetalV2.bundle/Contents/MacOS/NativeAdrenoMetalV2
           python3 UniXNU/scripts/addon-add-dir.py \
             inputs/addon/gpuaddon-macos27.bin \
             inputs/addon/gpuaddon-16k.bin \
