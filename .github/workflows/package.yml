@@ -220,23 +220,46 @@ jobs:
             GPUBundles inputs/nmv2-stage
           ls -l inputs/addon/
 
+      # The kernel submodule pin (daafee36 -> TongHuaQWQ/DarwinBoot 80d1695, the old main
+      # branch) predates the 16K loader by three minutes. board.toml and the 16K kernel are
+      # written for the r16-uke branch (README: "Bootloader DarwinBoot r16-uke"): its
+      # DarwinBoot.c fills the ADT's darwinboot-memory-excluded table (owned_memory_excluded_ranges)
+      # and darwinboot-loader-inputs / darwinboot-memory-outside / outside-bs, and sizes the window
+      # from the live UEFI map. The old loader ignores all four placeholders (the tables stay
+      # all-zero), so the first boot died before its console (2026-12-29 17:38, only the three
+      # entry-probe bars on the panel, no kernel text). Check out r16-uke here before the firmware
+      # step builds DarwinBoot.efi.
+      - name: Use the r16-uke DarwinBoot loader (16K excluded ranges + loader inputs)
+        run: |
+          set -euo pipefail
+          cd UniXNU/drivers/DarwinBoot
+          git fetch --depth 1 origin 510e17dcaa750896677a03cbc8eea9a2cdc3616c
+          git checkout --force 510e17dcaa750896677a03cbc8eea9a2cdc3616c
+          git log -1 --format='DarwinBoot r16-uke: %h %s'
+          test -f DarwinBootPkg/Driver/MemoryWindow.h
+          test -f DarwinBootPkg/Driver/LoaderInputs.h
+          grep -n 'define BLOCK_SIZE' DarwinBootPkg/Driver/DarwinBoot.c
+
       # Native 16K kernels need DarwinBoot's physical window base congruent to the kernel base
       # modulo 32 MiB (16 KiB L2 block). The device repository's
       # patches/exp-16k/darwinboot-32mb-block.patch is not applied by any script and its context
       # predates the r16-uke DarwinBoot.c, so make the one-line change in the checked-out
       # submodule before `unixnu build firmware` compiles DarwinBoot.efi. 4K-safe: 2 MiB is a
-      # multiple of the 16K block as well.
+      # multiple of the 16K block as well. The r16-uke line is padded with more spaces than main.
       - name: Align DarwinBoot window to 32 MiB for 16K pages
         run: |
           set -euo pipefail
           test -f UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
           python3 - <<'PY'
+          import re
           from pathlib import Path
           p = Path('UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c')
           s = p.read_text()
-          old = '#define BLOCK_SIZE   SIZE_2MB\n'
-          assert old in s, 'DarwinBoot BLOCK_SIZE line not found'
-          p.write_text(s.replace(old, '#define BLOCK_SIZE   SIZE_32MB\n', 1))
+          s, n = re.subn(r'(?m)^#define BLOCK_SIZE\s+SIZE_2MB\s*$', '#define BLOCK_SIZE   SIZE_32MB', s, count=1)
+          assert n == 1, 'DarwinBoot BLOCK_SIZE line not found'
+          assert 'SIZE_32MB' in s and 'SIZE_2MB' not in '\n'.join(
+              line for line in s.splitlines() if line.startswith('#define BLOCK_SIZE'))
+          p.write_text(s)
           print('DarwinBoot BLOCK_SIZE -> SIZE_32MB')
           PY
 
