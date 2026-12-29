@@ -473,6 +473,47 @@ static void test_aks_16b_16b_acm_magic_dispatch(void) {
     printf("[PASS] test_aks_16b_16b_acm_magic_dispatch\n");
 }
 
+static void test_app_vault_uid_isolation_and_bounds(void) {
+    MinimalSepRegistry reg;
+    uint8_t seed[16] = {9,8,7,6,5,4,3,2,1,0,1,2,3,4,5,6};
+    assert(minimal_sep_registry_init(&reg, 3u, minimal_sep_software_backend(), seed) == kMinimalSepStatusSuccess);
+
+    MinimalSepCapabilities caps;
+    assert(minimal_sep_get_capabilities(&reg, &caps) == kMinimalSepStatusSuccess);
+    assert((caps.capabilities & kMinimalSepCapAppVault) != 0u);
+
+    const uint8_t secret[] = "github_pat_example_secret_for_uid_501";
+    const size_t secretLen = sizeof(secret) - 1u;
+    uint8_t ent[16] = {0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc,0xdd,0xee,0xff,0x01};
+    uint8_t blob[MINIMAL_SEP_BLOB_HDR_V2_SIZE + MINIMAL_SEP_APP_VAULT_MAX_LEN];
+    size_t blobLen = 0u;
+
+    assert(minimal_sep_seal_app_blob(&reg, 501u, ent, secret, secretLen, blob, sizeof(blob), &blobLen) == kMinimalSepStatusSuccess);
+    assert(blobLen == MINIMAL_SEP_BLOB_HDR_V2_SIZE + secretLen);
+
+    /* Same UID (501) unseals cleanly */
+    uint8_t plain[MINIMAL_SEP_APP_VAULT_MAX_LEN];
+    size_t plainLen = 0u;
+    assert(minimal_sep_unseal_app_blob(&reg, 501u, blob, blobLen, plain, sizeof(plain), &plainLen) == kMinimalSepStatusSuccess);
+    assert(plainLen == secretLen && memcmp(plain, secret, secretLen) == 0);
+
+    /* Different UID (502 or root 0) MUST fail closed */
+    assert(minimal_sep_unseal_app_blob(&reg, 502u, blob, blobLen, plain, sizeof(plain), &plainLen) == kMinimalSepStatusBadSecret);
+    assert(minimal_sep_unseal_app_blob(&reg, 0u, blob, blobLen, plain, sizeof(plain), &plainLen) == kMinimalSepStatusBadSecret);
+
+    /* Regular root unseal_blob on handle 4 MUST also fail (different subkey) */
+    assert(minimal_sep_unseal_blob(&reg, kMinimalSepKeybagAppVault, blob, blobLen, plain, sizeof(plain), &plainLen) == kMinimalSepStatusBadSecret);
+
+    /* Oversized payload (>512B) MUST be rejected */
+    uint8_t big[MINIMAL_SEP_APP_VAULT_MAX_LEN + 1u];
+    memset(big, 0x42, sizeof(big));
+    uint8_t bigOut[MINIMAL_SEP_BLOB_HDR_V2_SIZE + sizeof(big)];
+    assert(minimal_sep_seal_app_blob(&reg, 501u, ent, big, sizeof(big), bigOut, sizeof(bigOut), &blobLen) == kMinimalSepStatusInvalidParam);
+
+    minimal_sep_registry_destroy(&reg);
+    printf("[PASS] test_app_vault_uid_isolation_and_bounds\n");
+}
+
 int main(void) {
     test_qtee_and_platform_fail_closed_without_hooks();
     test_audit_only_mode_fail_closed();
@@ -483,6 +524,7 @@ int main(void) {
     test_acm_auto_degradation_and_standalone();
     test_pbkdf2_sha512_od_verifier_and_rotation();
     test_aks_16b_16b_acm_magic_dispatch();
+    test_app_vault_uid_isolation_and_bounds();
     printf("ALL MinimalAppleSEP 0.2.0-hardened host tests PASSED!\n");
     return 0;
 }

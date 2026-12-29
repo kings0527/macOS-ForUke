@@ -55,7 +55,69 @@ int main()
         CHECK(!visibility.publish_table_page && state.poisoned==(failure==2));
         CHECK(pages.release()==(failure==3?kIOReturnBusy:kIOReturnSuccess) && fixture.live.empty() && fixture.metadata.empty());++refusals;
     }
-    std::printf("PASS: %u on-demand table-page bindings and %u allocation/range/publication/quarantine refusals; no hardware context enabled\n",profiles,refusals);
+    /* 16 KiB host slab sub-allocator: 4x 4 KiB SMMU table pages per 16 KiB CPU page. */
+    {
+        fixture=MemoryFixture{};
+        fixture.cpu_page_bytes=16384;
+        NativeAdrenoTablePages pages;
+        CHECK(pages.begin(40,32768)==kIOReturnSuccess);
+        const ArmSmmu4KTablePages *prov=pages.provider();
+        CHECK(prov);
+        uint64_t phys[5]{};
+        volatile uint64_t *maps[5]{};
+        for(unsigned k=0;k<5;++k) {
+            CHECK(prov->allocate(prov->cookie,&phys[k],&maps[k])==0);
+            CHECK(phys[k] && !(phys[k]&4095) && maps[k] && !((uintptr_t)maps[k]&4095));
+            for(unsigned w=0;w<512;++w)CHECK(!maps[k][w]);
+            CHECK(pages.contains(maps[k]));
+            CHECK(prov->find(prov->cookie,phys[k])==maps[k]);
+        }
+        /* Slots 0..3 share slab 0 (16 KiB); slot 4 allocates slab 1 (total 32 KiB, not 80 KiB). */
+        CHECK(pages.pageCount()==5);
+        CHECK(pages.backingBytes()==32768);
+        CHECK(fixture.live.size()==2);
+        CHECK(phys[1]==phys[0]+4096 && phys[2]==phys[0]+8192 && phys[3]==phys[0]+12288);
+        CHECK(phys[4]>=phys[0]+16384);
+        /* Overlap checks: entire slab [slab0, slab0+16384) is reserved; byte right after slab0 is NOT. */
+        CHECK(!pages.overlaps(phys[0]-4096,4096));
+        CHECK(pages.overlaps(phys[0]-4096,4097));
+        CHECK(pages.overlaps(phys[0]+12288,4096));
+        CHECK(!pages.overlaps(phys[0]+16384,4096));
+        /* Unallocated slot 1 of slab 1 is covered by overlaps() but NOT returned by find(). */
+        CHECK(!prov->find(prov->cookie,phys[4]+4096));
+        CHECK(pages.overlaps(phys[4]+4096,4096));
+        CHECK(!pages.overlaps(phys[4]+16384,4096));
+        /* Visibility publisher accepts every slot (including slab-owned slots 1..3 with descriptor==nullptr). */
+        ArmSmmu4KLiveVisibility vis{};
+        CHECK(NativeAdrenoBindSmmuVisibility(&pages,&vis)==kIOReturnSuccess);
+        for(unsigned k=0;k<5;++k)CHECK(!vis.publish_table_page(vis.cookie,maps[k],4096));
+        /* Budget enforcement: 3 remaining slots in slab 1 fit within 32 KiB budget; 9th page requires slab 2 and fails. */
+        for(unsigned k=0;k<3;++k) {
+            uint64_t p=0;volatile uint64_t *m=nullptr;
+            CHECK(prov->allocate(prov->cookie,&p,&m)==0);
+        }
+        CHECK(pages.pageCount()==8 && pages.backingBytes()==32768 && fixture.live.size()==2);
+        {
+            uint64_t p=0;volatile uint64_t *m=nullptr;
+            CHECK(prov->allocate(prov->cookie,&p,&m)!=0);
+        }
+        CHECK(pages.release()==kIOReturnSuccess && pages.backingBytes()==0 && fixture.live.empty() && fixture.metadata.empty());
+        /* Verify partial-release quarantine: if slab 0's complete() fails, pages stays quarantined with both slabs accounted. */
+        fixture=MemoryFixture{};
+        fixture.cpu_page_bytes=16384;
+        NativeAdrenoTablePages qpages;
+        CHECK(qpages.begin(40)==kIOReturnSuccess);
+        const ArmSmmu4KTablePages *qprov=qpages.provider();
+        for(unsigned k=0;k<5;++k) {
+            uint64_t p=0;volatile uint64_t *m=nullptr;
+            CHECK(qprov->allocate(qprov->cookie,&p,&m)==0);
+        }
+        CHECK(qpages.pageCount()==5 && qpages.backingBytes()==32768 && fixture.live.size()==2);
+        fixture.complete_fail=true;
+        CHECK(qpages.release()==kIOReturnIOError && qpages.quarantined() && qpages.backingBytes()==32768);
+        CHECK(qpages.release()==kIOReturnBusy);
+    }
+    std::printf("PASS: %u on-demand table-page bindings, %u refusals, and 16 KiB 4x4K slab sub-allocator verified\n",profiles,refusals);
 }
 /* Physical-page maintenance (imported BOs): record it; no host page is touched. */
 /* Host double: the page attribute change of user BOs has no host equivalent (no host page is touched). */

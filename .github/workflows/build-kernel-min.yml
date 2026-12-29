@@ -30,7 +30,7 @@ on:
       defconfig:
         description: 'Device defconfig to build (uke-nodisplay skips the audit-gated display archive)'
         required: true
-        default: 'uke_defconfig'
+        default: 'uke-macos_defconfig'
         type: choice
         options:
           - uke_defconfig
@@ -61,6 +61,15 @@ on:
         options:
           - 'false'
           - 'true'
+      ram_sku:
+        description: 'Target RAM SKU (auto = 8/12 GB universal 4.75 GiB window; 8g = 8 GB; 12g = 12 GB 6 GiB high-bank window)'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - 8g
+          - 12g
 
 permissions:
   contents: read
@@ -72,6 +81,7 @@ env:
   UKE_CORE_REPO: ${{ inputs.core_repository || 'TongHuaQWQ/UniXNU' }}
   UKE_CORE_REF: ${{ inputs.core_ref || 'macos' }}
   UKE_SKIP_PRELINK: ${{ inputs.skip_prelink || 'false' }}
+  UKE_RAM_SKU: ${{ inputs.ram_sku || 'auto' }}
   HOMEBREW_NO_AUTO_UPDATE: 1
   HOMEBREW_NO_INSTALL_CLEANUP: 1
   # Do NOT export UNIXNU_OUT / UNIXNU_DEVICE here: scripts/unixnu/config.py reads them as the output
@@ -79,7 +89,14 @@ env:
   # state.json in the wrong place ("unixnu: no configuration"). This workflow uses UKE_*_DIR instead.
 
 jobs:
+  prepare-firmware:
+    uses: ./.github/workflows/fetch-xiaomi-firmware.yml
+    with:
+      checkout_path: UniXNU-uke
+      cache_key: v1
+
   kernel:
+    needs: prepare-firmware
     runs-on: macos-latest
     timeout-minutes: 180
 
@@ -93,7 +110,7 @@ jobs:
           xcode-select -p
           brew --version
           df -h /
-          echo "repo=$GITHUB_REPOSITORY ref=$GITHUB_REF defconfig=${{ env.UKE_DEFCONFIG }} core=${{ env.UKE_CORE_REPO }}@${{ env.UKE_CORE_REF }}"
+          echo "repo=$GITHUB_REPOSITORY ref=$GITHUB_REF defconfig=${{ env.UKE_DEFCONFIG }} core=${{ env.UKE_CORE_REPO }}@${{ env.UKE_CORE_REF }} ram_sku=${{ env.UKE_RAM_SKU }}"
 
       - name: Check out the device repository
         uses: actions/checkout@v4
@@ -146,6 +163,50 @@ jobs:
           # The XnuPrelink submodule is initialised later, by the tree step, so this must not fail here.
           git -C UniXNU/kits/XnuPrelink rev-parse HEAD 2>/dev/null || echo 'kits/XnuPrelink not initialised yet'
 
+      - name: Apply 12 GB RAM SKU board.toml overlay (ram_sku=12g only)
+        if: env.UKE_RAM_SKU == '12g'
+        run: |
+          set -x
+          python3 - <<'PY'
+          import pathlib, re, tomllib
+
+          p = pathlib.Path('UniXNU-uke/board.toml')
+          text = p.read_text(encoding='utf-8')
+
+          replacements = [
+              (r'(?m)^dram_size\s*=\s*"[^"]+"', 'dram_size = "0x240000000"'),
+              (r'(?m)^dram_base\s*=\s*"[^"]+"', 'dram_base = "0x8C0000000"'),
+              (r'(?m)^owned_memory_size\s*=\s*"[^"]+"', 'owned_memory_size = "0x180000000"'),
+          ]
+          for pattern, repl in replacements:
+              text, count = re.subn(pattern, repl, text, count=1)
+              assert count == 1, f'Expected 1 match for {pattern}, got {count}'
+
+          if '"memory-window-high=1"' not in text:
+              anchor = '  "use_contiguous_hint=0",'
+              assert anchor in text, f'Missing kernel_args anchor: {anchor}'
+              text = text.replace(anchor, '  "memory-window-high=1",\n' + anchor, 1)
+
+          p.write_text(text, encoding='utf-8')
+
+          board = tomllib.loads(p.read_text(encoding='utf-8'))
+          payload = board['payload']
+          adt = payload['adt']
+          args = payload['kernel_args']
+          joined_len = len(' '.join(args))
+
+          assert payload['dram_base'] == '0x8C0000000', payload['dram_base']
+          assert payload['dram_size'] == '0x240000000', payload['dram_size']
+          assert adt['owned_memory_size'] == '0x180000000', adt['owned_memory_size']
+          assert 'memory-window-high=1' in args, 'memory-window-high=1 missing from kernel_args'
+          assert joined_len <= 1000, f'kernel_args exceeds 1000-byte cap: {joined_len}'
+
+          print(f'12g RAM SKU verified: dram_base={payload["dram_base"]}, '
+                f'dram_size={payload["dram_size"]}, '
+                f'owned_memory_size={adt["owned_memory_size"]}, '
+                f'memory-window-high=1 present, kernel_args_bytes={joined_len}')
+          PY
+
       - name: Install the host tools (with retry)
         run: |
           set -x
@@ -197,7 +258,23 @@ jobs:
       # recipes were written against. '-Wno-unknown-warning-option' makes the compiler ignore any
       # warning name it does not recognise, which is exactly the drift to absorb. Idempotent, and the
       # log prints the patched line so a reviewer can see it.
-      - name: Restore optional A732 firmware cache (non-fatal if absent; sentinel slots used otherwise)
+      - name: Restore Xiaomi firmware cache (GPU, VPU, touch, Bluetooth, devauth)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: UniXNU-uke/.cache/firmware
+          key: uke-xiaomi-firmware-UniXNU-uke-v1
+          restore-keys: uke-xiaomi-firmware-UniXNU-uke-
+
+      - name: Expose A732 GPU firmware to core checkout path
+        run: |
+          if [ -d UniXNU-uke/.cache/firmware/uke-gpu ]; then
+            mkdir -p UniXNU/.cache/firmware
+            rm -rf UniXNU/.cache/firmware/uke-gpu
+            cp -R UniXNU-uke/.cache/firmware/uke-gpu UniXNU/.cache/firmware/uke-gpu
+          fi
+
+      - name: Restore optional A732 firmware cache (fallback if absent; sentinel slots used otherwise)
         uses: actions/cache/restore@v4
         continue-on-error: true
         with:
@@ -246,6 +323,17 @@ jobs:
           set -x
           ./unixnu fetch xnu libplatform libdispatch AvailabilityVersions libpthread \
                           corecrypto-2023 IOStorageFamily -D ../UniXNU-uke
+
+      - name: Fetch locked Linux driver sources (Ath12kWifi + QcomIris)
+        working-directory: UniXNU-uke
+        run: |
+          set -x
+          if [ -f drivers/Ath12kWifi/tools/fetch-sources.py ]; then
+            python3 drivers/Ath12kWifi/tools/fetch-sources.py
+          fi
+          if [ -f drivers/QcomIris/tools/fetch-sources.py ]; then
+            python3 drivers/QcomIris/tools/fetch-sources.py
+          fi
 
       - name: Fetch the target IPSW members
         working-directory: UniXNU
@@ -459,7 +547,7 @@ jobs:
           {
             echo "## Pairing"
             echo
-            echo "\`${{ env.UKE_DEFCONFIG }}\` · core \`${{ env.UKE_CORE_REPO }}@${{ env.UKE_CORE_REF }}\`"
+            echo "\`${{ env.UKE_DEFCONFIG }}\` · core \`${{ env.UKE_CORE_REPO }}@${{ env.UKE_CORE_REF }}\` · ram_sku \`${{ env.UKE_RAM_SKU }}\`"
             echo
             echo '```'
             grep -h -E '^functions:|^data:|^kext-facing targets named:|^conflicts:|^unresolved closure references:|^removed [0-9]+ unavailable|reference leaves [0-9]+ undefined' $logs 2>/dev/null \
@@ -499,7 +587,7 @@ jobs:
           {
             echo "## Kernel build failure"
             echo
-            echo "\`${GITHUB_JOB}\` · defconfig \`${{ env.UKE_DEFCONFIG }}\` · core \`${{ env.UKE_CORE_REPO }}@${{ env.UKE_CORE_REF }}\` · skip_prelink \`${{ env.UKE_SKIP_PRELINK }}\`"
+            echo "\`${GITHUB_JOB}\` · defconfig \`${{ env.UKE_DEFCONFIG }}\` · core \`${{ env.UKE_CORE_REPO }}@${{ env.UKE_CORE_REF }}\` · skip_prelink \`${{ env.UKE_SKIP_PRELINK }}\` · ram_sku \`${{ env.UKE_RAM_SKU }}\`"
             echo
             echo '```'
             grep -h -B1 -A3 -E '(^|[^a-zA-Z])error:|fatal error:|undefined (symbol|reference)|ld: |cannot find|needs component entries|only supports|no policy directory' ${real_logs:-/dev/null} \
@@ -596,6 +684,20 @@ jobs:
           fi
           ls -lR artifacts | head -60
 
+      - name: Sign OTA payload with Ed25519 (optional OTA_SIGNING_KEY)
+        if: always()
+        env:
+          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          if [ -n "${OTA_SIGNING_KEY:-}" ] && [ -f artifacts/kernel.macho ] && [ -f UniXNU-uke/scripts/sign-ota.py ]; then
+            python3 -c 'import cryptography' 2>/dev/null || python3 -m pip install --quiet cryptography
+            python3 UniXNU-uke/scripts/sign-ota.py sign-file \
+              --key-env OTA_SIGNING_KEY \
+              --in artifacts/kernel.macho \
+              --out artifacts/kernel.macho.sig
+            cat artifacts/kernel.macho.sig
+          fi
+
       - name: Upload artifacts (always)
         if: always()
         uses: actions/upload-artifact@v4
@@ -604,3 +706,8 @@ jobs:
           path: artifacts/
           if-no-files-found: warn
           retention-days: 14
+
+  apple-auth-store:
+    uses: ./.github/workflows/build-apple-auth-store.yml
+    with:
+      pagesize: '16384'

@@ -15,7 +15,7 @@
 extern "C" {
 #endif
 
-#define MINIMAL_SEP_MAX_KEYBAGS   4u
+#define MINIMAL_SEP_MAX_KEYBAGS   5u
 #define MINIMAL_SEP_AUDIT_SLOTS   32u
 
 typedef struct {
@@ -153,6 +153,27 @@ int32_t minimal_sep_unseal_blob(const MinimalSepRegistry *reg,
                                 uint8_t *outPlain,
                                 size_t outCap,
                                 size_t *outLen);
+
+/*
+ * Per-UID isolated non-privileged app vault sealing (handle = kMinimalSepKeybagAppVault, <=512B).
+ * Derives a per-UID subkey from (rootKey, clientUid) so blobs sealed by one UID
+ * can never be unsealed by another UID, while keeping handles 0..3 strictly root-only.
+ */
+int32_t minimal_sep_seal_app_blob(MinimalSepRegistry *reg,
+                                  uint32_t clientUid,
+                                  const uint8_t *entropy16,
+                                  const uint8_t *plain,
+                                  size_t plainLen,
+                                  uint8_t *outBlob,
+                                  size_t outCap,
+                                  size_t *outLen);
+int32_t minimal_sep_unseal_app_blob(const MinimalSepRegistry *reg,
+                                    uint32_t clientUid,
+                                    const uint8_t *blob,
+                                    size_t blobLen,
+                                    uint8_t *outPlain,
+                                    size_t outCap,
+                                    size_t *outLen);
 
 /*
  * Runtime ACM companion bridge & automatic degradation controls.

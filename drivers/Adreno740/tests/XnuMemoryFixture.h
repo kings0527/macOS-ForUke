@@ -40,6 +40,7 @@ enum SegmentMode {Contiguous,Scattered,ZeroPhysical,UnalignedPhysical,ShortSegme
 class IOBufferMemoryDescriptor;
 struct MemoryFixture {
     int gpu_role=6;
+    size_t cpu_page_bytes=4096;
     unsigned created=0,prepared=0,completed=0,released=0,cache_calls=0,segment_calls=0;
     unsigned pageable=0,write_combined_entries=0;   /* inTaskWithOptions: pageable buffers with no task, those with a write-combined entry */
     unsigned allocation_fail_count=0;
@@ -85,7 +86,8 @@ public:
         auto *d=new IOBufferMemoryDescriptor;
         d->bytes=bytes;d->mask=~UINT64_C(0);d->physical_base=fixture.next_physical;d->unmapped=true;
         fixture.next_physical+=2*bytes+0x10000;
-        if(posix_memalign(&d->raw,4096,bytes+4096))std::abort();
+        const size_t align=bytes>=16384 && (bytes&(bytes-1))==0?bytes:4096;
+        if(posix_memalign(&d->raw,align,bytes+4096))std::abort();
         std::memset(d->raw,0,bytes+4096);
         ++fixture.created;++fixture.pageable;if(options&kIOMapWriteCombineCache)++fixture.write_combined_entries;
         fixture.live.push_back(d);return d;
@@ -99,7 +101,8 @@ public:
         auto *d=new IOBufferMemoryDescriptor;
         d->bytes=bytes;d->mask=mask;d->physical_base=fixture.next_physical;d->contiguous=options&kIOMemoryPhysicallyContiguous;
         fixture.next_physical+=2*bytes+0x10000;
-        if(posix_memalign(&d->raw,4096,bytes+4096))std::abort();
+        const size_t align=bytes>=16384 && (bytes&(bytes-1))==0?bytes:4096;
+        if(posix_memalign(&d->raw,align,bytes+4096))std::abort();
         std::memset(d->raw,0xa5,bytes+4096);++fixture.created;fixture.live.push_back(d);return d;
     }
     IOReturn prepare() {++fixture.prepared;return fixture.prepare_fail?kIOReturnIOError:kIOReturnSuccess;}

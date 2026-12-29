@@ -53,6 +53,12 @@ env:
   HOMEBREW_NO_INSTALL_CLEANUP: 1
 
 jobs:
+  prepare-firmware:
+    uses: ./.github/workflows/fetch-xiaomi-firmware.yml
+    with:
+      checkout_path: UniXNU-uke
+      cache_key: v1
+
   kernel:
     runs-on: macos-latest
     timeout-minutes: 240
@@ -207,6 +213,7 @@ jobs:
           retention-days: 14
 
   full:
+    needs: prepare-firmware
     runs-on: macos-latest
     timeout-minutes: 240
     env:
@@ -246,7 +253,14 @@ jobs:
             UniXNU-uke/.cache
           key: unixnu-full-${{ env.CACHE_SCHEMA }}-${{ steps.base.outputs.sha }}-${{ inputs.defconfig || 'uke-full_defconfig' }}-${{ hashFiles('UniXNU-uke/board.toml', 'UniXNU-uke/feeds.toml', 'UniXNU-uke/unixnu.lock', 'UniXNU-uke/configs/**', 'UniXNU-uke/scripts/**', 'UniXNU-uke/patches/**', 'UniXNU-uke/package/**', 'UniXNU-uke/drivers/**', 'UniXNU-uke/kits/**', 'UniXNU/patches/**', 'UniXNU-uke/.github/workflows/build-kernel.yml') }}
 
-      - name: Restore the GPU firmware
+      - name: Restore Xiaomi firmware cache (GPU, VPU, touch, Bluetooth, devauth)
+        uses: actions/cache/restore@v4
+        with:
+          path: UniXNU-uke/.cache/firmware
+          key: uke-xiaomi-firmware-UniXNU-uke-v1
+          restore-keys: uke-xiaomi-firmware-UniXNU-uke-
+
+      - name: Restore the GPU firmware (fallback)
         if: inputs.defconfig == 'uke-gpu_defconfig' || inputs.defconfig == 'uke-gpu-userland_defconfig'
         uses: actions/cache/restore@v4
         with:

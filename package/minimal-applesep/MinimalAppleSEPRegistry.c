@@ -407,7 +407,8 @@ static int32_t sw_init_root_key(void *ctx, uint8_t rootKeyOut[MINIMAL_SEP_ROOT_K
 static const MinimalSepBackendOps kSoftwareBackend = {
     .kind         = kMinimalSepBackendSoftware,
     .name         = "software-ephemeral",
-    .capabilities = kMinimalSepCapSoftwareVault | kMinimalSepCapAcmBridge | kMinimalSepCapNonceSealing,
+    .capabilities = kMinimalSepCapSoftwareVault | kMinimalSepCapAcmBridge |
+                    kMinimalSepCapNonceSealing | kMinimalSepCapAppVault,
     .initRootKey  = sw_init_root_key,
     .readSlot     = NULL,
     .writeSlot    = NULL
@@ -441,7 +442,8 @@ static int32_t platform_init_root_key(void *ctx, uint8_t rootKeyOut[MINIMAL_SEP_
 static const MinimalSepBackendOps kPlatformBackend = {
     .kind         = kMinimalSepBackendPlatformId,
     .name         = "platform-identity",
-    .capabilities = kMinimalSepCapPlatformBound | kMinimalSepCapAcmBridge | kMinimalSepCapNonceSealing,
+    .capabilities = kMinimalSepCapPlatformBound | kMinimalSepCapAcmBridge |
+                    kMinimalSepCapNonceSealing | kMinimalSepCapAppVault,
     .initRootKey  = platform_init_root_key,
     .readSlot     = NULL,
     .writeSlot    = NULL
@@ -457,7 +459,8 @@ static const MinimalSepBackendOps kQteeBackend = {
     .kind         = kMinimalSepBackendQteeRpmb,
     .name         = "qtee-rpmb",
     .capabilities = kMinimalSepCapQteeTransport | kMinimalSepCapUfsRpmb |
-                    kMinimalSepCapAcmBridge | kMinimalSepCapNonceSealing,
+                    kMinimalSepCapAcmBridge | kMinimalSepCapNonceSealing |
+                    kMinimalSepCapAppVault,
     .initRootKey  = qtee_init_root_key,
     .readSlot     = NULL,
     .writeSlot    = NULL
@@ -1016,6 +1019,112 @@ int32_t minimal_sep_unseal_blob(const MinimalSepRegistry *reg,
 
     keystream_xor_v2(reg->rootKey, handle, blob + 12,
                      blob + MINIMAL_SEP_BLOB_HDR_V2_SIZE, outPlain, plainLen);
+    *outLen = plainLen;
+    return kMinimalSepStatusSuccess;
+}
+
+static void derive_app_vault_uid_key(const uint8_t rootKey[MINIMAL_SEP_ROOT_KEY_LEN],
+                                     uint32_t clientUid,
+                                     uint8_t outUidKey[MINIMAL_SEP_ROOT_KEY_LEN]) {
+    static const uint8_t kDom[] = "MSE2-APP-UID-v1|";
+    uint8_t uidLe[4];
+    put_le32(uidLe, clientUid);
+    hmac_sha256(rootKey, MINIMAL_SEP_ROOT_KEY_LEN,
+                kDom, sizeof(kDom) - 1u,
+                uidLe, sizeof(uidLe),
+                outUidKey);
+}
+
+int32_t minimal_sep_seal_app_blob(MinimalSepRegistry *reg,
+                                  uint32_t clientUid,
+                                  const uint8_t *entropy16,
+                                  const uint8_t *plain,
+                                  size_t plainLen,
+                                  uint8_t *outBlob,
+                                  size_t outCap,
+                                  size_t *outLen) {
+    if (!reg || !reg->rootKeyReady || !plain || !outBlob || !outLen) return kMinimalSepStatusInvalidParam;
+    if (reg->mode < 3u) return kMinimalSepStatusUnsupported;
+    if (plainLen == 0u || plainLen > MINIMAL_SEP_APP_VAULT_MAX_LEN) return kMinimalSepStatusInvalidParam;
+    if (outCap < MINIMAL_SEP_BLOB_HDR_V2_SIZE + plainLen) return kMinimalSepStatusInvalidParam;
+
+    uint8_t uidKey[MINIMAL_SEP_ROOT_KEY_LEN];
+    derive_app_vault_uid_key(reg->rootKey, clientUid, uidKey);
+
+    reg->nonceCounter++;
+    uint8_t nonceInput[20];
+    nonceInput[0] = 'N'; nonceInput[1] = 'C'; nonceInput[2] = 'A'; nonceInput[3] = '2';
+    put_le32(nonceInput + 4, clientUid);
+    put_le64(nonceInput + 8, reg->nonceCounter);
+    put_le32(nonceInput + 16, (uint32_t)kMinimalSepKeybagAppVault);
+
+    uint8_t nonceDigest[32];
+    hmac_sha256(uidKey, sizeof(uidKey),
+                nonceInput, sizeof(nonceInput),
+                entropy16, entropy16 ? MINIMAL_SEP_NONCE_LEN : 0u,
+                nonceDigest);
+
+    outBlob[0] = 'M'; outBlob[1] = 'S'; outBlob[2] = 'E'; outBlob[3] = '2';
+    put_le32(outBlob + 4, (uint32_t)kMinimalSepKeybagAppVault);
+    put_le32(outBlob + 8, (uint32_t)plainLen);
+    memcpy(outBlob + 12, nonceDigest, MINIMAL_SEP_NONCE_LEN);
+    secure_zero(nonceDigest, sizeof(nonceDigest));
+    secure_zero(nonceInput, sizeof(nonceInput));
+
+    keystream_xor_v2(uidKey, kMinimalSepKeybagAppVault, outBlob + 12,
+                     plain, outBlob + MINIMAL_SEP_BLOB_HDR_V2_SIZE, plainLen);
+    hmac_sha256(uidKey, sizeof(uidKey),
+                outBlob, 28u,
+                outBlob + MINIMAL_SEP_BLOB_HDR_V2_SIZE, plainLen,
+                outBlob + 28u);
+    secure_zero(uidKey, sizeof(uidKey));
+    *outLen = MINIMAL_SEP_BLOB_HDR_V2_SIZE + plainLen;
+    return kMinimalSepStatusSuccess;
+}
+
+int32_t minimal_sep_unseal_app_blob(const MinimalSepRegistry *reg,
+                                    uint32_t clientUid,
+                                    const uint8_t *blob,
+                                    size_t blobLen,
+                                    uint8_t *outPlain,
+                                    size_t outCap,
+                                    size_t *outLen) {
+    if (!reg || !reg->rootKeyReady || !blob || !outPlain || !outLen) return kMinimalSepStatusInvalidParam;
+    if (reg->mode < 3u) return kMinimalSepStatusUnsupported;
+    if (blobLen <= MINIMAL_SEP_BLOB_HDR_V2_SIZE) return kMinimalSepStatusInvalidParam;
+    if (blob[0] != 'M' || blob[1] != 'S' || blob[2] != 'E' || blob[3] != '2') {
+        return kMinimalSepStatusInvalidParam;
+    }
+
+    int32_t blobHandle = (int32_t)get_le32(blob + 4);
+    uint32_t plainLen = get_le32(blob + 8);
+    if (blobHandle != kMinimalSepKeybagAppVault) {
+        return kMinimalSepStatusBadSecret;
+    }
+    if (plainLen == 0u || plainLen > MINIMAL_SEP_APP_VAULT_MAX_LEN ||
+        blobLen != MINIMAL_SEP_BLOB_HDR_V2_SIZE + (size_t)plainLen ||
+        outCap < (size_t)plainLen) {
+        return kMinimalSepStatusInvalidParam;
+    }
+
+    uint8_t uidKey[MINIMAL_SEP_ROOT_KEY_LEN];
+    derive_app_vault_uid_key(reg->rootKey, clientUid, uidKey);
+
+    uint8_t expectedTag[32];
+    hmac_sha256(uidKey, sizeof(uidKey),
+                blob, 28u,
+                blob + MINIMAL_SEP_BLOB_HDR_V2_SIZE, plainLen,
+                expectedTag);
+    int ok = ct_memeq(expectedTag, blob + 28u, sizeof(expectedTag));
+    secure_zero(expectedTag, sizeof(expectedTag));
+    if (!ok) {
+        secure_zero(uidKey, sizeof(uidKey));
+        return kMinimalSepStatusBadSecret;
+    }
+
+    keystream_xor_v2(uidKey, kMinimalSepKeybagAppVault, blob + 12,
+                     blob + MINIMAL_SEP_BLOB_HDR_V2_SIZE, outPlain, plainLen);
+    secure_zero(uidKey, sizeof(uidKey));
     *outLen = plainLen;
     return kMinimalSepStatusSuccess;
 }

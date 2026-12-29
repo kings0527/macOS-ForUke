@@ -11,13 +11,14 @@ Give native APFS demand swap-ins temporary I/O priority through the next user bo
  boolean_t             vm_compressor_available = 0;
  
  extern uint64_t vm_swap_get_max_configured_space(void);
-@@ -1002,6 +1004,14 @@
+@@ -1002,6 +1004,15 @@
  vm_compressor_init(void)
  {
  	thread_t        thread;
-+	int native_apfs = 0;
++	int native_apfs = 0, native_ufs = 0;
 +	PE_parse_boot_argn("native-apfs-root", &native_apfs, sizeof(native_apfs));
-+	vm_swapin_iotier_boost_enabled = native_apfs != 0;
++	PE_parse_boot_argn("native-ufs-root", &native_ufs, sizeof(native_ufs));
++	vm_swapin_iotier_boost_enabled = (native_apfs != 0 || native_ufs != 0);
 +	PE_parse_boot_argn("vm-swapin-io", &vm_swapin_iotier_boost_enabled,
 +	    sizeof(vm_swapin_iotier_boost_enabled));
 +	vm_swapin_iotier_boost_enabled = vm_swapin_iotier_boost_enabled != 0;
@@ -26,7 +27,7 @@ Give native APFS demand swap-ins temporary I/O priority through the next user bo
  #if RECORD_THE_COMPRESSED_DATA
  	vm_size_t       c_compressed_record_sbuf_size = 0;
  #endif /* RECORD_THE_COMPRESSED_DATA */
-@@ -4862,6 +4872,12 @@
+@@ -4862,6 +4873,12 @@
  
  	kernel_memory_populate(addr, io_size, KMA_NOFAIL | KMA_COMPRESSOR,
  	    VM_KERN_MEMORY_COMPRESSOR);

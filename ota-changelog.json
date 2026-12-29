@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "upstream": "TongHuaQWQ/UniXNU-uke-macOS",
+  "latest": {
+    "version": "v1.0.0",
+    "date": "2026-12-27",
+    "tag": "v1.0.0",
+    "title": "UniXNU-uke-macOS v1.0.0 · 首个开放版本（原生 16K）",
+    "notes": "【首个开放版本 · 全部已实证核心能力】\n• 原生 16 KiB 页模式 macOS 27.3 (26C5035r)：7.2 GiB 动态内存回收、官方 8/8 内存与加密 Swap 策略\n• SM7675 三簇大小核调度与性能：Cortex-X4 双闸门上迁、EL0 SSBS=1、ARMv8 硬件加密（Geekbench 6 CPU 单核 1,302 / 多核 3,925）\n• Adreno 732 原生 Metal 图形栈：NativeMetal A732 特化与 LLCC 3.2 MiB（Geekbench 6 Metal 10,516）\n• 显示与四向自动旋转：DPU 9.x 3 层硬件叠加、UBWC 4.0、硬件 VSync IRQ、144 Hz / HiDPI 缩放、QSEED4 v3.2 硬件缩放、DMA0 硬件光标、原生自动亮度与双半屏原彩显示、ADSP 重力传感器 + uke-rotationsync 四向自动旋转\n• 媒体与无线外设：SM7675 VPU 444 MHz 硬件解码（H.264/HEVC 4K）、WCN6750 Wi-Fi & 蓝牙、4×FS19xx 内建四扬声器、USB OTG、NT36532 原生触控与磁吸键盘套、UFS 4.0 MCQ 存储\n• 虚拟化与云构建：Gunyah EL2 硬件虚拟化（2 GiB 按需 CMA / VirtIO / Docker）、GitHub Actions 小米 CDN 流式固件提取 CI"
+  },
+  "history": [
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-27",
+      "tag": "v1.0.0",
+      "title": "UniXNU-uke-macOS v1.0.0 · 首个开放版本",
+      "notes": "• 原生 16K 页 macOS 27.3 (26C5035r) + 7.2 GiB 内存/加密 Swap\n• SM7675 X4 调度 (CPU 1,302/3,925) + Adreno 732 NativeMetal (Metal 10,516)\n• DPU 9.x 3 层叠加 / UBWC 4.0 / 硬件 VSync / 144 Hz / 自动亮度 / 原彩显示\n• QSEED4 v3.2 硬件缩放 + 光标 DMA0 归一化 + uke-rotationsync 四向自动旋转\n• VPU 444 MHz 硬解、Wi-Fi/蓝牙、内建四扬声器、USB OTG、触控/键盘套、Gunyah EL2、云端 CI 流式固件提取"
+    }
+  ]
+}

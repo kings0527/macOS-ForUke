@@ -3,16 +3,21 @@
 #define NATIVE_ADRENO_SMMU_MEMORY_H
 #include "NativeAdrenoMemory.h"
 #include "ArmSmmu4KLive.h"
-/* GPU SMMU tables remain 4 KiB. Each table owns one complete CPU page (4 KiB or 16 KiB) with no sharing of the unused backing,
- * allocated on demand as the kit's walk first needs them (ArmSmmu4KTablePages): Linux io-pgtable-arm allocates its tables so
- * (__arm_lpae_alloc_pages), and Apple's pmap its page-table pages. No pool is reserved and no table of the aperture exists before
- * a mapping needs it. Pages stay until release(), which frees them all; a quarantined set keeps them for good (a walk may still
- * reach them). Serialize every call under the driver gate. */
+/* GPU SMMU tables remain 4 KiB. On a 16 KiB CPU kernel each 16 KiB CPU page is carved into up to four 4 KiB table pages
+ * (a monotonic per-address-space slab; 1 table per 4 KiB page on 4 KiB kernels), eliminating the 75% wired RAM waste while
+ * keeping slabs exclusively owned by this address space. Tables are allocated on demand as the kit's walk first needs them
+ * (ArmSmmu4KTablePages). No pool is reserved and no table of the aperture exists before a mapping needs it. Slabs stay until
+ * release(), which frees them all; a quarantined set keeps them for good (a walk may still reach them). Serialize every call
+ * under the driver gate. */
 class NativeAdrenoTablePages final {
     struct Page {uint64_t physical;volatile uint64_t *mapping;IOBufferMemoryDescriptor *descriptor;};
-    Page *pages_=nullptr;   /* sorted by physical address */
+    Page *pages_=nullptr;   /* sorted by physical address; slot 0 of each slab owns descriptor */
     size_t count_=0,capacity_=0;
     size_t backing_page_bytes_=0,backing_bytes_=0,backing_budget_=0;
+    /* Active partial CPU-page slab (used when backing_page_bytes_ > 4096). */
+    uint64_t slab_physical_=0;
+    uint8_t *slab_mapping_=nullptr;
+    size_t slab_used_=0;
     /* A descriptor whose complete() failed before publication stays owned until reset. */
     IOBufferMemoryDescriptor *refused_descriptor_=nullptr;
     uint64_t limit_=0;      /* every page lies below 1 << output_bits */

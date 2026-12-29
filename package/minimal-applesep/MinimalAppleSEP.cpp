@@ -24,6 +24,7 @@
 #include <libkern/c++/OSNumber.h>
 #include <libkern/c++/OSString.h>
 #include <pexpert/pexpert.h>
+#include <sys/kauth.h>
 #include <sys/random.h>
 
 #include "MinimalAppleSEP.h"
@@ -63,6 +64,7 @@ private:
     MinimalAppleSEP *fOwner;
     task_t           fTask;
     bool             fIsPrivileged;
+    uint32_t         fClientUid;
 };
 
 class MinimalAppleSEP : public IOService {
@@ -77,6 +79,7 @@ public:
     void setPublishMode(uint32_t mode) { fMode = mode; }
     IOReturn handleMethod(uint32_t selector,
                           bool isPrivileged,
+                          uint32_t clientUid,
                           const void *inBuf, size_t inSize,
                           void *outBuf, size_t *inOutSize);
     int32_t verifyPasscodeKernel(int32_t handle, const uint8_t *secret, size_t secretLen);
@@ -243,6 +246,7 @@ void MinimalAppleSEP::publishAuditUnlocked(const char *statsBuf, const char *aud
 
 IOReturn MinimalAppleSEP::handleMethod(uint32_t selector,
                                        bool isPrivileged,
+                                       uint32_t clientUid,
                                        const void *inBuf, size_t inSize,
                                        void *outBuf, size_t *inOutSize) {
     if (!fLock || !fRegistry) return kIOReturnNotReady;
@@ -252,8 +256,21 @@ IOReturn MinimalAppleSEP::handleMethod(uint32_t selector,
     size_t outLen = 0u;
     int32_t rc = kMinimalSepStatusUnsupported;
 
-    /* Mutators and secret verification require administrator privilege. */
-    if (selector >= kMinimalSepSelSetSecret && !isPrivileged) {
+    /*
+     * Mutators and secret verification require administrator privilege, EXCEPT
+     * per-UID AppVault blob sealing/unsealing (handle == kMinimalSepKeybagAppVault, <=512B),
+     * which binds each blob to the calling process's kernel-authenticated UID.
+     */
+    bool isAppVaultCall = false;
+    if ((selector == kMinimalSepSelSealBlob || selector == kMinimalSepSelUnsealBlob) &&
+        inBuf && inSize >= 8u) {
+        int32_t reqHandle = 0;
+        memcpy(&reqHandle, inBuf, sizeof(reqHandle));
+        if (reqHandle == kMinimalSepKeybagAppVault) {
+            isAppVaultCall = true;
+        }
+    }
+    if (selector >= kMinimalSepSelSetSecret && !isPrivileged && !isAppVaultCall) {
         rc = kMinimalSepStatusNotPriv;
         if (inOutSize) *inOutSize = 0u;
         char statsBuf[192], auditBuf[512];
@@ -357,9 +374,15 @@ IOReturn MinimalAppleSEP::handleMethod(uint32_t selector,
             if (breq->dataLen <= inSize - 8u) {
                 uint8_t ent[MINIMAL_SEP_NONCE_LEN];
                 read_random(ent, sizeof(ent));
-                rc = minimal_sep_seal_blob(fRegistry, breq->handle, ent,
-                         breq->data, breq->dataLen,
-                         static_cast<uint8_t *>(outBuf), outCap, &outLen);
+                if (breq->handle == kMinimalSepKeybagAppVault) {
+                    rc = minimal_sep_seal_app_blob(fRegistry, clientUid, ent,
+                             breq->data, breq->dataLen,
+                             static_cast<uint8_t *>(outBuf), outCap, &outLen);
+                } else {
+                    rc = minimal_sep_seal_blob(fRegistry, breq->handle, ent,
+                             breq->data, breq->dataLen,
+                             static_cast<uint8_t *>(outBuf), outCap, &outLen);
+                }
                 volatile uint8_t *vp = ent;
                 for (size_t i = 0; i < sizeof(ent); ++i) vp[i] = 0u;
             } else {
@@ -373,9 +396,15 @@ IOReturn MinimalAppleSEP::handleMethod(uint32_t selector,
         if (inBuf && inSize >= 8u && inSize <= sizeof(MinimalSepBlobReq)) {
             const auto *breq = static_cast<const MinimalSepBlobReq *>(inBuf);
             if (breq->dataLen <= inSize - 8u) {
-                rc = minimal_sep_unseal_blob(fRegistry, breq->handle,
-                         breq->data, breq->dataLen,
-                         static_cast<uint8_t *>(outBuf), outCap, &outLen);
+                if (breq->handle == kMinimalSepKeybagAppVault) {
+                    rc = minimal_sep_unseal_app_blob(fRegistry, clientUid,
+                             breq->data, breq->dataLen,
+                             static_cast<uint8_t *>(outBuf), outCap, &outLen);
+                } else {
+                    rc = minimal_sep_unseal_blob(fRegistry, breq->handle,
+                             breq->data, breq->dataLen,
+                             static_cast<uint8_t *>(outBuf), outCap, &outLen);
+                }
             } else {
                 rc = kMinimalSepStatusInvalidParam;
             }
@@ -562,9 +591,11 @@ bool MinimalAppleSEPUserClient::initWithTask(task_t owningTask, void *securityID
     fOwner = nullptr;
     fTask = nullptr;
     fIsPrivileged = false;
+    fClientUid = 0xffffffffu;
     if (!IOUserClient::initWithTask(owningTask, securityID, type, properties)) return false;
     fTask = owningTask;
     fIsPrivileged = (clientHasPrivilege(owningTask, kIOClientPrivilegeAdministrator) == kIOReturnSuccess);
+    fClientUid = static_cast<uint32_t>(kauth_getuid());
     return true;
 }
 
@@ -599,6 +630,7 @@ IOReturn MinimalAppleSEPUserClient::externalMethod(uint32_t selector,
     size_t outSize = arguments->structureOutputSize;
     IOReturn kr = fOwner->handleMethod(selector,
                                        fIsPrivileged,
+                                       fClientUid,
                                        arguments->structureInput,
                                        arguments->structureInputSize,
                                        arguments->structureOutput,

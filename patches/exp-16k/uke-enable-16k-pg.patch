@@ -1,22 +1,20 @@
-# Enable native 16 KiB hardware page granule (__ARM_16K_PG__ = 1) unconditionally
-# in the isolated 16 KiB XNU tree (work/exp-16k/xnu-work), guaranteeing 100% ABI
-# consistency across C, C++ (IOKit/libkern), assembly, and external driver archives.
-#
-# Key architectural properties:
-#   - ARM_PGSHIFT = 14 (16 KiB), TCR_EL1.TG0 = 2 (16K), TCR_EL1.TG1 = 1 (16K)
-#   - Full-page L1 root table (undef __ARM64_PMAP_SUBPAGE_L1__):
-#     T0SZ_BOOT = 17, T1SZ_BOOT = 17 (47-bit VA, 2048 * 8 = 16384 B == ARM_PGBYTES)
-#   - Native 16 KiB kernel stack alignment (stack_addr_mask = 0x3fff, shift = 14)
+# Enable native 16 KiB hardware page granule (__ARM_16K_PG__ = 1) on SM7675/uke:
+#   - ARM_PGSHIFT=14 (16 KiB), full-page L1 root table (undef __ARM64_PMAP_SUBPAGE_L1__)
+#   - 32 KiB (2x16 KiB) kernel stacks + 16K stack_addr_mask (UniXNU-sheng#229)
+#   - ROUND_TWIG(length) for arm_vm_outside_va under 64 GiB 16K L1
+#   - 2.5 GiB (163840 * 16 KiB) in-core compressor cap so cold pages swap to UFS
+#   - Default gpu-bundle-system=1 so WebKit GPU process / replayd map Metal bundle
 
 diff --git a/pexpert/pexpert/arm64/BCM2837.h b/pexpert/pexpert/arm64/BCM2837.h
 --- a/pexpert/pexpert/arm64/BCM2837.h
 +++ b/pexpert/pexpert/arm64/BCM2837.h
-@@ -23,7 +23,8 @@
+@@ -23,7 +23,9 @@
  #define __ARM_VFP__               4
  #define __ARM_COHERENT_CACHE__    1
  #define __ARM_DEBUG__             7
 -#define __ARM64_PMAP_SUBPAGE_L1__ 1
 +#define __ARM_16K_PG__            1
++#define __ARM_V8_CRYPTO_EXTENSIONS__ 1
 +#undef  __ARM64_PMAP_SUBPAGE_L1__
  
  /* Native ARMv8.1+ targets select PAN explicitly; the original A53 target has none. */
@@ -24,7 +22,26 @@ diff --git a/pexpert/pexpert/arm64/BCM2837.h b/pexpert/pexpert/arm64/BCM2837.h
 diff --git a/osfmk/kern/stack.c b/osfmk/kern/stack.c
 --- a/osfmk/kern/stack.c
 +++ b/osfmk/kern/stack.c
-@@ -180,12 +180,17 @@
+@@ -164,10 +164,18 @@
+ static void
+ stack_init(void)
+ {
++#if defined(__ARM_16K_PG__) && __ARM_16K_PG__
++	/* Upstream UniXNU-sheng#229: default to 32 KiB (2 x 16 KiB) kernel stacks on 16K macOS
++	 * so deep APFS call stacks never hit the 848 B ARM64 exception save frame guard. */
++	uint32_t kernel_stack_pages = 2;
++	kernel_stack_size = kernel_stack_pages * PAGE_SIZE;
++	kernel_stack_mask = -kernel_stack_size;
++#else
+ 	uint32_t kernel_stack_pages = atop(KERNEL_STACK_SIZE);
+ 
+ 	kernel_stack_size = KERNEL_STACK_SIZE;
+ 	kernel_stack_mask = -KERNEL_STACK_SIZE;
++#endif
+ 
+ 	if (PE_parse_boot_argn("kernel_stack_pages",
+ 	    &kernel_stack_pages,
+@@ -180,6 +188,11 @@
  		    (void *) kernel_stack_size, PAGE_SIZE);
  	}
  
@@ -36,11 +53,65 @@ diff --git a/osfmk/kern/stack.c b/osfmk/kern/stack.c
  	/*
  	 * Align the whole allocation (two guard pages below the stack, one above) rather than the stack size alone:
  	 * with 4 KiB pages the stack then starts at least 8 KiB above an aligned address, so sp & stack_addr_mask
- 	 * never comes near zero inside a stack (see unixnu_kernel_stack_shift).
- 	 */
+@@ -188,6 +201,7 @@
  	stack_addr_mask = roundup_pow2(kernel_stack_size + ptoa(3)) - 1;
  	kernel_stack_mask = ~stack_addr_mask;
  	unixnu_kernel_stack_shift = (uint32_t)__builtin_ctzl(stack_addr_mask + 1);
 +#endif
  }
  STARTUP(TUNABLES, STARTUP_RANK_MIDDLE, stack_init);
+ 
+diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+--- a/osfmk/arm64/arm_vm_init.c
++++ b/osfmk/arm64/arm_vm_init.c
+@@ -2274,7 +2274,12 @@
+ 		const vm_map_address_t under = (gVirtBase & ~((vm_map_address_t)ARM_TT_L1_OFFMASK)) - ((vm_map_address_t)4 << 30);
+ 		const vm_map_size_t length = arm_vm_outside_end - arm_vm_outside_base;
+ 
++#if defined(__ARM_16K_PG__) && __ARM_16K_PG__
++		/* On 16 KiB pages ARM_TT_L1_SIZE is 64 GiB; under already sits inside the dedicated 64 GiB L1 below gVirtBase. */
++		arm_vm_outside_va = under - ROUND_TWIG(length);
++#else
+ 		arm_vm_outside_va = under - ROUND_L1(length);
++#endif
+ 		arm_vm_outside_va_end = arm_vm_outside_va + length;
+ 		if (arm_vm_outside_va < VM_MIN_KERNEL_AND_KEXT_ADDRESS + ((vm_map_address_t)4 << 30) || arm_vm_outside_va >= under) {
+ 			panic("%s: no addresses below the static region for the memory outside the span", __func__);
+diff --git a/osfmk/vm/vm_compressor.c b/osfmk/vm/vm_compressor.c
+--- a/osfmk/vm/vm_compressor.c
++++ b/osfmk/vm/vm_compressor.c
+@@ -171,7 +171,19 @@
+ struct  freezer_context freezer_context_global;
+ #endif /* CONFIG_FREEZE */
+ 
++#if XNU_TARGET_OS_OSX && defined(__ARM_16K_PG__) && __ARM_16K_PG__
++/* Official UniXNU-sheng 16 KiB macOS default: cap in-core compressor pool at 2.5 GiB (163840 * 16 KiB)
++ * so cold compressed segments proactively swap to UFS 4.0 rather than starving active foreground RAM. */
++TUNABLE(uint32_t, vm_compression_limit, "vm_compression_limit", 163840);
++#else
++#if defined(__ARM_16K_PG__) && __ARM_16K_PG__
++/* Official UniXNU-sheng 8 GiB / 16 KiB cap: 163840 * 16 KiB = 2.5 GiB in-core compressor pool,
++ * proactively swapping cold compressed segments to UFS 4.0 encrypted swapfile before jetsam. */
++TUNABLE(uint32_t, vm_compression_limit, "vm_compression_limit", 163840);
++#else
+ TUNABLE(uint32_t, vm_compression_limit, "vm_compression_limit", 0);
++#endif
++#endif
+ boolean_t             vm_compressor_is_active = 0;
+ int vm_swapin_iotier_boost_enabled;
+ SCALABLE_COUNTER_DEFINE(vm_swapin_iotier_grants);
+diff --git a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -9699,8 +9699,9 @@
+ 	 * sandbox profiles of the WebKit GPU process and of replayd allow code to be mapped only from the second, so a bundle found
+ 	 * in the first is refused there and the process gets no Metal device. The files and their protection are the same ones.
+ 	 */
+-	uint32_t system_view = 0;
+-	if (native_gpu_addon_stage == 5 && PE_parse_boot_argn("gpu-bundle-system", &system_view, sizeof(system_view)) && system_view == 1) {
++	uint32_t system_view = 1;
++	PE_parse_boot_argn("gpu-bundle-system", &system_view, sizeof(system_view));
++	if (native_gpu_addon_stage == 5 && system_view == 1) {
+ 		static const char empty[] = "/private/var/ngpu/no-bundles";
+ 		struct mkdir_args request = {.path = scratch + 0xc00, .mode = 0755};
+ 		int32_t result = 0;

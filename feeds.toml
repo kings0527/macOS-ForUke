@@ -47,6 +47,16 @@ kind = "driver"
 git = "https://github.com/UniXNU/AdrenoMetal.git"
 commit = "a4f768f65f08cd7c1b1e33588a1d600774641049"
 
+[[source]]
+name = "NativeMetal"
+kind = "driver"
+# Adreno 732 (0x43030b00 / FD735) v3 specialization on UniXNU/NativeMetal@7b8620c:
+# HW-VSC (8 MiB), Binning VS, Empty-Tile Skip, Per-Draw SDS & Bpp-aware CCU.
+# Real-device verified on uke (NativeAdrenoMetalV2 cb282cf).
+git = "https://github.com/TongHuaQWQ/NativeMetal.git"
+ref = "feat/uke-a732-v3-vsc-gmem"
+commit = "cb282cfd175ce384c942bd58f9ee652d96912f72"
+
 # USB device mode, the way the same-device upstream runs it: the Qualcomm subclass of the original
 # AppleUSBXDCI in this fileset. Allenwdk/UniXNU-uke pins the same commit and drives it with the board
 # initialisation in package/UkeUsbBoard.cpp (rails/RSC 3.2, core GDSC, TCSR USB2 clkref, XDCI reset slot,
@@ -146,6 +156,11 @@ commit = "87212886526392ed4b25ea1ce7345a6fe82508d8"
 name = "QcomIris"
 kind = "driver"
 local = "drivers/QcomIris"
+
+[[source]]
+name = "ArmSmmu4K"
+kind = "kit"
+local = "kits/ArmSmmu4K"
 
 [[source]]
 name = "XnuPrelink"

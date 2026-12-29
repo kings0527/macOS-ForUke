@@ -19,7 +19,8 @@ enum {
     kMinimalSepKeybagSystem      = 0,  /* system device keybag */
     kMinimalSepKeybagBackup      = 1,
     kMinimalSepKeybagEscrow      = 2,
-    kMinimalSepKeybagSession     = 3   /* keybag 3: macOS user/iCloud local-secret bag */
+    kMinimalSepKeybagSession     = 3,  /* keybag 3: macOS user/iCloud local-secret bag */
+    kMinimalSepKeybagAppVault    = 4   /* keybag 4: per-UID non-privileged app vault (<=512B) */
 };
 
 /*
@@ -56,7 +57,8 @@ enum {
     kMinimalSepCapQteeTransport = 1u << 2, /* real QTEE SMC TA key derivation wired */
     kMinimalSepCapUfsRpmb       = 1u << 3, /* real UFS RPMB authenticated persistence wired */
     kMinimalSepCapAcmBridge     = 1u << 4, /* in-kernel MinimalAppleACM / AppleKeyStore bridge */
-    kMinimalSepCapNonceSealing  = 1u << 5  /* randomized nonce + handle-bound AEAD sealing */
+    kMinimalSepCapNonceSealing  = 1u << 5, /* randomized nonce + handle-bound AEAD sealing */
+    kMinimalSepCapAppVault      = 1u << 6  /* per-UID non-privileged app vault sealing (handle 4) */
 };
 
 #define MINIMAL_SEP_ABI_VERSION       2u
@@ -67,6 +69,7 @@ enum {
 #define MINIMAL_SEP_TAG_LEN           32u
 #define MINIMAL_SEP_BLOB_HDR_V2_SIZE  60u /* 4 magic + 4 handle + 4 len + 16 nonce + 32 tag */
 #define MINIMAL_SEP_MAX_BLOB_LEN      4096u
+#define MINIMAL_SEP_APP_VAULT_MAX_LEN 512u
 #define MINIMAL_SEP_MAX_FAIL_STREAK   5u
 #define MINIMAL_SEP_LOCKOUT_SECONDS   60u
 #define MINIMAL_SEP_PBKDF2_SALT_LEN   32u

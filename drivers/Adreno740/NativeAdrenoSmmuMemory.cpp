@@ -41,7 +41,9 @@ int NativeAdrenoTablePages::allocatePage(void *cookie,uint64_t *physical,volatil
     if(mapping)*mapping=nullptr;
     if(!self || !physical || !mapping || !self->limit_ || self->quarantined_)return 1;
     const size_t bytes=self->backing_page_bytes_;
-    if(bytes>self->backing_budget_ || self->backing_bytes_>self->backing_budget_-bytes)return 1;
+    const size_t slots_per_slab=bytes/4096;
+    const bool use_slab=self->slab_mapping_ && self->slab_used_<slots_per_slab;
+    if(!use_slab && (bytes>self->backing_budget_ || self->backing_bytes_>self->backing_budget_-bytes))return 1;
     if(self->count_==self->capacity_) {
         if(self->capacity_>SIZE_MAX/2/sizeof(Page))return 1;
         const size_t size=self->capacity_?self->capacity_*2:64;
@@ -51,27 +53,43 @@ int NativeAdrenoTablePages::allocatePage(void *cookie,uint64_t *physical,volatil
         if(self->pages_)IODeleteData(self->pages_,Page,self->capacity_);
         self->pages_=made;self->capacity_=size;
     }
-    /* A complete, exclusively owned CPU page backs one 4 KiB GPU SMMU table page. */
-    IOBufferMemoryDescriptor *page=IOBufferMemoryDescriptor::inTaskWithPhysicalMask(kernel_task,
-        static_cast<IOOptionBits>(kIODirectionInOut)|static_cast<IOOptionBits>(kIOMemoryMapperNone)|kIOMemoryPhysicallyContiguous,
-        bytes,(self->limit_-1)&~uint64_t(bytes-1));
-    if(!page) {native_adreno_table_pages[3]=native_adreno_table_pages[3]+1;return 1;}
-    if(page->prepare()!=kIOReturnSuccess) {page->release();native_adreno_table_pages[3]=native_adreno_table_pages[3]+1;return 1;}
-    IOByteCount length=0;
-    const addr64_t at=page->getPhysicalSegment(0,&length,kIOMemoryMapperNone);
-    void *virt=page->getBytesNoCopy();
-    if(!at || (at&(bytes-1)) || at>=self->limit_ || bytes>self->limit_-at || length<bytes ||
-        page->getLength()!=bytes || !virt || ((uintptr_t)virt&(bytes-1)) || self->overlaps(at,bytes)) {
-        if(page->complete()!=kIOReturnSuccess) {
-            self->refused_descriptor_=page;self->backing_bytes_+=bytes;self->quarantined_=true;
-        } else page->release();
-        native_adreno_table_pages[3]=native_adreno_table_pages[3]+1;return 1;
+    uint64_t at=0;
+    void *virt=nullptr;
+    IOBufferMemoryDescriptor *owner=nullptr;
+    if(use_slab) {
+        const size_t offset=self->slab_used_*4096;
+        at=self->slab_physical_+offset;
+        virt=self->slab_mapping_+offset;
+        ++self->slab_used_;
+    } else {
+        /* A complete, exclusively owned CPU page backs up to (bytes / 4096) 4 KiB GPU SMMU table pages. */
+        IOBufferMemoryDescriptor *page=IOBufferMemoryDescriptor::inTaskWithPhysicalMask(kernel_task,
+            static_cast<IOOptionBits>(kIODirectionInOut)|static_cast<IOOptionBits>(kIOMemoryMapperNone)|kIOMemoryPhysicallyContiguous,
+            bytes,(self->limit_-1)&~uint64_t(bytes-1));
+        if(!page) {native_adreno_table_pages[3]=native_adreno_table_pages[3]+1;return 1;}
+        if(page->prepare()!=kIOReturnSuccess) {page->release();native_adreno_table_pages[3]=native_adreno_table_pages[3]+1;return 1;}
+        IOByteCount length=0;
+        at=page->getPhysicalSegment(0,&length,kIOMemoryMapperNone);
+        virt=page->getBytesNoCopy();
+        if(!at || (at&(bytes-1)) || at>=self->limit_ || bytes>self->limit_-at || length<bytes ||
+            page->getLength()!=bytes || !virt || ((uintptr_t)virt&(bytes-1)) || self->overlaps(at,bytes)) {
+            if(page->complete()!=kIOReturnSuccess) {
+                self->refused_descriptor_=page;self->backing_bytes_+=bytes;self->quarantined_=true;
+            } else page->release();
+            native_adreno_table_pages[3]=native_adreno_table_pages[3]+1;return 1;
+        }
+        memset(virt,0,bytes);
+        owner=page;
+        self->backing_bytes_+=bytes;
+        if(slots_per_slab>1) {
+            self->slab_physical_=at;
+            self->slab_mapping_=static_cast<uint8_t *>(virt);
+            self->slab_used_=1;
+        }
     }
-    memset(virt,0,bytes);
     const size_t i=self->lowerBound(at);
     memmove(self->pages_+i+1,self->pages_+i,sizeof(Page)*(self->count_-i));
-    self->pages_[i]={at,static_cast<volatile uint64_t *>(virt),page};++self->count_;
-    self->backing_bytes_+=bytes;
+    self->pages_[i]={at,static_cast<volatile uint64_t *>(virt),owner};++self->count_;
     native_adreno_table_pages[0]=native_adreno_table_pages[0]+1;native_adreno_table_pages[1]=native_adreno_table_pages[1]+1;
     *physical=at;*mapping=static_cast<volatile uint64_t *>(virt);
     return 0;
@@ -91,29 +109,40 @@ int NativeAdrenoTablePages::overlapsPages(void *cookie,uint64_t physical,uint64_
 bool NativeAdrenoTablePages::overlaps(uint64_t physical,uint64_t bytes) const
 {
     if(!bytes || !count_ || physical>UINT64_MAX-bytes)return !!bytes && !!count_;
-    /* The pages are sorted and disjoint: only the first one ending after physical can be the lowest that overlaps. */
+    /* Slabs are backing_page_bytes_-aligned, disjoint, and always start with slot 0 in pages_[]:
+     * the first slab ending after physical has base >= (physical & ~mask). */
     const uint64_t mask=backing_page_bytes_-1;
-    const size_t i=lowerBound(physical>mask?physical-mask:0);
+    const size_t i=lowerBound(physical&~mask);
     return i<count_ && pages_[i].physical<physical+bytes;
 }
 bool NativeAdrenoTablePages::contains(const volatile void *mapping) const
 {
-    for(size_t i=0;i<count_;++i)if(pages_[i].descriptor && pages_[i].mapping==mapping)return true;
+    if(!mapping)return false;
+    for(size_t i=0;i<count_;++i)if(pages_[i].mapping==mapping)return true;
     return false;
 }
 IOReturn NativeAdrenoTablePages::release()
 {
     if(quarantined_)return kIOReturnBusy;
-    for(size_t i=0;i<count_;++i) {
-        IOBufferMemoryDescriptor *page=pages_[i].descriptor;
-        if(page->complete()!=kIOReturnSuccess) {quarantined_=true;return kIOReturnIOError;}
-        page->release();pages_[i].descriptor=nullptr;
+    for(size_t i=0;i<count_;) {
+        IOBufferMemoryDescriptor *slab=pages_[i].descriptor;
+        if(!slab) {++i;continue;}
+        if(slab->complete()!=kIOReturnSuccess) {quarantined_=true;return kIOReturnIOError;}
+        slab->release();
+        pages_[i].descriptor=nullptr;
         backing_bytes_-=backing_page_bytes_;
-        native_adreno_table_pages[0]=native_adreno_table_pages[0]-1;native_adreno_table_pages[2]=native_adreno_table_pages[2]+1;
+        const uint64_t slab_end=pages_[i].physical+backing_page_bytes_;
+        do {
+            pages_[i].mapping=nullptr;
+            native_adreno_table_pages[0]=native_adreno_table_pages[0]-1;
+            native_adreno_table_pages[2]=native_adreno_table_pages[2]+1;
+            ++i;
+        } while(i<count_ && !pages_[i].descriptor && pages_[i].physical<slab_end);
     }
     if(pages_)IODeleteData(pages_,Page,capacity_);
     pages_=nullptr;count_=capacity_=0;limit_=0;provider_={};
     backing_page_bytes_=backing_bytes_=backing_budget_=0;
+    slab_physical_=0;slab_mapping_=nullptr;slab_used_=0;
     return kIOReturnSuccess;
 }
 static int publishTable(void *cookie,volatile uint64_t *page,size_t bytes)

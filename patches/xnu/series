@@ -254,11 +254,8 @@ zzzzzzzzzz-sheng-sigp-reinit-assert.patch
 # virtual timer instead of asserting ipending==true (prevents silent panic on sleep resume).
 ../xnu-12377/uke-idle-timer-rearm.patch
 
-# macos-awdl-wifip2pd-unblock: remove /usr/libexec/wifip2pd from native_deny_exec so
-# real macOS 27 wifip2pd starts and drives awdl0 / AirDrop.
-# NOT applied on core daafee36 (2026-12-06): its macos-droidvm-k27-parity.patch already defaults
-# deny-exec to mobileactivationd,cryptexd (no wifip2pd), so the unblock is a no-op and the patch
-# (written for a newer core) does not apply. Re-enable when the core pin moves past daafee36.
+# macos-awdl-wifip2pd-unblock: superseded — macos-droidvm-k27-parity.patch in
+# TongHuaQWQ/UniXNU@macos already omits /usr/libexec/wifip2pd from native_deny_exec.
 # ../xnu-12377/macos-awdl-wifip2pd-unblock.patch
 
 # uke-shutdown-howto: publish reboot_kernel(howto) before kIOMessageSystemPagingOff so
@@ -268,3 +265,16 @@ zzzzzzzzzz-sheng-sigp-reinit-assert.patch
 # uke-vm-align-16k: opt-in (boot-arg vm-align-16k=1) 16 KB virtual-address alignment for
 # >=16 KB non-fixed userland VM_FLAGS_ANYWHERE mappings on 4 KB hardware-page ARM64.
 ../xnu-12377/uke-vm-align-16k.patch
+
+# Native 16 KiB hardware-page XNU + SM7675 3-cluster PME + Gunyah CMA + swap/jetsam parity
+# (matches real-hardware verified uke 16K macOS 27.3 build; wireless A/B OTA intentionally excluded).
+../xnu-12377/uke-gunyah-cma.patch
+../exp-16k/arm64-user-ssbs-default.patch
+../exp-16k/arm64-commpage-crypto-from-isar0.patch
+../exp-16k/arm64-connectivity-tg-isolation.patch
+../exp-16k/cshash-timebase-fixup-revalidation.patch
+../exp-16k/macos-swapin-io-priority.patch
+../exp-16k/macos-jetsam-swap-policy.patch
+../exp-16k/uke-enable-16k-pg.patch
+../exp-16k/sheng-edge-prime-cpu.patch
+../exp-16k/uke-sm7675-x4-scheduler.patch

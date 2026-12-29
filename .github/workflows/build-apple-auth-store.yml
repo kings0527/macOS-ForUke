@@ -1,0 +1,156 @@
+name: build-apple-auth-store
+
+# Standalone macOS CI workflow to build & test UniXNU/AppleAuthStore
+# (libunixnu_apple_auth_store.dylib + unixnu-anisetted, arm64e, 16 KiB codesign pagesize)
+# and emit manifest.json (SHA-256 + 16K CDHash) for UniXNU-Updater trust-registry.json.
+
+on:
+  workflow_call:
+    inputs:
+      auth_store_repo:
+        description: 'AppleAuthStore repository (owner/name)'
+        required: false
+        default: 'UniXNU/AppleAuthStore'
+        type: string
+      auth_store_ref:
+        description: 'AppleAuthStore branch or commit'
+        required: false
+        default: 'main'
+        type: string
+      pagesize:
+        description: 'Code-signature page size in bytes (16384 for native 16K uke)'
+        required: false
+        default: '16384'
+        type: string
+  workflow_dispatch:
+    inputs:
+      auth_store_repo:
+        description: 'AppleAuthStore repository (owner/name)'
+        required: false
+        default: 'UniXNU/AppleAuthStore'
+      auth_store_ref:
+        description: 'AppleAuthStore branch or commit'
+        required: false
+        default: 'main'
+      pagesize:
+        description: 'Code-signature page size in bytes (16384 for native 16K uke)'
+        required: false
+        default: '16384'
+        type: choice
+        options:
+          - '16384'
+          - '4096'
+
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+
+jobs:
+  apple-auth-store:
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out AppleAuthStore
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.auth_store_repo || 'UniXNU/AppleAuthStore' }}
+          ref: ${{ inputs.auth_store_ref || 'main' }}
+          path: AppleAuthStore
+
+      - name: Install build dependencies (cmake, ninja)
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if brew install cmake ninja; then break; fi
+            brew update --quiet || true
+            sleep $((attempt * 10))
+          done
+          cmake --version
+          ninja --version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Run AppleAuthStore host unit tests (ASan + UBSan)
+        working-directory: AppleAuthStore
+        run: |
+          set -euo pipefail
+          clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/test_anisetted_http.c -o /tmp/t1 && /tmp/t1
+          clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/test_absinthe_nac.c sapd/absinthe_nac.c -o /tmp/t2 && /tmp/t2
+          clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/test_fairplay_pager.c -o /tmp/t3 && /tmp/t3
+          clang -std=c11 -Wall -Wextra -Werror -Wno-unused-function -fsanitize=address,undefined -DUNIXNU_FPDEC_LIBRARY_ONLY tests/test_fpdec_crypto.c anisetted/fpdec.c -o /tmp/t4 && /tmp/t4
+          clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/test_compat_policy.c -o /tmp/t5 && /tmp/t5
+          clang -fobjc-arc -Wall -Wextra -Werror -fsanitize=address,undefined -framework Foundation tests/test_fp_dead_xpc.m -o /tmp/t6 && /tmp/t6
+          rm -f /tmp/t1 /tmp/t2 /tmp/t3 /tmp/t4 /tmp/t5 /tmp/t6
+
+      - name: Build libunixnu_apple_auth_store.dylib & unixnu-anisetted
+        working-directory: AppleAuthStore
+        env:
+          PAGESIZE: ${{ inputs.pagesize || '16384' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/build-compat.py --output build/compat --pagesize "$PAGESIZE"
+          python3 scripts/build-anisetted.py --output build/bin/unixnu-anisetted --pagesize "$PAGESIZE" --sign
+
+      - name: Stage artifact & generate manifest.json (SHA-256 + 16K CDHash)
+        env:
+          PAGESIZE: ${{ inputs.pagesize || '16384' }}
+          SRC_REPO: ${{ inputs.auth_store_repo || 'UniXNU/AppleAuthStore' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out-auth-store/lib out-auth-store/bin out-auth-store/patches/xnu
+          cp -f AppleAuthStore/build/compat/lib/libunixnu_apple_auth_store.dylib out-auth-store/lib/
+          cp -f AppleAuthStore/build/bin/unixnu-anisetted out-auth-store/bin/
+          cp -R AppleAuthStore/patches/xnu/. out-auth-store/patches/xnu/
+          SHA=$(git -C AppleAuthStore rev-parse HEAD)
+          python3 - "$SHA" "$PAGESIZE" "$SRC_REPO" <<'PY'
+          import hashlib, json, re, subprocess, sys
+          from pathlib import Path
+
+          commit, pagesize, repo = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+          root = Path('out-auth-store')
+
+          def info(rel: str, install_path: str):
+              p = root / rel
+              sha = hashlib.sha256(p.read_bytes()).hexdigest()
+              cs = subprocess.run(['codesign', '--display', '--verbose=4', str(p)],
+                                  check=True, capture_output=True, text=True).stderr
+              m = re.search(r'^CDHash=([0-9a-fA-F]{40})$', cs, re.M)
+              if not m:
+                  raise SystemExit(f'Missing CDHash on {p}')
+              return {
+                  'path': rel,
+                  'install_path': install_path,
+                  'size_bytes': p.stat().st_size,
+                  'sha256': sha,
+                  'cdhash': m.group(1).lower(),
+                  'pagesize': pagesize,
+              }
+
+          items = [
+              info('lib/libunixnu_apple_auth_store.dylib', '/usr/lib/libunixnu_apple_auth_store.dylib'),
+              info('bin/unixnu-anisetted', '/usr/local/bin/unixnu-anisetted'),
+          ]
+          manifest = {
+              'component': 'apple-auth-store',
+              'repository': repo,
+              'commit': commit,
+              'pagesize': pagesize,
+              'cdhashes': [i['cdhash'] for i in items],
+              'files': items,
+              'required_xnu_patches': sorted(p.name for p in (root / 'patches/xnu').glob('*.patch')),
+          }
+          (root / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(manifest, indent=2))
+          PY
+
+      - name: Upload AppleAuthStore artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uke-apple-auth-store
+          path: out-auth-store/
+          if-no-files-found: error
+          retention-days: 14

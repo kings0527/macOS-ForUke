@@ -85,7 +85,6 @@ for base, (name, suffix) in abi['names'].items():
     renames.append(f'#define {base} {name}\n')
 leaves = ' '.join(f'LEAF({i})' for i in abi['leaves'])
 
-PROTECTION_DEFINE = '#define NATIVE_LEGACY_PROTECTION_BITS 1\n' if 'protectionBits' in abi['methods'] else ''
 MACOS_CONSTANTS = (
     '#define NATIVE_LEGACY_MACOS 1\n'
     f"static constexpr unsigned kLegacyCurrentSwap={D['current']};\n"
@@ -107,7 +106,7 @@ static constexpr unsigned kRequestRect0={R['rect0']},kRequestRect1={R['rect1']},
 #define NATIVE_LEGACY_LEAVES(LEAF) {leaves}
 #define NATIVE_LEGACY_DEFAULT_SURFACE 1
 #define NATIVE_LEGACY_CANCEL_SWAPS 1
-{PROTECTION_DEFINE}{MACOS_CONSTANTS}static constexpr unsigned kLegacyDefaultSurface={D['default_surface']};
+{MACOS_CONSTANTS}static constexpr unsigned kLegacyDefaultSurface={D['default_surface']};
 {''.join(renames)}class IOMobileFramebufferLegacy : public IOService {{
  OSDeclareAbstractStructors(IOMobileFramebufferLegacy)
  unsigned char originalPrivate[{abi['instance_size']}-sizeof(IOService)];
@@ -520,7 +519,6 @@ if hid_abi_path.is_file():
     iohid_candidates = [
         ROOT / 'refer/IOHIDFamily',
         ROOT / '.cache/IOHIDFamily',
-        Path('/home/tonghua/Code/mcOS/workspace/UniXNU/out/feeds/IOHIDFamily-f53ac321'),
     ]
     iohid = next((p for p in iohid_candidates if (p / 'IOHIDFamily/IOHIDDevice.h').is_file()), None)
     if iohid is None:
@@ -528,6 +526,10 @@ if hid_abi_path.is_file():
         subprocess.run(['git', 'clone', '-q', '--depth', '1',
                         'https://github.com/apple-oss-distributions/IOHIDFamily.git', str(iohid)], check=True)
     hid_inc = HID_OUT / 'include'
+    hid_inc.mkdir(parents=True, exist_ok=True)
+    # Shadow userspace MacOSX SDK MacTypes.h (which redefines AbsoluteTime/Boolean/Debugger
+    # against XNU kernel libkern/OSTypes.h when IOHIDDescriptorParser.h includes <MacTypes.h>).
+    (hid_inc / 'MacTypes.h').write_text('#pragma once\n#include <libkern/OSTypes.h>\n')
     for src_sub, dst_sub in ((iohid / 'IOHIDFamily', 'IOKit/hid'),
                              (iohid / 'IOHIDSystem/IOKit/hidsystem', 'IOKit/hidsystem')):
         dst_dir = hid_inc / dst_sub
@@ -536,6 +538,21 @@ if hid_abi_path.is_file():
             target_hdr = dst_dir / hdr.name
             if not target_hdr.exists():
                 target_hdr.symlink_to(hdr)
+    # The 26C5035r HIDDriverKit IOHIDEventService.iig includes
+    # <IOKit/hidevent/IOHIDEventService.h>, which a Mac gets from the macOS
+    # SDK but the Linux fakeroot does not carry. Mirror the open-source header
+    # at that path for the generated HIDDriverKit header and KeyboardCover.cpp.
+    hidevent_dir = hid_inc / 'IOKit/hidevent'
+    hidevent_dir.mkdir(parents=True, exist_ok=True)
+    hidevent_hdr = hidevent_dir / 'IOHIDEventService.h'
+    hidevent_src = iohid / 'IOHIDFamily/IOHIDEventService.h'
+    if hidevent_src.is_file() and not hidevent_hdr.exists() and not hidevent_hdr.is_symlink():
+        hidevent_hdr.symlink_to(hidevent_src)
+    # Newer open-source IOHIDFamily drops private IOHIDEventTypes.h while IOHIDEvent.h still includes it.
+    event_types_dst = hid_inc / 'IOKit/hid/IOHIDEventTypes.h'
+    event_types_src = Path(__file__).resolve().parent / 'hid/IOHIDEventTypes.h'
+    if not event_types_dst.exists() and event_types_src.is_file():
+        event_types_dst.symlink_to(event_types_src)
     if not (Path(macsdk) / 'System/Library/Frameworks/Kernel.framework/Headers/IOKit/graphics/IOGraphicsTypes.h').is_file():
         gfx_dir = hid_inc / 'IOKit/graphics'
         gfx_dir.mkdir(parents=True, exist_ok=True)
@@ -545,47 +562,37 @@ if hid_abi_path.is_file():
             'typedef struct IOGSize { SInt16 width; SInt16 height; } IOGSize;\n'
             'typedef struct IOGBounds { SInt16 minx; SInt16 maxx; SInt16 miny; SInt16 maxy; } IOGBounds;\n'
         )
-    if not (Path(macsdk) / 'System/Library/Frameworks/Kernel.framework/Headers/HIDDriverKit/IOHIDDevice.h').is_file():
+    missing_hdk = [
+        name for name in ('IOHIDDevice', 'IOHIDInterface', 'IOHIDEventService')
+        if not (Path(macsdk) / f'System/Library/Frameworks/Kernel.framework/Headers/HIDDriverKit/{name}.h').is_file()
+        and (iohid / f'HIDDriverKit/{name}.iig').is_file()
+    ]
+    if missing_hdk:
         hdk_dir = hid_inc / 'HIDDriverKit'
         hdk_dir.mkdir(parents=True, exist_ok=True)
-        for hdr_name in ('IOHIDDeviceTypes.h', 'IOHIDKeys.h', 'IOHIDUsageTables.h'):
-            src_hdr = iohid / 'IOHIDFamily' / hdr_name
+        for hdr_name in ('IOHIDDeviceTypes.h', 'IOHIDKeys.h', 'IOHIDUsageTables.h', 'IOHIDEventTypes.h'):
+            src_hdr = (iohid / 'IOHIDFamily' / hdr_name)
+            if not src_hdr.is_file() and hdr_name == 'IOHIDEventTypes.h':
+                src_hdr = event_types_src
             dst_hdr = hdk_dir / hdr_name
             if src_hdr.is_file() and not dst_hdr.exists():
                 dst_hdr.symlink_to(src_hdr)
-        import shutil as _shutil
+        import shutil as _shutil, re as _re
         iig_bin = _shutil.which('iig.py.bak') or 'iig'
         iig_cmd = [iig_bin] if iig_bin.endswith('iig.py.bak') else ['xcrun', 'iig']
-        run(iig_cmd + ['--def', iohid / 'HIDDriverKit/IOHIDDevice.iig',
-             '--header', hdk_dir / 'IOHIDDevice.h', '--impl', HID_OUT / 'IOHIDDevice.iig.cpp'])
-        hdk_lines = (hdk_dir / 'IOHIDDevice.h').read_text().splitlines()
-        import re as _re
-        in_args = False
-        for li, line in enumerate(hdk_lines):
-            if line.startswith('#define ') and '_Args' in line:
-                in_args = True
-            if in_args:
-                hdk_lines[li] = _re.sub(r'\s*=\s*[^,)\\]+', '', line)
-                if not line.rstrip().endswith('\\'):
-                    in_args = False
-        (hdk_dir / 'IOHIDDevice.h').write_text('\n'.join(hdk_lines) + '\n')
-    # On macOS host SDKs, -idirafter <MacOSX.sdk>/usr/include exposes userspace MacTypes.h which
-    # redefines AbsoluteTime/Boolean/Debugger from XNU's libkern/OSTypes.h. Provide a kernel-safe shim.
-    (hid_inc / 'MacTypes.h').write_text(
-        '#pragma once\n'
-        '#define __MACTYPES__ 1\n'
-        '#include <libkern/OSTypes.h>\n'
-        'typedef SInt32 OSStatus;\n'
-        'typedef UInt32 FourCharCode;\n'
-        'typedef FourCharCode OSType;\n'
-        'typedef UInt16 UniChar;\n'
-        'typedef UInt8 Byte;\n'
-        'typedef SInt8 SignedByte;\n'
-        'typedef UInt32 ByteCount;\n'
-        'typedef UInt32 ItemCount;\n'
-        'typedef void *LogicalAddress;\n'
-        'typedef const void *ConstLogicalAddress;\n'
-    )
+        for name in missing_hdk:
+            run(iig_cmd + ['--def', iohid / f'HIDDriverKit/{name}.iig',
+                 '--header', hdk_dir / f'{name}.h', '--impl', HID_OUT / f'{name}.iig.cpp'])
+            hdk_lines = (hdk_dir / f'{name}.h').read_text().splitlines()
+            in_args = False
+            for li, line in enumerate(hdk_lines):
+                if line.startswith('#define ') and '_Args' in line:
+                    in_args = True
+                if in_args:
+                    hdk_lines[li] = _re.sub(r'\s*=\s*[^,)\\]+', '', line)
+                    if not line.rstrip().endswith('\\'):
+                        in_args = False
+            (hdk_dir / f'{name}.h').write_text('\n'.join(hdk_lines) + '\n')
     dev_root = Path(os.environ.get('UNIXNU_DEVICE', '')) if os.environ.get('UNIXNU_DEVICE') else None
     hid_cpp = next(p for p in (
         ROOT / 'drivers/ShengHidInput/NativeHidInput.cpp',
@@ -633,7 +640,7 @@ if hid_abi_path.is_file():
     for hid_obj in hid_objects:
         hid_raw = hid_obj.read_bytes()
         hid_found = object_symbols(hid_raw)
-        for vt_name in [n for n, _, k in hid_found if n.startswith('__ZTV') and k != 1 and '9MetaClassE' not in n]:
+        for vt_name in [n for n, _, k in hid_found if n.startswith('__ZTV') and k != 1 and '9MetaClassE' not in n and 'UkeAlsHidService' not in n]:
             entries = object_vtable(hid_raw, hid_found, vt_name, len(hid_slots))
             require(all(entries), f'{vt_name}: at least the {len(hid_slots)} IOHIDDevice entries')
             for idx, (name, word) in enumerate(entries):
@@ -643,7 +650,14 @@ if hid_abi_path.is_file():
                     require(hid_bindings.get(name) == hid_slots[idx][0] + slide,
                             f'{vt_name} slot {idx} ({name}) is the original entry')
     hid_vtables = hid_vtables_all
-    HID_DATA = {'__ZN11IOHIDDevice10gMetaClassE', '__ZTV11IOHIDDevice'}
+    HID_DATA = {'__ZN11IOHIDDevice10gMetaClassE', '__ZTV11IOHIDDevice',
+                '__ZN17IOHIDEventService10gMetaClassE', '__ZTV17IOHIDEventService'}
+    als_abi_path = Path(__file__).resolve().with_name(f'hid-event-service-{BUILD}.json')
+    if als_abi_path.is_file():
+        als_abi = json.loads(als_abi_path.read_text())
+        require(als_abi['kernelcache_sha256'] == abi['kernelcache_sha256'], 'ALS fixture of the same collection')
+        for nm, addr_s in als_abi['bindings'].items():
+            hid_bindings[nm] = int(addr_s, 16) + slide
     hid_text, hid_addresses = '.text\n.p2align 2\n', ''
     for name, va in sorted(hid_bindings.items()):
         if name in HID_DATA:
@@ -730,8 +744,7 @@ if hid_abi_path.is_file():
                 _ka = _ilu.module_from_spec(_spec)
                 _spec.loader.exec_module(_ka)
                 _info = _ka.generate(kb_dev, auth_c)
-                auth_c.write_text(auth_c.read_text().replace('__DATA_CONST,__const', '__UNIXNU_RO,__firmware'))
-                print(f'KeyboardAuth(QTEE/devauth): staged {_info["bytes"]} B into __UNIXNU_RO,__firmware (mdt {_info["mdt_bytes"]} B, sha256 {_info["sha256"][:16]})')
+                print(f'KeyboardAuth(QTEE/devauth): staged {_info["bytes"]} B (mdt {_info["mdt_bytes"]} B, sha256 {_info["sha256"][:16]})')
             else:
                 auth_c.write_text('#include <stdint.h>\nconst uint32_t uke_devauth_mdt_size = 0;\nconst uint32_t uke_devauth_image_size = 0;\nconst uint8_t uke_devauth_image[1] __attribute__((section("__DATA_CONST,__const"))) = {0};\n')
             compile_c(auth_c, HID_OUT / 'UkeKeyboardAuthFirmware.o')
@@ -899,10 +912,17 @@ if (KITS / 'UkeDpu9Backend.cpp').is_file():
         bsd_cmd = [bsd_rec['arguments'][0], '-xc', str(KITS / 'UkeDpu9Sysctl.c'), '-o', str(DPU9_OUT / 'UkeDpu9Sysctl.o')]
         skip = False
         for a in bsd_rec['arguments'][1:]:
-            if skip: skip = False; continue
-            if a in ('-o', '-MF', '-MT', '-MQ', '-c') and a != '-c': skip = True; continue
-            if a == '-c': bsd_cmd.append(a); continue
-            if a.endswith('.c') or a.endswith('.o') or a == '-MD' or a == '-MMD' or a == '-MP' or a.startswith('-Werror'): continue
+            if skip:
+                skip = False
+                continue
+            if a in ('-o', '-MF', '-MT', '-MQ', '-c') and a != '-c':
+                skip = True
+                continue
+            if a == '-c':
+                bsd_cmd.append(a)
+                continue
+            if a.endswith('.c') or a.endswith('.o') or a in ('-MD', '-MMD', '-MP') or a.startswith('-Werror'):
+                continue
             bsd_cmd.append(a)
         run(bsd_cmd, cwd=bsd_rec['directory'])
         extra_objects.append(DPU9_OUT / 'UkeDpu9Sysctl.o')

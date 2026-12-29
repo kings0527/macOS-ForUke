@@ -6,6 +6,7 @@
 #import <stdio.h>
 #import <stdlib.h>
 #import <string.h>
+#import <sys/stat.h>
 #import <unistd.h>
 
 static int set_touch_rotation(uint32_t deg) {
@@ -164,6 +165,19 @@ int main(int argc, char **argv) {
         printf("display_rot=%u ori=%u seq=%u mapped=%d\n",
                get_display_rotation(), ori, seq, orient_to_deg(ori));
         return 0;
+    }
+    /* Wait until a GUI user session is active on /dev/console before initializing
+     * CoreGraphics / MonitorPanel, otherwise CGS caches a dead WindowServer connection
+     * when LaunchDaemon starts at early boot and CGMainDisplayID() stays 0 forever. */
+    for (int w = 0; w < 120; ++w) {
+        struct stat st;
+        if (stat("/dev/console", &st) == 0 && st.st_uid != 0) break;
+        sleep(1);
+    }
+    sleep(1);
+    if (CGMainDisplayID() == kCGNullDirectDisplay) {
+        sleep(2);
+        return 1; /* KeepAlive restarts with fresh CGS connection */
     }
     sync_touch_only();
     CGDisplayRegisterReconfigurationCallback(on_reconfig, NULL);

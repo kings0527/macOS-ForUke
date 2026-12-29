@@ -104,7 +104,9 @@ CONFIG_XNU_BRINGUP_OWNER_CACHE=y
 # guard, whose condition is CRYPTO_BOOTSTRAP=prelinked, which this profile is not.
 CONFIG_XNU_TRUST_CACHE_RUNTIME=y
 CONFIG_XNU_SOURCE_MOCKFS=y
-CONFIG_XNU_NATIVE_CS_HASH_CACHE=y
+# 16 KiB native hardware-page builds must disable the 4K-only ubc_subr CS hash cache
+# (XNU_NATIVE_CS_HASH_CACHE=0; see lessons/10-native-16k-page-migration.md).
+# CONFIG_XNU_NATIVE_CS_HASH_CACHE is not set
 # CONFIG_XNU_SHENG_PMGR is not set
 CONFIG_XNU_DT_PANIC_REGION=y
 # CONFIG_XNU_ZONE_PGZ_ALIGNMENT_PROBE is not set

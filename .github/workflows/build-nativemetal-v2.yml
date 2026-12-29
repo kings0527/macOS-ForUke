@@ -1,0 +1,128 @@
+name: build-nativemetal-v2
+
+# Standalone workflow to build NativeAdrenoMetalV2.bundle (arm64e-apple-macos15.0)
+# independently from the XNU kernel build. Defaults to the NativeMetal repo/commit
+# pinned in feeds.toml (TongHuaQWQ/NativeMetal @ feat/uke-a732-v3-vsc-gmem).
+
+on:
+  workflow_dispatch:
+    inputs:
+      native_metal_repo:
+        description: 'NativeMetal git URL (blank = use feeds.toml pin)'
+        required: false
+        default: ''
+      native_metal_ref:
+        description: 'NativeMetal commit/branch (blank = use feeds.toml pin)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+
+jobs:
+  nativemetal-v2:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out device repository
+        uses: actions/checkout@v4
+        with:
+          path: UniXNU-uke
+
+      - name: Check out NativeMetal (feeds.toml pin or dispatch override)
+        env:
+          INPUT_REPO: ${{ inputs.native_metal_repo }}
+          INPUT_REF: ${{ inputs.native_metal_ref }}
+        run: |
+          set -x
+          python3 - <<'PY' > /tmp/nativemetal.txt
+          import os, tomllib
+          d = tomllib.load(open('UniXNU-uke/feeds.toml', 'rb'))
+          s = next(x for x in d['source'] if x['name'] == 'NativeMetal')
+          print(os.environ.get('INPUT_REPO') or s['git'])
+          print(os.environ.get('INPUT_REF') or s['commit'])
+          PY
+          url=$(sed -n 1p /tmp/nativemetal.txt)
+          ref=$(sed -n 2p /tmp/nativemetal.txt)
+          git init -q NativeMetal
+          git -C NativeMetal remote add origin "$url"
+          git -C NativeMetal fetch -q --depth 1 origin "$ref" || git -C NativeMetal fetch -q origin
+          git -C NativeMetal checkout -q --detach FETCH_HEAD || git -C NativeMetal checkout -q --detach "$ref"
+          git -C NativeMetal log -1 --format='%H %s'
+
+      - name: Check out pinned Mesa (manifests/mesa_pin.json)
+        run: |
+          set -x
+          python3 - <<'PY' > /tmp/mesa_pin.txt
+          import json
+          p = json.load(open('NativeMetal/manifests/mesa_pin.json', 'r', encoding='utf-8'))
+          print(p['mesa_repository'])
+          print(p['mesa_commit'])
+          PY
+          url=$(sed -n 1p /tmp/mesa_pin.txt)
+          sha=$(sed -n 2p /tmp/mesa_pin.txt)
+          git init -q mesa
+          git -C mesa remote add origin "$url"
+          git -C mesa fetch -q --depth 1 origin "$sha"
+          git -C mesa checkout -q --detach "$sha"
+          git -C mesa rev-parse HEAD
+
+      - name: Install build dependencies (LLVM, ninja, bison, flex, glslang, meson/mako/pyyaml, Rust rust-src)
+        run: |
+          set -x
+          for attempt in 1 2 3; do
+            if brew install llvm ninja bison flex glslang; then break; fi
+            brew update --quiet || true
+            sleep $((attempt * 10))
+          done
+          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix flex)/bin" >> "$GITHUB_PATH"
+          python3 -m venv .venv-nmv2
+          .venv-nmv2/bin/pip install --quiet --upgrade pip meson mako pyyaml packaging setuptools
+          echo "$PWD/.venv-nmv2/bin" >> "$GITHUB_PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --component rust-src
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          else
+            rustup component add rust-src
+          fi
+          rustc --version
+          cargo --version
+
+      - name: Cache Cargo crates for NativeMetal V2
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: uke-nativemetal-v2-cargo-${{ runner.arch }}-${{ hashFiles('NativeMetal/Cargo.lock') }}
+          restore-keys: uke-nativemetal-v2-cargo-${{ runner.arch }}-
+
+      - name: Build NativeAdrenoMetalV2.bundle (arm64e-apple-macos15.0)
+        run: |
+          set -x
+          python3 UniXNU-uke/scripts/build-nativemetal-v2.py \
+            --source NativeMetal \
+            --mesa mesa \
+            --mesa-build build-mesa \
+            --output out-nmv2
+          ls -la out-nmv2 out-nmv2/NativeAdrenoMetalV2.bundle/Contents/MacOS
+          cat out-nmv2/NativeAdrenoMetalV2.sha256
+          cat out-nmv2/NativeAdrenoMetalV2.bundle/Contents/Resources/gpu-build.json
+
+      - name: Upload NativeAdrenoMetalV2 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uke-nativemetal-v2
+          path: |
+            out-nmv2/NativeAdrenoMetalV2.bundle
+            out-nmv2/NativeAdrenoMetalV2.sha256
+          if-no-files-found: error
+          retention-days: 14

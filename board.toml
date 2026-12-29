@@ -601,7 +601,7 @@ size_mib = 80
 # file first. See docs/11 §27 and docs/13 §5.
 compress_kernel = true
 loader = "firmware"
-title = "macOS 27.3 (26C5035r) - self-built 4K XNU"
+title = "macOS 27.3 (26C5035r) - Native 16K XNU"
 # The firmware's Tools menu: without it the payload carries no Tools entry and the Advanced Logger QR
 # exporter (Driver/AdvancedLogDxe) has no way in. payload.py:243 emits the entry only when this is set.
 tools = true
@@ -1235,6 +1235,7 @@ apfs-preboot-uuid = "84581E99-85BE-4957-AC53-2947E887B3E4"
 
 [adt.chosen.bytes]
 mac-address-wifi0 = "020000756750"
+syscfg-v2-data = "ffffffffffffffffffffffffffffffffffffffffffffffff"
 # The boot nonce itself. On Apple silicon iBoot writes it into /chosen and Image4 reads it back through
 # the magazine path; nothing on this board produces one, so the slot read fails for every magazine.
 boot-nonce = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"

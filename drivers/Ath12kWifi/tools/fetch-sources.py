@@ -18,16 +18,16 @@ def git(directory, *arguments):
 
 def resolve(name, source, check_only):
     directory = ROOT / "deps" / name
-    if not directory.exists():
+    fresh = not directory.exists()
+    if fresh:
         if check_only:
             raise SystemExit(f"missing source: {directory}")
         subprocess.run(["git", "clone", "--depth", "1", "--branch", source["ref"],
                         "--filter=blob:none", "--sparse", source["url"], str(directory)], check=True)
+        if git(directory, "rev-parse", "HEAD") != source["commit"]:
+            subprocess.run(["git", "-C", str(directory), "fetch", "--depth", "1", "origin", source["commit"]], check=True)
+            subprocess.run(["git", "-C", str(directory), "checkout", "--detach", source["commit"]], check=True)
     revision = git(directory, "rev-parse", "HEAD")
-    if revision != source["commit"] and not check_only:
-        subprocess.run(["git", "-C", str(directory), "fetch", "--depth", "1", "origin", source["commit"]], check=True)
-        subprocess.run(["git", "-C", str(directory), "checkout", "--detach", source["commit"]], check=True)
-        revision = git(directory, "rev-parse", "HEAD")
     if revision != source["commit"]:
         raise SystemExit(f"{name}: expected {source['commit']}, found {revision}; preserve the existing checkout and select the locked source")
     paths = [path.lstrip("/") for path in source["paths"]]
