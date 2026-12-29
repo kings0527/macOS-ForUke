@@ -1080,13 +1080,15 @@ text_fixups = [
 # pram path killed it silently in b156. Two candidates share this one switch, and b159 separates them: the
 # node is back (so XNU's own check_for_panic_log() maps the region as Apple intends), while the EARLY_BOOT
 # snapshot in package/UkeLastLog.c - our own write, at a point where nothing is even printed yet - is gone.
-# panic_region: re-enabled 2026-12-29 for diagnostics. The 2 MiB tail of the high run holds
-# XNU's embedded panic log (base) and the UkeLastLog pram snapshot (base + 0x1C0000). Without
-# the top-level `pram` node and /chosen/embedded-panic-log-size XNU never maps it, so a failed
-# boot leaves no panic text for the next menu / QR log. The old b156/b158 hang predates the
-# current UkeLastLog writer (EARLY_BOOT snapshot removed) and the 16K series; 0x9FFE00000 is
-# what PR7's UkePramLog.h (UKE_PRAM_WINDOW_BASE) reads.
-panic_region = "0x9FFE00000:0x200000"
+# The 2 MiB tail of the high run is the right address (PR7's UkePramLog.h reads 0x9FFE00000),
+# but enabling it in the 16K first boot (run 52480758051, 2026-12-29 17:38) left the kernel dead
+# before its console: DarwinBoot's green bar plus the entry-probe stage 1 (blue) and stage 2
+# (magenta) bars were on the panel, the UEFI log ended at UKE-WDOG with UKEMARK2-1-YES, and no
+# kernel text or panic screen ever appeared. That is the same pre-console death the commented
+# upstream value below describes (b156/b158/b175); upstream's hardware-verified 16K builds also
+# ship with this line off. Keep it off until the pram path is proven on 16K; the diagnostics
+# this was meant to provide are not worth a boot that never reaches the console.
+# panic_region = "0x9FFE00000:0x200000"
 tool = "scripts/make-uke-adt.py"
 chip_id = "6050"                      # T6050 (Mac17,11), synced with UniXNU-sheng macos-27.3-26C5035r
 owned_memory_outside_ranges = 64
