@@ -608,6 +608,10 @@ tools = true
 # Which entry the countdown picks. "tools" reaches Tools -> Advanced Logger (the QR log exporter) on a
 # board with no usable keys; "xnu" is the normal boot.
 default = "xnu"
+# 0: boot the default entry at once (Menu.c:152 returns DefaultIndex without entering the key loop).
+# This UEFI's timer never fires (UKE-BEAT timer probe: 0 callbacks), so any positive timeout would
+# wait forever; 0 gives the unattended first boot this board needs.
+timeout = 0
 dram_size = "0x80000000"             # Low 2 GiB DRAM bank (0x80000000-0x100000000), matching UniXNU-sheng for low-bank outside adoption.
 dram_base = "0x80000000"             # Matches dts/uke.dts memory@80000000.
 skip_setup_tool = "scripts/seed-data-skip-setup.py"   # used by --skip-setup
