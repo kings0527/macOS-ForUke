@@ -41,6 +41,10 @@ on:
         description: "Optional run id of a macos27-gpu-addon artifact (build-macos27-gpu-addon.yml) to pass as --gpu-addon"
         type: string
         default: ""
+      v2_run:
+        description: "Optional run id of a uke-nativemetal-v2 artifact (build-nativemetal-v2.yml); merged into the GPU addon as GPUBundles/NativeAdrenoMetalV2.bundle"
+        type: string
+        default: ""
       kernel_args_extra:
         description: "Extra kernel arguments (space separated) appended as --kernel-arg; e.g. gpu-metal=2 data-reset=1"
         type: string
@@ -173,6 +177,58 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: inputs/addon
 
+      - name: Download NativeMetal V2 bundle
+        if: inputs.v2_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: uke-nativemetal-v2
+          run-id: ${{ inputs.v2_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: inputs/nmv2
+
+      # The 16K kernel is told gpu-metal=2, so GpuPowerProbe.cpp sets MetalPluginName to
+      # NativeAdrenoMetalV2; the old macos27-gpu-addon only carries NativeAdrenoMetal.bundle and
+      # WindowServer then crashes looking for the V2 plugin (v1.0.0 BRINGUP §1.2). Add the V2
+      # bundle and both publish markers (the V2 binary checks NativeAdrenoMetal.publish) while
+      # keeping boot shims / Bluetooth / Shader Cache from the original addon.
+      - name: Merge NativeMetal V2 bundle into the GPU addon
+        if: inputs.v2_run != '' && inputs.addon_run != ''
+        run: |
+          set -euo pipefail
+          test -f inputs/addon/gpuaddon-macos27.bin
+          test -f inputs/nmv2/NativeAdrenoMetalV2.bundle/Contents/MacOS/NativeAdrenoMetalV2
+          mkdir -p inputs/nmv2-stage
+          rm -rf inputs/nmv2-stage/NativeAdrenoMetalV2.bundle
+          cp -R inputs/nmv2/NativeAdrenoMetalV2.bundle inputs/nmv2-stage/
+          chmod 755 inputs/nmv2-stage/NativeAdrenoMetalV2.bundle/Contents/MacOS/NativeAdrenoMetalV2
+          printf '1\n' > inputs/nmv2-stage/NativeAdrenoMetalV2.publish
+          printf '1\n' > inputs/nmv2-stage/NativeAdrenoMetal.publish
+          python3 UniXNU/scripts/addon-add-dir.py \
+            inputs/addon/gpuaddon-macos27.bin \
+            inputs/addon/gpuaddon-16k.bin \
+            GPUBundles inputs/nmv2-stage
+          ls -l inputs/addon/
+
+      # Native 16K kernels need DarwinBoot's physical window base congruent to the kernel base
+      # modulo 32 MiB (16 KiB L2 block). The device repository's
+      # patches/exp-16k/darwinboot-32mb-block.patch is not applied by any script and its context
+      # predates the r16-uke DarwinBoot.c, so make the one-line change in the checked-out
+      # submodule before `unixnu build firmware` compiles DarwinBoot.efi. 4K-safe: 2 MiB is a
+      # multiple of the 16K block as well.
+      - name: Align DarwinBoot window to 32 MiB for 16K pages
+        run: |
+          set -euo pipefail
+          test -f UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c')
+          s = p.read_text()
+          old = '#define BLOCK_SIZE   SIZE_2MB\n'
+          assert old in s, 'DarwinBoot BLOCK_SIZE line not found'
+          p.write_text(s.replace(old, '#define BLOCK_SIZE   SIZE_32MB\n', 1))
+          print('DarwinBoot BLOCK_SIZE -> SIZE_32MB')
+          PY
+
       # uke-macos_defconfig turns CONFIG_XNU_BUILD_LTO on; an LTO XNU link writes no link.filelist, so the archive
       # builders (scripts/xnu_symbols.py) need the recorded checkpoint kernel, which is the linked kernel of a
       # bootstrap_defconfig pass (no archives, non-LTO). This is what build-kernel-min.yml's Pass 1 does; the official
@@ -259,6 +315,7 @@ jobs:
           OS_PROFILE: ${{ inputs.os }}
           SEED_RUN: ${{ inputs.seed_run }}
           ADDON_RUN: ${{ inputs.addon_run }}
+          V2_MERGED: ${{ inputs.v2_run != '' && inputs.addon_run != '' }}
           KERNEL_ARGS_EXTRA: ${{ inputs.kernel_args_extra }}
         run: |
           set -euo pipefail
@@ -271,7 +328,11 @@ jobs:
             EXTRA+=(--init-data)
           fi
           if [ -n "$ADDON_RUN" ]; then
-            EXTRA+=(--gpu-addon "$PWD/../inputs/addon/gpuaddon-macos27.bin")
+            ADDON="$PWD/../inputs/addon/gpuaddon-macos27.bin"
+            if [ "$V2_MERGED" = "true" ] && [ -f "$PWD/../inputs/addon/gpuaddon-16k.bin" ]; then
+              ADDON="$PWD/../inputs/addon/gpuaddon-16k.bin"
+            fi
+            EXTRA+=(--gpu-addon "$ADDON")
           fi
           scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-uke "${EXTRA[@]}"
 

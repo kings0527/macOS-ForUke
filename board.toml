@@ -738,7 +738,7 @@ kernel_args = [
   "offline-legacy-unit-scale=2",
   "offline-legacy-validate=1",
   "offline-legacy-transfer=1",
-  "offline-legacy-cpu-present=1",
+  # "offline-legacy-cpu-present=1",  # default 1 (NativeLegacyDisplay.cpp retirementEnabled); dropped 2026-12-29 to make room for the 16K first-boot args
   "offline-legacy-phase=4",
   # "sheng-gpu-power=9",
   # "sheng-gpu-metal=1",
@@ -1076,11 +1076,13 @@ text_fixups = [
 # pram path killed it silently in b156. Two candidates share this one switch, and b159 separates them: the
 # node is back (so XNU's own check_for_panic_log() maps the region as Apple intends), while the EARLY_BOOT
 # snapshot in package/UkeLastLog.c - our own write, at a point where nothing is even printed yet - is gone.
-# panic_region = "0xFF800000:0x380000"   # off for this round: with the node + the size property
-# present the kernel dies before the console (b156 vs b158, and again after the address was moved
-# to upstream uke's 0xFF800000 in b175). The upstream uke repository does configure it, so the
-# difference is in this tree's pram-path patches, not in the value; until that is settled the marks
-# and the GIC diag need a kernel that starts, so the node stays out for this round.
+# panic_region: re-enabled 2026-12-29 for diagnostics. The 2 MiB tail of the high run holds
+# XNU's embedded panic log (base) and the UkeLastLog pram snapshot (base + 0x1C0000). Without
+# the top-level `pram` node and /chosen/embedded-panic-log-size XNU never maps it, so a failed
+# boot leaves no panic text for the next menu / QR log. The old b156/b158 hang predates the
+# current UkeLastLog writer (EARLY_BOOT snapshot removed) and the 16K series; 0x9FFE00000 is
+# what PR7's UkePramLog.h (UKE_PRAM_WINDOW_BASE) reads.
+panic_region = "0x9FFE00000:0x200000"
 tool = "scripts/make-uke-adt.py"
 chip_id = "6050"                      # T6050 (Mac17,11), synced with UniXNU-sheng macos-27.3-26C5035r
 owned_memory_outside_ranges = 64
