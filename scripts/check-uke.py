@@ -26,7 +26,13 @@ if __name__ == '__main__':
     reservations = []
     for node in nodes:
         values = cells('/reserved-memory/' + node, 'reg')
-        if not values or node == 'ramoops_region':
+        # The 7.20 GiB MemoryMapLib reclaim exposes the stock mpss_region, trust_ui_vm and
+        # oem_vm CMA pools as conventional memory (Uke's dts/uke.dts keeps the nodes for the
+        # live DT), so they are not firmware reservations any more. Dropped from this check
+        # in the 2026-12-19 bring-up (issue #1) and restored after the upstream-main merge
+        # reverted the file: without it firmware preflight fails
+        # "Missing reservation: mpss_region@8bc00000".
+        if not values or node == 'ramoops_region' or node.startswith(('mpss_region', 'trust_ui_vm', 'oem_vm')):
             continue
         # Static reservations are the no-map nodes. splash_region is a fixed
         # display carveout even though it is not no-map; ramoops and the CMA
