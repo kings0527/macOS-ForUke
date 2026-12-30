@@ -408,19 +408,11 @@ jobs:
           new = ("  format (&g, fmt, args);\n"
                  "  /* Hand the formatted message to UkeLastLog: uke_panic_flush() writes it into the pram panic slots the\n"
                  "   * firmware prints on the next boot, and into the last record of the userdata log window. The funnel\n"
-                 "   * hooks that normally do this are bypassed by this screen's own redirect of panic(). */\n"
+                 "   * hooks that normally do this are bypassed by this screen's own redirect of panic(). The board's\n"
+                 "   * BootProgress banner (PANIC_TEXT) is not written here: BootProgress is compiled out of this build\n"
+                 "   * and the code cave has no room for both copies. */\n"
                  "  if (UKE_PANIC_FLUSH && g.logn > 0) {\n"
                  "    ((void (*)(const char *)) UKE_PANIC_FLUSH) ((const char *) msg);\n"
-                 "  }\n"
-                 "  /* The board's live banner keeps showing this text after the next swap paints over the screen (BootProgress.c,\n"
-                 "   * boot_progress_panic_text). The first panic's text is kept: a buffer that already holds one is left alone. */\n"
-                 "  if (PANIC_TEXT && *(volatile u8 *)PANIC_TEXT == 0) {\n"
-                 "    volatile u8 *dst = (volatile u8 *)PANIC_TEXT;\n"
-                 "    u32 k;\n"
-                 "    for (k = 0; k < UKE_PANIC_TEXT_BYTES - 1 && msg[k]; k++) {\n"
-                 "      dst[k] = msg[k];\n"
-                 "    }\n"
-                 "    dst[k] = 0;\n"
                  "  }\n")
           assert old in s, 'panic screen format block changed'
           s = s.replace(old, new, 1)
