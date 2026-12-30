@@ -767,7 +767,10 @@ uke_panic_flush(const char *message)
 			*(uint32_t *)(ukeUfsPanicBuffer + 16) = (uint32_t)usedBytes;
 			*(uint32_t *)(ukeUfsPanicBuffer + 20) = uke_crc32(ukeUfsPanicBuffer + 32, usedBytes);
 			__asm__ volatile("dsb sy" ::: "memory");
-			uint64_t cursor = (ukeUfsCursor + UKE_UFS_RECORD_BLOCKS) % ukeUfsBlocks;
+			/* The last slot of the window: the two-second writer only reaches it after the full
+			 * ring wraps (~68 min), so the panic record survives on the medium instead of being
+			 * overwritten by the next publish while the other CPUs keep running. */
+			uint64_t cursor = ukeUfsBlocks - UKE_UFS_RECORD_BLOCKS;
 			cursor -= cursor % UKE_UFS_RECORD_BLOCKS;
 			(void)native_ufs_log_write(cursor, UKE_UFS_RECORD_BLOCKS, ukeUfsPanicBuffer);
 			(void)native_ufs_log_sync();

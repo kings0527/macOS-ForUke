@@ -363,6 +363,86 @@ jobs:
           print('devicetree: cluster type M accepted (16K 3-cluster AMP)')
           PY
 
+      # The panic screen (patch-xnu-entry-probe.py --panic-screen) redirects panic() and the panic funnel
+      # to its own freestanding renderer, so the funnel's uke_panic_flush()/uke_stage_last_panic() hooks
+      # never run and a panic leaves no text anywhere. Make the renderer hand its formatted message to
+      # UkeLastLog's uke_panic_flush() (resolved from the kernel's symbols like MAX_MEM/PAGE_TOTAL); the
+      # record is parked in the LAST slot of the 32 MiB userdata log window, which the two-second writer
+      # only reaches after a full wrap (~68 min). Next boot the firmware prints the "UKEP:" pram slots,
+      # and a recovery dd of the userdata tail shows "=== UKE PANIC ===" + the message.
+      - name: Persist the panic-screen text (uke_panic_flush + last userdata slot)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          # 1. UniXNU/scripts/xnu-panic-screen.c: keep the formatted message on the stack, call uke_panic_flush().
+          p = Path('UniXNU/scripts/xnu-panic-screen.c')
+          s = p.read_text()
+          old = "#define PANIC_TEXT_BYTES 2048   /* boot_progress_panic_text: a data abort's message with every register, then the frames */\n"
+          new = (old +
+                 "#ifndef UKE_PANIC_FLUSH\n"
+                 "#define UKE_PANIC_FLUSH 0UL   /* UkeLastLog's uke_panic_flush(), resolved from the kernel symbols */\n"
+                 "#endif\n"
+                 "#define UKE_PANIC_TEXT_BYTES 256   /* the formatted panic message kept for the hand-off */\n")
+          assert old in s and 'UKE_PANIC_TEXT_BYTES' not in s, 'panic screen header block changed'
+          s = s.replace(old, new, 1)
+          old = "  if (g->log && g->logn < PANIC_TEXT_BYTES - 1 && c >= 9 && c <= 126) {\n"
+          new = "  if (g->log && g->logn < UKE_PANIC_TEXT_BYTES - 1 && c >= 9 && c <= 126) {\n"
+          assert old in s, 'panic screen put() bound changed'
+          s = s.replace(old, new, 1)
+          old = "  struct ctx g;\n  u32 row, col;\n"
+          new = "  struct ctx g;\n  u32 row, col;\n  u8 msg[UKE_PANIC_TEXT_BYTES];\n"
+          assert old in s, 'panic screen locals changed'
+          s = s.replace(old, new, 1)
+          old = "  g.log = 0;\n  g.logn = 0;\n  for (row = g.y; row < g.h; row++) {\n"
+          new = "  msg[0] = 0;\n  g.log = msg;\n  g.logn = 0;\n  for (row = g.y; row < g.h; row++) {\n"
+          assert old in s, 'panic screen clear loop changed'
+          s = s.replace(old, new, 1)
+          old = ("  /* The board's live banner keeps showing this text after the next swap paints over the screen (BootProgress.c,\n"
+                 "   * boot_progress_panic_text). The first panic's text is kept: a buffer that already holds one is left alone. */\n"
+                 "  if (PANIC_TEXT && *(volatile u8 *)PANIC_TEXT == 0) {\n"
+                 "    g.log = (u8 *)PANIC_TEXT;\n"
+                 "  }\n"
+                 "  format (&g, fmt, args);\n")
+          new = ("  format (&g, fmt, args);\n"
+                 "  /* Hand the formatted message to UkeLastLog: uke_panic_flush() writes it into the pram panic slots the\n"
+                 "   * firmware prints on the next boot, and into the last record of the userdata log window. The funnel\n"
+                 "   * hooks that normally do this are bypassed by this screen's own redirect of panic(). */\n"
+                 "  if (UKE_PANIC_FLUSH && g.logn > 0) {\n"
+                 "    ((void (*)(const char *)) UKE_PANIC_FLUSH) ((const char *) msg);\n"
+                 "  }\n"
+                 "  /* The board's live banner keeps showing this text after the next swap paints over the screen (BootProgress.c,\n"
+                 "   * boot_progress_panic_text). The first panic's text is kept: a buffer that already holds one is left alone. */\n"
+                 "  if (PANIC_TEXT && *(volatile u8 *)PANIC_TEXT == 0) {\n"
+                 "    volatile u8 *dst = (volatile u8 *)PANIC_TEXT;\n"
+                 "    u32 k;\n"
+                 "    for (k = 0; k < UKE_PANIC_TEXT_BYTES - 1 && msg[k]; k++) {\n"
+                 "      dst[k] = msg[k];\n"
+                 "    }\n"
+                 "    dst[k] = 0;\n"
+                 "  }\n")
+          assert old in s, 'panic screen format block changed'
+          s = s.replace(old, new, 1)
+          p.write_text(s)
+          print('xnu-panic-screen.c: stack message + uke_panic_flush()')
+
+          # 2. UniXNU/scripts/patch-xnu-entry-probe.py: resolve _uke_panic_flush like the other symbols.
+          p = Path('UniXNU/scripts/patch-xnu-entry-probe.py')
+          s = p.read_text()
+          old = "    text = symbols.get('_boot_progress_panic_text')\n"
+          new = ("    flush = symbols.get('_uke_panic_flush')\n"
+                 "    if flush is not None:\n"
+                 "        if not any(base <= flush < base + size for base, size, _, _ in SEGMENTS):\n"
+                 "            raise SystemExit('Invalid _uke_panic_flush')\n"
+                 "        definitions.append(f'-DUKE_PANIC_FLUSH={flush:#x}UL')\n"
+                 + old)
+          assert old in s and 'UKE_PANIC_FLUSH' not in s, 'entry-probe symbol block changed'
+          s = s.replace(old, new, 1)
+          p.write_text(s)
+          print('patch-xnu-entry-probe.py: _uke_panic_flush resolved')
+          PY
+
       - name: package
         working-directory: device
         env:
