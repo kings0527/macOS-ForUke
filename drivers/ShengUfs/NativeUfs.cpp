@@ -2626,12 +2626,30 @@ static void rootDiagnosticFailure (const char *reason)
 {
   // Kept even when the panic diagnostic is off, so the boot page can say why nothing was published.
   native_ufs_root_failure = reason;
-  if (!gRootDiagnosticEnabled) return;
   gRootDiagnostic.published = native_ufs_blocks_published;
   gRootDiagnostic.reads = native_ufs_block_reads;
   gRootDiagnostic.failures = native_ufs_block_failures;
   formatUfsRootDiagnostics (gRootDiagnosticText, sizeof (gRootDiagnosticText), gRootDiagnostic, reason);
   strlcat (gRootDiagnosticText, gRootMediaText, sizeof (gRootDiagnosticText));
+  // Always put the diagnostic fields in the kernel message buffer: the userdata log window then keeps
+  // them across the next reset, so a failed root publication can be understood from the 32 MiB tail
+  // without needing the diagnostic panic (which is what native-ufs-diagnostics=1 turns on).
+  {
+    const char *at = gRootDiagnosticText;
+    while (*at != '\0') {
+      const char *end = at;
+      while (*end != '\0' && *end != '\n') ++end;
+      const size_t length = static_cast<size_t> (end - at);
+      if (length > 0 && length < 200) {
+        char line[220];
+        memcpy (line, at, length);
+        line[length] = '\0';
+        IOLog ("UFSDIAG: %s\n", line);
+      }
+      at = (*end == '\n') ? end + 1 : end;
+    }
+  }
+  if (!gRootDiagnosticEnabled) return;
   panic ("%s", gRootDiagnosticText);
 }
 
