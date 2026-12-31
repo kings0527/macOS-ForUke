@@ -110,9 +110,15 @@ jobs:
           # Sync official UniXNU/UniXNU scripts/seed-data-grow.py (adds wait_for_container 30s retry on macos-26).
           curl -fsSL https://raw.githubusercontent.com/UniXNU/UniXNU/main/scripts/seed-data-grow.py -o scripts/seed-data-grow.py
           mkdir -p build/macos-data-seed
+          EXTRA=()
+          if [ "${{ inputs.skip_setup }}" = "true" ]; then EXTRA+=(--skip-setup); fi
+          if [ -n "${{ inputs.user }}" ]; then EXTRA+=(--user "${{ inputs.user }}"); fi
+          if [ "${{ inputs.auto_login }}" = "true" ]; then EXTRA+=(--auto-login); fi
+          echo "seed extra args: ${EXTRA[*]:-none}"
           sudo python3 scripts/make-macos-data-seed.py "$OS" build/macos-data-seed/data.dbr \
-            --gib "${{ inputs.data_gib || '192' }}" \
-            --volume-uuid "${{ inputs.volume_uuid || 'BB2462E2-040E-4F82-9C69-CACB7A872551' }}"
+            --gib "${{ inputs.data_gib || '87' }}" \
+            --volume-uuid "${{ inputs.volume_uuid || 'BB2462E2-040E-4F82-9C69-CACB7A872551' }}" \
+            "${EXTRA[@]}"
           ls -lh build/macos-data-seed/data.dbr
           shasum -a 256 build/macos-data-seed/data.dbr | tee build/macos-data-seed/data.dbr.sha256
 
