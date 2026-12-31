@@ -119,6 +119,21 @@ jobs:
           cat out-nmv2/NativeAdrenoMetalV2.sha256
           cat out-nmv2/NativeAdrenoMetalV2.bundle/Contents/Resources/gpu-build.json
 
+      # build-nativemetal-v2.py signs the executable before writing Info.plist and
+      # Resources/gpu-build.json, so the bundle seal is invalid (codesign --verify --strict
+      # reports "a sealed resource is missing or invalid"). Re-sign the complete bundle and
+      # refresh the transmitted sha256, exactly as the fork's package workflow does.
+      - name: Re-sign complete NativeAdrenoMetalV2.bundle
+        run: |
+          set -euo pipefail
+          codesign --force --sign - --pagesize 4096 --identifier org.unixnu.NativeAdrenoMetalV2 \
+            out-nmv2/NativeAdrenoMetalV2.bundle
+          codesign --verify --strict --verbose=2 out-nmv2/NativeAdrenoMetalV2.bundle
+          codesign --verify --strict --verbose=2 \
+            out-nmv2/NativeAdrenoMetalV2.bundle/Contents/MacOS/NativeAdrenoMetalV2
+          (cd out-nmv2 && shasum -a 256 NativeAdrenoMetalV2.bundle/Contents/MacOS/NativeAdrenoMetalV2 > NativeAdrenoMetalV2.sha256)
+          cat out-nmv2/NativeAdrenoMetalV2.sha256
+
       - name: Ed25519 sign NativeAdrenoMetalV2 artifact (if OTA_SIGNING_KEY set)
         env:
           OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
