@@ -1,0 +1,33 @@
+diff --git a/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c b/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
+--- a/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
++++ b/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
+@@ -728,6 +728,29 @@
+   // leaving; with the platform's reset switch clear this is a no-op and the dead loop
+   // below behaves exactly as upstream.
+   //
++  {
++    UKE_PRAM_CRASH  *UkeC;
++
++    UkeC = (UKE_PRAM_CRASH *)(UINTN)(UKE_PRAM_BASE + UKE_PRAM_CRASH_OFFSET);
++    if (UkeC->Magic == UKE_PRAM_CRASH_MAGIC) {
++      DEBUG ((
++        DEBUG_ERROR,
++        "\nUKE-CRASH-SUMMARY type=%a ec=%02lx il=%lx esr=%08lx elr=%016lx far=%016lx sp=%016lx lr=%016lx x0=%016lx base=%016lx off=%08lx name=%a\n",
++        UkeC->Type,
++        (UINTN)UkeC->EsrEc,
++        (UINTN)UkeC->EsrIl,
++        UkeC->Esr,
++        UkeC->Elr,
++        UkeC->Far,
++        UkeC->Sp,
++        UkeC->Lr,
++        UkeC->X0,
++        UkeC->ImageBase,
++        UkeC->ImageOffset,
++        UkeC->Image
++        ));
++    }
++  }
+   UkePramResetIfAsked ();
+   //
+   // MU_CHANGE END

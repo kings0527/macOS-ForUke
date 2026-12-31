@@ -113,6 +113,15 @@ jobs:
           path: uefi-uke
           submodules: recursive
 
+      # uke: print the persisted crash record once more at the end of the ARM64 exception dump so
+      # the last lines before the ASSERT carry ELR/ESR/FAR/image for a photo. board.toml lists the
+      # patch after Cpu-Exception-Persist.patch; the file lives in this repository.
+      - name: Stage the crash-summary Mu patch
+        run: |
+          set -euo pipefail
+          install -m 0644 device/firmware/Uke-Crash-Summary.patch uefi-uke/Resources/MuPatches/Uke-Crash-Summary.patch
+          ls -l uefi-uke/Resources/MuPatches/Uke-Crash-Summary.patch
+
       - name: tools
         run: |
           brew install dtc llvm lld cmake ninja mtools unifdef bison pkgconf blacktop/tap/ipsw

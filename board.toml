@@ -560,6 +560,11 @@ patches = [
   "Resources/MuPatches/Timer.patch",
   "Resources/MuPatches/Usb-Bus.patch",
   "Resources/MuPatches/Cpu-Exception-Persist.patch",
+  # uke: repeat the persisted crash record (ELR/ESR/FAR/image) at the very end of the ARM64
+  # exception dump, right above the ASSERT line, so the last screen lines carry it for a photo.
+  # The file lives in this repository (firmware/Uke-Crash-Summary.patch); package.yml copies it
+  # into the uefi-uke checkout before the firmware build.
+  "Resources/MuPatches/Uke-Crash-Summary.patch",
 ]
 packages = [
   "{uefi}",
