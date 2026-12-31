@@ -49,3 +49,18 @@
 ---
 
 来源: docs/HANDOFF-2026-12-31.md; docs/WORKLOG-2026-12-25.md; .pi-board fields/uke-productivity-audio-camera-battery-perf; Board topics (6)
+
+
+## ⚠️ CONFLICT (2026-12-31T11:56:06.197Z)
+
+**New evidence contradicts this entry.**
+
+2026-12-31 20:00 复盘更正（优先于上文“7035n 是下一步”）：我们当前跑的是混合栈，不是上游完整发布。证据：本 fork `origin/main`（f1c1674，12-30 01:36）相对共同祖先 fddd1c1（12-29）已有 43 个提交未合入（HEAD 另有本地线）；作者设备仓 TongHuaQWQ/UniXNU-uke-macOS 本地最新为 087311a（12-31 01:32，含 required_userland 耦合/OTA 文档）。未合入提交中直接对应我们的坑：a88438c/f1c1674（26C5035r Wi-Fi auto-join/scan cache）、07f85df（NT36532 触摸 wake/stall、电池通道重连/0x37 bypass、长睡 Wi-Fi 恢复）、1dae483（充电上限默认 100）、9c32d8f/253a8db/2a2b3ad（AppleAuthStore/process aliases）；3220993 移除实验性 camera sysfs（摄像头确未支持）。
+
+我们实际用：r16 UEFI（williammeow0）+ zz324 package-clean run 52686946300 的 clean 12-30 内核 + 旧 GPU addon + 自建 87GiB seed（f446d4d1）+ 手工 addon；root 是 12-25 stock，未安装 userland-components（sep-sync、rotation、apple-auth-store、Updater 等）；seed 没有本机 Android 传感器 pack（上游 package/SensorsPack.h：pack 应在 RAM Data seed 中，内核从 /private/var/root/uke-sensors.pack 读取）。因此：ADSP ~278 s 死 → 音频/电池遥测冻结；GUI 密码失败是未启用 acm=3 sep=3/未装 uke-sep-tool+com.uke.sep-sync（上游明确 fail-closed）；Wi-Fi 重启自动加入缺 a88438c/f1c1674；电池重连限流缺 07f85df；触摸 1 秒延迟不应先归因 touch-hid=1：上游默认仍 touch-hid=1 且有 07f85df，7035n 的 touch-hid=2 假设很可能错。
+
+仍属上游缺口的：ShengAudio HAL 不在 device repo/userland-components.json（音频内核验证 ≠ 用户态开箱即用）；摄像头（3220993 已移除实验性支持）；完整电池管理 UI；完整 Apple ID/iCloud（AppleAuthStore 可选，MinimalAppleSEP 不含 FairPlay/BAA/ADP）。
+
+修正行动：保留 7035l 回退；暂不把刷 7035n 当首要下一步；优先从上游最新主线（UniXNU-uke-macOS 087311a 或更新 main）用 build-kernel-linux.yml/Updater 重建 kernel+payload+boot，按 8+128 的 seed 流程（data_gib=80、含传感器 pack、unique-chip-id 0x296d02a0）生成 Data，安装 userland-components、启用 acm=3 sep=3 并装 sep-sync，用上游当前参数；设备充电后再刷验证。详见 docs/HANDOFF-2026-12-31.md 顶部更正与 WORKLOG 12-31 20:00。
+
+来源: docs/HANDOFF-2026-12-31.md (2026-12-31 20:00 correction); git rev-list origin/main; local UniXNU-uke-macOS 087311a; origin/main SensorsPack.h/README/AGENTS.md; userland-components.json
