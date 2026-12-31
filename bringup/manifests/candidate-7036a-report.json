@@ -1,0 +1,27 @@
+{
+  "tag": "7036a",
+  "base_payload": "D:\\mipad\\build\\images-clean\\payload-clean-addon-7035m.img",
+  "kernel_source": "D:\\mipad\\artifacts\\upstream-kernel-52761672662\\kernel.macho",
+  "kernel_source_sha256": "870ff1d24b84519fc7c2dd281e3bbbf9b6617cee521fe15b7d30b41c21a7c2d6",
+  "kernel_sha256": "870ff1d24b84519fc7c2dd281e3bbbf9b6617cee521fe15b7d30b41c21a7c2d6",
+  "kernel_bytes": 146817024,
+  "kernel_lzma_bytes": 25666999,
+  "kernel_crypto_hmac": {
+    "kernel_sha256": "870ff1d24b84519fc7c2dd281e3bbbf9b6617cee521fe15b7d30b41c21a7c2d6",
+    "code_file_offset": "0x4920000",
+    "code_bytes": 12493876,
+    "hmac_file_offset": "0x36b920",
+    "hmac_sha256": "ba01958016f2dc70641dbb03517a46e298b0767aaee420fc63fac57824112d8c",
+    "static_if_sites_prepatched": 0,
+    "runtime_selftests_executed": false
+  },
+  "args": "gpu-metal=2 native-ufs-mcq=0 -v -uketextconsole debug=0x14a uke-gic=0 armcpu-spi-ipi=1 armcpu-edge=1 kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-pm=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-unit-scale=2 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-phase=4 fb-bgra=1 fb-half=2 ca-triple-buffer=1 vsync=144 owner-dataprotect=1 gpu-addon=1 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 ethernet=1 battery=1 uke-wifi=3 dpu-scanout=2 gpu-power=9 gpu-dcvs=1 gpu-preempt=2 fb-gpu=1 cpufreq=4 edge-prime-cpu=7 platform-sleep=1 offline-apfs-load=1 apfs-boot-shim=1 offline-key-events=1 usb=1 adsp=2 touch=4 touch-hid=1 keyboard=1 backlight=1 buttons=1 disable-watchdogd=1 log=1 native-source-storage=1 native-ufs-root=1 pmgr=2 data-persist=2 aks=1 aks-sls=3 no-lc=1 cs-lazy=1 timebase-hz=24000000 smp=1 uke-stall-off=1 -no_slto_panic use_contiguous_hint=0 gpu-bundle-system=0 exec-log=1 bluetooth=1 uke-sensors=0 acm=3 sep=3",
+  "args_bytes": 1006,
+  "trustcache_sha256": "a2bd99e6383be3fdc7df6798347809cfbf96c9a3f6bc034ca69a5b13b6f63af2",
+  "trustcache_bytes": 451604,
+  "payload_sha256": "aaab56ee3b0cf962dd6d55aa5c654e925a65bc11be9ea3f0ca8b608c5efac02f",
+  "vendor_boot_sha256": "0456b94f1e9004c3bcf074ea76ad2d2fca4797e0275352b4306357c8372e28b9",
+  "payload_bytes": 83886080,
+  "vendor_boot_bytes": 100663296,
+  "note": "7035m payload + upstream-main kernel (run 52761672662); ADT/vroot/gpuaddon(HAL)/trustcache/seed preserved; args +acm=3 sep=3, -offline-legacy-cpu-present; no data-reset"
+}
