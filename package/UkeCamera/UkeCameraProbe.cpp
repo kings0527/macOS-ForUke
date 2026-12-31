@@ -121,7 +121,9 @@ static IOBufferMemoryDescriptor *UkeCameraAllocBuffer(uke_u32 bytes, volatile uk
     }
     buf = IOBufferMemoryDescriptor::inTaskWithOptions(
         kernel_task,
-        (IOOptionBits)(kIODirectionInOut | kIOMemoryPhysicallyContiguous | kIOMemoryMapperNone),
+        (IOOptionBits)kIODirectionInOut |
+        (IOOptionBits)kIOMemoryPhysicallyContiguous |
+        (IOOptionBits)kIOMemoryMapperNone,
         bytes, kUkeCamDmaAlign);
     if (buf == nullptr) {
         return nullptr;
