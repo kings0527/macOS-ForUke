@@ -290,6 +290,16 @@ struct Dpu9State {
     uint32_t bootCtl1[84]{};
     bool ctlFlushTestDone = false;
     int32_t lastCurMode = -1;
+
+    // Hardware MPO direct-scanout overlay state (DMA2+DMA3 @ Stage 4, cursor @ Stage 5).
+    bool mpoActive = false;
+    bool mpoProgrammed = false;
+    native_dpu::LayerDesc mpoLayer{};
+    native_dpu::LayerDesc savedDesktop[native_dpu::kMaxLayers]{};
+    uint32_t savedDesktopCount = 0u;
+    uint32_t savedDesktopBg = 0u;
+    uint64_t mpoFlips = 0u;
+    uint64_t mpoFullPrograms = 0u;
 };
 
 Dpu9State gDpu9;
@@ -992,16 +1002,44 @@ static bool dpu9CanScanout(void *ctx, const native_dpu::LayerDesc *layers, uint3
     return validateAndPlan(*st, norm, layerCount, plan);
 }
 
-static bool dpu9PresentImpl(void *ctx, const native_dpu::LayerDesc *layers, uint32_t layerCount,
-                            uint32_t backgroundArgb, bool fastFlip, uint64_t *outLatchHint) {
-    auto *st = static_cast<Dpu9State *>(ctx);
+static void mpoLock();
+static void mpoUnlock();
+
+struct MpoLockGuard {
+    MpoLockGuard() { mpoLock(); }
+    ~MpoLockGuard() { mpoUnlock(); }
+};
+
+static bool mpoSameLayout(const native_dpu::LayerDesc &a, const native_dpu::LayerDesc &b) {
+    return a.format == b.format &&
+           a.stride == b.stride &&
+           a.geom.sx == b.geom.sx && a.geom.sy == b.geom.sy &&
+           a.geom.sw == b.geom.sw && a.geom.sh == b.geom.sh &&
+           a.geom.dx == b.geom.dx && a.geom.dy == b.geom.dy &&
+           a.geom.dw == b.geom.dw && a.geom.dh == b.geom.dh &&
+           a.ubwc.active == b.ubwc.active &&
+           a.ubwc.pixelOffset == b.ubwc.pixelOffset &&
+           a.ubwc.pixelPitch == b.ubwc.pixelPitch &&
+           a.ubwc.flagPitch == b.ubwc.flagPitch;
+}
+
+static bool dpu9PresentLocked(Dpu9State *st, const native_dpu::LayerDesc *layers, uint32_t layerCount,
+                              uint32_t backgroundArgb, bool fastFlip, uint64_t *outLatchHint,
+                              bool fromDesktop) {
     if (!st || !st->started) return false;
+
+    if (fromDesktop) {
+        const uint32_t saveN = (layerCount <= native_dpu::kMaxLayers) ? layerCount : native_dpu::kMaxLayers;
+        for (uint32_t i = 0u; i < saveN && layers; ++i) st->savedDesktop[i] = layers[i];
+        st->savedDesktopCount = layers ? saveN : 0u;
+        st->savedDesktopBg = backgroundArgb;
+    }
 
     bool anyActive = false;
     for (uint32_t i = 0u; i < layerCount && layers; ++i) {
         if (layers[i].active) { anyActive = true; break; }
     }
-    if (!anyActive) {
+    if (!anyActive && !st->mpoActive) {
         uint32_t c0 = 0u, c1 = 0u;
         sm8550_dpu9::packBorderColor(backgroundArgb, c0, c1);
         for (unsigned s = 0u; s < st->topo.mixers && s < 2u; ++s) {
@@ -1031,7 +1069,20 @@ static bool dpu9PresentImpl(void *ctx, const native_dpu::LayerDesc *layers, uint
         st->ctlFlushTestDone = true;
         st->hasLayout = false;
     }
-    if (dmaTest == 0 && curMode == 4 && layerCount > 1u) {
+    bool mpoSpliced = false;
+    if (dmaTest == 0 && st->mpoActive && st->mpoLayer.active && st->mpoLayer.iova &&
+        layerCount >= 1u && layers && layers[0].active && layers[0].iova) {
+        synth[0] = layers[0];
+        synth[1] = st->mpoLayer;
+        if (layerCount >= 2u && layers[1].active && layers[1].iova) {
+            synth[2] = layers[1];
+            layerCount = 3u;
+        } else {
+            layerCount = 2u;
+        }
+        layers = synth;
+        mpoSpliced = true;
+    } else if (dmaTest == 0 && curMode == 4 && layerCount > 1u) {
         // Runtime kill-switch: disable hardware cursor overlay without reboot.
         const int curIdx = findCursorLayerIdx(layers, layerCount);
         if (curIdx > 0 && uint32_t(curIdx) + 1u == layerCount) {
@@ -1120,15 +1171,15 @@ static bool dpu9PresentImpl(void *ctx, const native_dpu::LayerDesc *layers, uint
                     plan.items[i].pipe = (dmaTest == 2) ? 4u : 6u;
                 }
             }
-        } else if (dmaTest == 6 || dmaTest == 7) {
+        } else if (mpoSpliced || dmaTest == 6 || dmaTest == 7) {
             // Force DMA2 (pipe 6) on LM0 left slice and DMA3 (pipe 7) on LM1 right slice for overlay layer 1.
-            // For dmaTest == 7 with live cursor at layer 2, collapse cursor onto unsplit DMA0 (pipe 4).
+            // For 3-layer mode with live cursor at layer 2, collapse cursor onto unsplit DMA0 (pipe 4).
             for (unsigned i = 0; i < plan.count; ++i) {
                 if (plan.items[i].layer == 1u) {
                     plan.items[i].pipe = (plan.items[i].slice == 0u) ? 6u : 7u;
                 }
             }
-            if (dmaTest == 7 && layerCount == 3u && layers[2].active) {
+            if ((mpoSpliced || dmaTest == 7) && layerCount == 3u && layers[2].active) {
                 unsigned firstCur = plan.count;
                 for (unsigned i = 0; i < plan.count; ++i) {
                     if (plan.items[i].layer != 2u) continue;
@@ -1183,6 +1234,7 @@ static bool dpu9PresentImpl(void *ctx, const native_dpu::LayerDesc *layers, uint
         st->lastCurMode = curMode;
         st->hasLayout = true;
         st->blanked = false;
+        st->mpoProgrammed = mpoSpliced;
         ++st->fullPrograms;
     }
 
@@ -1219,6 +1271,13 @@ static bool dpu9PresentImpl(void *ctx, const native_dpu::LayerDesc *layers, uint
     return true;
 }
 
+static bool dpu9PresentImpl(void *ctx, const native_dpu::LayerDesc *layers, uint32_t layerCount,
+                            uint32_t backgroundArgb, bool fastFlip, uint64_t *outLatchHint) {
+    MpoLockGuard guard;
+    return dpu9PresentLocked(static_cast<Dpu9State *>(ctx), layers, layerCount,
+                             backgroundArgb, fastFlip, outLatchHint, true);
+}
+
 static bool dpu9Present(void *ctx, const native_dpu::LayerDesc *layers, uint32_t layerCount,
                         bool fastFlip, uint64_t *outLatchHint) {
     return dpu9PresentImpl(ctx, layers, layerCount, 0u, fastFlip, outLatchHint);
@@ -1227,6 +1286,76 @@ static bool dpu9Present(void *ctx, const native_dpu::LayerDesc *layers, uint32_t
 static bool dpu9PresentWithBackground(void *ctx, const native_dpu::LayerDesc *layers, uint32_t layerCount,
                                       uint32_t backgroundArgb, bool fastFlip, uint64_t *outLatchHint) {
     return dpu9PresentImpl(ctx, layers, layerCount, backgroundArgb, fastFlip, outLatchHint);
+}
+
+extern "C" bool uke_dpu9_mpo_present(const native_dpu::LayerDesc *ovLayer, uint64_t *outFlips) {
+    if (!ovLayer || !ovLayer->active || !ovLayer->iova) return false;
+    MpoLockGuard guard;
+    Dpu9State *st = &gDpu9;
+    if (!st->started || st->blanked || st->savedDesktopCount == 0u || !st->savedDesktop[0].active) {
+        return false;
+    }
+    const bool canFastFlip =
+        st->mpoActive && st->mpoProgrammed && st->hasLayout &&
+        mpoSameLayout(st->mpoLayer, *ovLayer);
+    st->mpoActive = true;
+    st->mpoLayer = *ovLayer;
+    if (canFastFlip) {
+        uint32_t flushMask = 0u;
+        for (unsigned i = 0; i < st->lastPlan.count; ++i) {
+            const auto &a = st->lastPlan.items[i];
+            if (a.layer != 1u) continue;
+            programPipeAddresses(*st, a, st->mpoLayer);
+            flushMask |= sm8550_dpu9::rm::ctlFlushBit(a.pipe);
+        }
+        if (flushMask != 0u) {
+            st->io.barrier(st->io.cookie);
+            st->io.wrMdp(st->io.cookie, sm8550_dpu9::ctlBase(0u) + sm8550_dpu9::kCtlFlush, flushMask);
+            st->io.barrier(st->io.cookie);
+            st->pendingFlushMask |= flushMask;
+            ++st->fastFlips;
+            ++st->mpoFlips;
+            if (st->mpoLayer.ubwc.active) ++st->ubwcFlips;
+            if (outFlips) *outFlips = st->mpoFlips;
+            syncUbwcDiag();
+            return true;
+        }
+    }
+    st->mpoProgrammed = false;
+    const bool ok = dpu9PresentLocked(st, st->savedDesktop, st->savedDesktopCount,
+                                      st->savedDesktopBg, false, nullptr, false);
+    if (ok) {
+        ++st->mpoFullPrograms;
+        ++st->mpoFlips;
+        if (outFlips) *outFlips = st->mpoFlips;
+    } else {
+        st->mpoActive = false;
+        st->mpoProgrammed = false;
+    }
+    return ok;
+}
+
+extern "C" void uke_dpu9_mpo_disable(void) {
+    MpoLockGuard guard;
+    Dpu9State *st = &gDpu9;
+    if (!st->mpoActive) return;
+    st->mpoActive = false;
+    st->mpoProgrammed = false;
+    st->mpoLayer = {};
+    if (st->started && !st->blanked && st->savedDesktopCount > 0u) {
+        (void)dpu9PresentLocked(st, st->savedDesktop, st->savedDesktopCount,
+                                st->savedDesktopBg, false, nullptr, false);
+    }
+}
+
+extern "C" void uke_dpu9_mpo_query_panel(uint32_t *outW, uint32_t *outH,
+                                         uint32_t *outUbwcReady, uint64_t *outFlips) {
+    MpoLockGuard guard;
+    Dpu9State *st = &gDpu9;
+    if (outW) *outW = st->topo.width;
+    if (outH) *outH = st->topo.height;
+    if (outUbwcReady) *outUbwcReady = st->ubwcReady ? 1u : 0u;
+    if (outFlips) *outFlips = st->mpoFlips;
 }
 
 static void dpu9ReserveScanout(void *ctx, const native_dpu::SurfaceKey *keys, uint32_t count) {
@@ -1384,6 +1513,7 @@ uint64_t gScanoutSlotPa[kScanoutMaxSlots];
 uint32_t gUbwcEntryCount = 0u;
 #ifndef SHENG_DPU9_HOST_TEST
 IOLock *gUbwcLock = nullptr;
+IOLock *gMpoLock = nullptr;
 
 void ubwcLock() {
     if (!gUbwcLock) return;
@@ -1393,9 +1523,17 @@ void ubwcUnlock() {
     if (!gUbwcLock) return;
     IOLockUnlock(gUbwcLock);
 }
+void mpoLock() {
+    if (gMpoLock) IOLockLock(gMpoLock);
+}
+void mpoUnlock() {
+    if (gMpoLock) IOLockUnlock(gMpoLock);
+}
 #else
 void ubwcLock() {}
 void ubwcUnlock() {}
+void mpoLock() {}
+void mpoUnlock() {}
 #endif
 
 bool ubwcStoreEntry(uint64_t physical, void *compDesc, uint32_t totalBytes,
@@ -2129,6 +2267,7 @@ void uke_dpu9_backend_probe(void) {
     unsigned scanout = 0u;
     if (!PE_parse_boot_argn("dpu-scanout", &scanout, sizeof(scanout)) || scanout < 2u) return;
     if (!gUbwcLock) gUbwcLock = IOLockAlloc();
+    if (!gMpoLock) gMpoLock = IOLockAlloc();
     unsigned ubwcMode = 0u;
     if (PE_parse_boot_argn("dpu-ubwc", &ubwcMode, sizeof(ubwcMode)) && ubwcMode <= 2u) {
         __atomic_store_n(&native_dpu9_ubwc_mode, int32_t(ubwcMode), __ATOMIC_RELEASE);
@@ -2139,6 +2278,10 @@ void uke_dpu9_backend_probe(void) {
     }
     const int rc = native_dpu_register_backend(&gShengDpu9Ops);
     native_dpu9_stats[0] = (rc == 0) ? 1 : -2;
+    if (rc == 0) {
+        extern void uke_dpu9_overlay_publish(void);
+        uke_dpu9_overlay_publish();
+    }
 #endif
 }
 

@@ -30,6 +30,8 @@ extern "C" void uke_wifi_sleep_resume(void);
 extern "C" void uke_wifi_wpss_resume(void);
 extern "C" void uke_wifi_net_sleep(void);
 extern "C" void uke_wifi_net_resume(void);
+extern "C" void uke_touch_sleep_resume(void) __attribute__((weak_import));
+extern "C" void uke_battery_sleep_resume(void) __attribute__((weak_import));
 extern "C" volatile int uke_shutdown_howto __attribute__((weak_import));
 
 namespace {
@@ -243,6 +245,8 @@ IOReturn sleepWake(void *, void *, UInt32 message, IOService *, void *, vm_size_
         uke_wifi_wpss_resume();
         uke_wifi_ahb_wake();
         uke_wifi_net_resume();
+        if (uke_touch_sleep_resume) uke_touch_sleep_resume();
+        if (uke_battery_sleep_resume) uke_battery_sleep_resume();
         break;
     }
     default:

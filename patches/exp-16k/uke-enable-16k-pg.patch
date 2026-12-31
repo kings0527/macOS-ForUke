@@ -2,7 +2,7 @@
 #   - ARM_PGSHIFT=14 (16 KiB), full-page L1 root table (undef __ARM64_PMAP_SUBPAGE_L1__)
 #   - 32 KiB (2x16 KiB) kernel stacks + 16K stack_addr_mask (UniXNU-sheng#229)
 #   - ROUND_TWIG(length) for arm_vm_outside_va under 64 GiB 16K L1
-#   - 2.5 GiB (163840 * 16 KiB) in-core compressor cap so cold pages swap to UFS
+#   - Adaptive in-core compressor cap: 2.5 GiB (<=8 GiB) / 4.0 GiB (>8 GiB, 12 GiB SKU) so cold pages swap to UFS
 #   - Default gpu-bundle-system=1 so WebKit GPU process / replayd map Metal bundle
 
 diff --git a/pexpert/pexpert/arm64/BCM2837.h b/pexpert/pexpert/arm64/BCM2837.h
@@ -80,26 +80,24 @@ diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
 diff --git a/osfmk/vm/vm_compressor.c b/osfmk/vm/vm_compressor.c
 --- a/osfmk/vm/vm_compressor.c
 +++ b/osfmk/vm/vm_compressor.c
-@@ -171,7 +171,19 @@
- struct  freezer_context freezer_context_global;
- #endif /* CONFIG_FREEZE */
+@@ -835,6 +835,17 @@
+ 	}
  
-+#if XNU_TARGET_OS_OSX && defined(__ARM_16K_PG__) && __ARM_16K_PG__
-+/* Official UniXNU-sheng 16 KiB macOS default: cap in-core compressor pool at 2.5 GiB (163840 * 16 KiB)
-+ * so cold compressed segments proactively swap to UFS 4.0 rather than starving active foreground RAM. */
-+TUNABLE(uint32_t, vm_compression_limit, "vm_compression_limit", 163840);
-+#else
-+#if defined(__ARM_16K_PG__) && __ARM_16K_PG__
-+/* Official UniXNU-sheng 8 GiB / 16 KiB cap: 163840 * 16 KiB = 2.5 GiB in-core compressor pool,
-+ * proactively swapping cold compressed segments to UFS 4.0 encrypted swapfile before jetsam. */
-+TUNABLE(uint32_t, vm_compression_limit, "vm_compression_limit", 163840);
-+#else
- TUNABLE(uint32_t, vm_compression_limit, "vm_compression_limit", 0);
+ 	vm_compressor_swap_init_swap_file_limit();
++#if XNU_TARGET_OS_OSX && defined(__ARM_16K_PG__) && __ARM_16K_PG__ && !defined(ARM_LARGE_MEMORY)
++	/*
++	 * 8 GiB-primary, 12 GiB-compatible in-core compressor pool cap:
++	 *   - <= 8 GiB usable RAM: 2.5 GiB (163840 x 16 KiB) so cold segments swap proactively to UFS 4.0
++	 *   - >  8 GiB usable RAM (12 GiB SKU): 4.0 GiB (262144 x 16 KiB)
++	 * Explicit boot-arg vm_compression_limit=<pages> overrides this default.
++	 */
++	if (vm_compression_limit == 0) {
++		vm_compression_limit = (max_mem > (8ULL * 1024ULL * 1024ULL * 1024ULL)) ? 262144u : 163840u;
++	}
 +#endif
-+#endif
- boolean_t             vm_compressor_is_active = 0;
- int vm_swapin_iotier_boost_enabled;
- SCALABLE_COUNTER_DEFINE(vm_swapin_iotier_grants);
+ 	if (vm_compression_limit) {
+ 		compressor_pool_size = ptoa_64(vm_compression_limit);
+ 	}
 diff --git a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
 --- a/bsd/kern/kern_exec.c
 +++ b/bsd/kern/kern_exec.c

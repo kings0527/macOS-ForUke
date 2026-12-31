@@ -66,6 +66,7 @@ static const struct {uint8_t opcode, property, slow;} kFields[BmFields] = {
     [BmApdoMax]       = {SHENG_BATTMGR_OP_BOARD_GET,   0x3b, 0},
     [BmPowerMax]      = {SHENG_BATTMGR_OP_BOARD_GET,   0x3c, 0},
     [BmTypecMode]     = {SHENG_BATTMGR_OP_BOARD_GET,   0x81, 0},
+    [BmSmartChg]      = {SHENG_BATTMGR_OP_BOARD_GET,   SHENG_BATTMGR_NIGHT_CHARGING, 0},
     [BmFg1Qmax]       = {SHENG_BATTMGR_OP_BOARD_GET,   0xc2, 1},
     [BmFg1Fcc]        = {SHENG_BATTMGR_OP_BOARD_GET,   0xc4, 1},
     [BmFg1Soh]        = {SHENG_BATTMGR_OP_BOARD_GET,   0xc5, 1},
@@ -153,6 +154,19 @@ void sheng_battmgr_refresh(ShengBattmgr *b, int slow)
  * 2) Clear thermal throttling (thermal_level=0) when battery temp < 40 C;
  * 3) Set USB input current limit (SDP=900mA, CDP=1500mA, fast chargers up to port max);
  * 4) Unlock MI FC2.0 PD verification (pd_verifed=1) for Xiaomi SVID (0x2717) / PPS adapters. */
+void sheng_battmgr_set_charge_limit(ShengBattmgr *b, uint32_t limit_pct)
+{
+    if (!b) return;
+    if (limit_pct != 0u && limit_pct < SHENG_BATTMGR_CHARGE_LIMIT_MIN)
+        limit_pct = SHENG_BATTMGR_CHARGE_LIMIT_MIN;
+    if (limit_pct > SHENG_BATTMGR_CHARGE_LIMIT_MAX)
+        limit_pct = SHENG_BATTMGR_CHARGE_LIMIT_MAX;
+    if (b->charge_limit_pct == (uint8_t)limit_pct) return;
+    b->charge_limit_pct = (uint8_t)limit_pct;
+    b->smart_chg_tries = 0;
+    b->board_unavailable &= ~(UINT64_C(1) << BmSmartChg);
+}
+
 static void check_charger_control(ShengBattmgr *b)
 {
 #define HAS(f) ((b->valid >> (f)) & 1u)
@@ -162,7 +176,8 @@ static void check_charger_control(ShengBattmgr *b)
     if (!online) {
         b->limit_port = -1;
         b->limit_tries = b->thermal_tries = b->suspend_tries = b->pd_verify_tries = 0;
-        b->authentic_tries = b->bap_tries = 0;
+        b->authentic_tries = b->bap_tries = b->smart_chg_tries = 0;
+        b->charge_limit_active = 0;
         return;
     }
     if (port != b->limit_port) {
@@ -171,8 +186,41 @@ static void check_charger_control(ShengBattmgr *b)
         b->pd_verify_tries = 0;
         b->authentic_tries = 0;
         b->bap_tries = 0;
+        b->smart_chg_tries = 0;
     }
-    if (!b->fastchg_enabled || b->set_opcode) return;
+    if (b->set_opcode) return;
+
+    /* 0a. Hardware stop-charging / bypass limit via uke stock XM_PROP_NIGHT_CHARGING (0x37):
+     * 60..100% pauses charging into the battery cell once SOC >= limit (2% hysteresis to resume)
+     * while keeping VBUS active to power the board directly; 0 disables. */
+    {
+        const int pct = HAS(BmCapacity) ? (V(BmCapacity) + 50) / 100 : -1;
+        uint8_t want_hold = b->charge_limit_active;
+        if (b->charge_limit_pct < SHENG_BATTMGR_CHARGE_LIMIT_MIN ||
+            b->charge_limit_pct > SHENG_BATTMGR_CHARGE_LIMIT_MAX) {
+            want_hold = 0;
+        } else if (pct >= 0) {
+            if (pct >= (int)b->charge_limit_pct) {
+                want_hold = 1;
+            } else if (pct <= (int)b->charge_limit_pct - (int)SHENG_BATTMGR_CHARGE_LIMIT_HYST) {
+                want_hold = 0;
+            }
+        }
+        const int cur_hold = HAS(BmSmartChg) ? (V(BmSmartChg) != 0) : (int)b->charge_limit_active;
+        if ((int)want_hold != cur_hold && b->smart_chg_tries < 3) {
+            b->set_opcode = SHENG_BATTMGR_OP_BOARD_SET;
+            b->set_property = SHENG_BATTMGR_NIGHT_CHARGING;
+            b->set_value = want_hold ? 1u : 0u;
+            b->smart_chg_tries++;
+            return;
+        }
+        if ((int)want_hold == cur_hold) {
+            b->charge_limit_active = want_hold;
+            b->smart_chg_tries = 0;
+        }
+    }
+
+    if (!b->fastchg_enabled) return;
 
     /* 0. Re-assert Xiaomi stock battery authentication & BAP match (ADSP resets authentic=0 after init/plug) */
     if (HAS(BmAuthentic) && V(BmAuthentic) == 0 && b->authentic_tries < 5) {
@@ -190,8 +238,8 @@ static void check_charger_control(ShengBattmgr *b)
         return;
     }
 
-    /* 1. Clear accidental input_suspend when external power is connected */
-    if (HAS(BmInputSuspend) && V(BmInputSuspend) != 0 && b->suspend_tries < 2) {
+    /* 1. Clear accidental input_suspend when external power is connected (skip when charge limit active) */
+    if (!b->charge_limit_pct && HAS(BmInputSuspend) && V(BmInputSuspend) != 0 && b->suspend_tries < 2) {
         b->set_opcode = SHENG_BATTMGR_OP_BOARD_SET;
         b->set_property = 0x35u;
         b->set_value = 0u;
@@ -317,7 +365,12 @@ int sheng_battmgr_receive(ShengBattmgr *b, const uint8_t *data, uint32_t length)
     if (type != SHENG_BATTMGR_TYPE_REQUEST) {b->ignored++; return BmIgnored;}
     if (b->set_in_flight && opcode == b->set_opcode && length >= 16) {
         b->limit_result = length >= 24 ? (int32_t)le32(data + 20) : (int32_t)le32(data + 12);
-        if (!b->limit_result) b->limit_sets++;
+        if (!b->limit_result) {
+            b->limit_sets++;
+            if (b->set_opcode == SHENG_BATTMGR_OP_BOARD_SET && b->set_property == SHENG_BATTMGR_NIGHT_CHARGING) {
+                b->charge_limit_active = b->set_value ? 1u : 0u;
+            }
+        }
         b->set_in_flight = 0;
         b->set_opcode = 0;
         b->responses++;
@@ -502,6 +555,8 @@ void sheng_battmgr_snapshot(const ShengBattmgr *b, ShengBatterySnapshot *s)
     s->authentic = HAS(BmAuthentic) ? (V(BmAuthentic) != 0) : -1;
     s->bap_match = HAS(BmBapMatch) ? (V(BmBapMatch) != 0) : -1;
     s->input_suspend = HAS(BmInputSuspend) ? (V(BmInputSuspend) != 0) : -1;
+    s->smart_chg = HAS(BmSmartChg) ? V(BmSmartChg) : -1;
+    if (s->smart_chg == 1 && s->current_ma <= 0) s->charging = 0;
 
     s->time_to_empty_min = HAS(BmTimeToEmpty) && V(BmTimeToEmpty) > 0 && V(BmTimeToEmpty) < 100 * 3600 ? V(BmTimeToEmpty) / 60 : -1;
     s->time_to_full_min = HAS(BmTimeToFull) && V(BmTimeToFull) > 0 && V(BmTimeToFull) < 100 * 3600 ? V(BmTimeToFull) / 60 : -1;

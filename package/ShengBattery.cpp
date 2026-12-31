@@ -67,7 +67,11 @@ extern "C" {volatile int32_t native_charger_stats[16];}
 extern "C" {volatile int32_t native_charger_auth_stats[32];}
 
 namespace {
-constexpr uint32_t kRequestMs = 2000, kUcsiTimeoutMs = 5000, kRefreshMs = 60000, kRetryMs = 5000, kSlowEvery = 10, kRing = 16, kMessage = 560;
+constexpr uint32_t kRequestMs = 2000, kUcsiTimeoutMs = 5000, kRefreshMs = 30000, kRefreshChgMs = 10000, kRetryMs = 5000, kSlowEvery = 10, kRing = 16, kMessage = 560;
+IOInterruptEventSource *volatile gBatteryInbox = nullptr;
+volatile uint32_t gBatteryWakeRefresh = 0;
+volatile uint32_t gChargeLimitPct = 100;
+volatile uint32_t gChargeLimitDirty = 0;
 // XM_PROP_CC_ORIENTATION in the stock Uke qti_battery_charger module.
 constexpr uint32_t kCcOrientationProperty = 52, kCcTimeoutMs = 300;
 constexpr unsigned kAltModeAckLimit = 32, kAltModeLogLimit = 48, kAltModeTimeoutMs = 5000;
@@ -397,6 +401,10 @@ class ShengBattery : public IOPMPowerSource {
         __atomic_fetch_add(&native_battery_dispatch[3], 1u, __ATOMIC_RELAXED);
     }
 
+    uint32_t nextRefreshMs() const {
+        const bool ext = ((bm.valid >> BmUsbOnline) & 1) && bm.value[BmUsbOnline] != 0;
+        return ext ? kRefreshChgMs : kRefreshMs;
+    }
     void subscribe() {
         uint8_t enable[SHENG_BATTMGR_ENABLE_BYTES];
         const int rc = sheng_adsp_send(channel, enable, sheng_battmgr_enable_request(enable));
@@ -690,6 +698,8 @@ class ShengBattery : public IOPMPowerSource {
             OSSafeReleaseNULL(key);
             adapter->release();
         }
+        number("ChargeLimitPct", (int64_t)bm.charge_limit_pct);
+        if (s.smart_chg >= 0) number("SmartChgRaw", (int64_t)s.smart_chg);
         native_battery_stats[1] = s.percent; native_battery_stats[2] = s.voltage_mv; native_battery_stats[3] = s.current_ma;
         native_battery_stats[4] = s.temperature;
         native_battery_stats[5] = s.present | s.external << 1 | s.charging << 2 | s.fully_charged << 3 | bm.enabled << 4;
@@ -720,14 +730,16 @@ class ShengBattery : public IOPMPowerSource {
         if (battDbg || bm.cycles_done <= 1 || stateChanged) {
             lastLogPct = s.percent; lastLogExt = s.external; lastLogChg = s.charging;
             lastLogProto = s.protocol; lastLogPdv = s.pd_verified;
-            printf("UKE BATTERY: cycle=%u pct=%d.%02d%% %dmV %dmA temp=%d soh=%d%% full=%d/%dmAh cyc=%d auth=%d bap=%d ext=%d chg=%d ut=%d rt=%d proto=%s %dW(live=%dW max=%dW apdo=%dW) vbus=%dmV/%dmA lim=%dmA cp=%dmV/%dmA pdv=%d ffc=%d tl=%d sets=%u rc=%d mipps=%u/%u/%x/%x\n",
+            printf("UKE BATTERY: cycle=%u pct=%d.%02d%% %dmV %dmA temp=%d soh=%d%% full=%d/%dmAh cyc=%d auth=%d bap=%d ext=%d chg=%d ut=%d rt=%d proto=%s %dW(live=%dW max=%dW apdo=%dW) vbus=%dmV/%dmA lim=%dmA cp=%dmV/%dmA pdv=%d ffc=%d tl=%d smart=0x%x/%u sets=%u rc=%d mipps=%u/%u/%x/%x\n",
                    bm.cycles_done, s.percent, s.soc_decimal >= 0 ? s.soc_decimal : 0,
                    s.voltage_mv, s.current_ma, s.temperature, s.soh,
                    s.full_mah, s.design_mah, s.cycles, s.authentic, s.bap_match, s.external, s.charging,
                    s.usb_type, s.real_type,
                    sheng_battmgr_protocol_name(s.protocol), s.adapter_watts, s.live_watts,
                    s.power_max_watts, s.apdo_max_watts, s.adapter_mv, s.adapter_ma,
-                   s.input_limit_ma, s.cp_mv, s.cp_ma, s.pd_verified, s.fastchg_mode, s.thermal_level, bm.limit_sets, bm.limit_result,
+                   s.input_limit_ma, s.cp_mv, s.cp_ma, s.pd_verified, s.fastchg_mode, s.thermal_level,
+                   (unsigned)(s.smart_chg >= 0 ? s.smart_chg : 0), (unsigned)bm.charge_limit_pct,
+                   bm.limit_sets, bm.limit_result,
                    auth.state, auth.adapter_verified,
                    (auth.diagnostic_valid >> ChargeAdapterSvid) & 1 ? (unsigned)auth.diagnostic[ChargeAdapterSvid] : 0u,
                    (auth.diagnostic_valid >> ChargePdo2) & 1 ? (unsigned)auth.diagnostic[ChargePdo2] : 0u);
@@ -786,11 +798,16 @@ class ShengBattery : public IOPMPowerSource {
                 native_battery_dispatch[3], native_battery_dispatch[4], native_battery_dispatch[5]);
         if (__atomic_exchange_n(&self->channelChanged, 0u, __ATOMIC_ACQ_REL)) {
             if (__atomic_exchange_n(&self->channelLost, 0u, __ATOMIC_ACQ_REL)) {
-                self->bm.valid = 0;
-                self->bm.poisoned = 1;
                 self->request->cancelTimeout();
                 self->refresh->cancelTimeout();
                 if (self->authTimer) self->authTimer->cancelTimeout();
+                // Align with upstream UniXNU-sheng: reset battmgr cleanly on channel loss
+                // instead of setting bm.poisoned = 1 (which permanently froze updates when
+                // the ADSP GLINK channel reconnected without bumping transportGeneration).
+                sheng_battmgr_init(&self->bm);
+                self->bm.sdp_limit_ua = self->sdpLimit;
+                self->bm.fastchg_enabled = self->fastchgEnabled;
+                sheng_battmgr_set_charge_limit(&self->bm, __atomic_load_n(&gChargeLimitPct, __ATOMIC_ACQUIRE));
                 sheng_charge_auth_init(&self->auth, self->fastchgEnabled ? &kChargeCrypto : nullptr);
                 self->cableKnown = self->usbDisconnected = false;
                 if (self->ucsiTimer) self->stopUcsi();
@@ -812,11 +829,10 @@ class ShengBattery : public IOPMPowerSource {
                     self->transportGeneration = generation;
                     self->messageLogs = 0;
                 }
-                if (!self->bm.poisoned) {
-                    self->subscribe();
-                    sheng_battmgr_refresh(&self->bm, 1);
-                    self->refresh->setTimeoutMS(kRefreshMs);
-                }
+                self->bm.poisoned = 0;
+                self->subscribe();
+                sheng_battmgr_refresh(&self->bm, 1);
+                self->refresh->setTimeoutMS(self->nextRefreshMs());
                 if (self->ucsiTimer) {
                     self->ucsiActive = true;
                     self->sendUcsi(qcom_ucsi_start(self->ucsiOut));
@@ -826,6 +842,21 @@ class ShengBattery : public IOPMPowerSource {
             self->wasUp = up;
             printf("UKE BATTERY: inbox up=%u generation=%u poisoned=%u\n", (unsigned)up,
                    self->transportGeneration, self->bm.poisoned);
+        }
+        if (__atomic_exchange_n(&gChargeLimitDirty, 0u, __ATOMIC_ACQ_REL) && self->wasUp) {
+            const uint32_t lim = __atomic_load_n(&gChargeLimitPct, __ATOMIC_ACQUIRE);
+            sheng_battmgr_set_charge_limit(&self->bm, lim);
+            sheng_battmgr_refresh(&self->bm, 0);
+            self->pump();
+            self->refresh->setTimeoutMS(self->nextRefreshMs());
+            printf("UKE BATTERY: charge_limit updated -> %u%%\n", lim);
+        }
+        if (__atomic_exchange_n(&gBatteryWakeRefresh, 0u, __ATOMIC_ACQ_REL) && self->wasUp) {
+            self->bm.poisoned = 0;
+            if (!self->bm.enabled) self->subscribe();
+            sheng_battmgr_refresh(&self->bm, 1);
+            self->pump();
+            self->refresh->setTimeoutMS(self->nextRefreshMs());
         }
         self->drainInbox();
     }
@@ -967,7 +998,7 @@ class ShengBattery : public IOPMPowerSource {
         if (!self || !self->wasUp) return;
         sheng_battmgr_refresh(&self->bm, ++self->refreshes % kSlowEvery == 0);
         self->handle(BmAnswer);
-        sender->setTimeoutMS(kRefreshMs);
+        sender->setTimeoutMS(self->nextRefreshMs());
     }
 
 public:
@@ -1005,11 +1036,19 @@ public:
 
     bool startBattery() {
         sheng_battmgr_init(&bm);
-        unsigned ma = 0, fc = 1;
+        unsigned ma = 0, fc = 1, chargeLimit = 100;
         if (PE_parse_boot_argn("sheng-usb-sdp-ma", &ma, sizeof ma))
             bm.sdp_limit_ua = ma > 3000u ? 3000000u : ma * 1000u;
         if (PE_parse_boot_argn("uke-fastchg", &fc, sizeof fc))
             bm.fastchg_enabled = fc != 0 ? 1 : 0;
+        if (PE_parse_boot_argn("charge-limit", &chargeLimit, sizeof chargeLimit)) {
+            if (chargeLimit != 0 && chargeLimit < SHENG_BATTMGR_CHARGE_LIMIT_MIN)
+                chargeLimit = SHENG_BATTMGR_CHARGE_LIMIT_MIN;
+            if (chargeLimit > SHENG_BATTMGR_CHARGE_LIMIT_MAX)
+                chargeLimit = SHENG_BATTMGR_CHARGE_LIMIT_MAX;
+            __atomic_store_n(&gChargeLimitPct, chargeLimit, __ATOMIC_RELEASE);
+        }
+        sheng_battmgr_set_charge_limit(&bm, __atomic_load_n(&gChargeLimitPct, __ATOMIC_ACQUIRE));
         sdpLimit = bm.sdp_limit_ua;
         fastchgEnabled = bm.fastchg_enabled;
         sheng_charge_auth_init(&auth, fastchgEnabled ? &kChargeCrypto : nullptr);
@@ -1044,6 +1083,7 @@ public:
         const ShengAdspClient client = {&ShengBattery::dspState, &ShengBattery::dspReceive};
         channel = sheng_adsp_channel ? sheng_adsp_channel("PMIC_RTR_ADSP_APPS", 1024, 4, 0, &client, this) : nullptr;
         if (!channel) return false;
+        __atomic_store_n(&gBatteryInbox, inbox, __ATOMIC_RELEASE);
         native_battery_stats[0] = 2;
         printf("UKE BATTERY: consumer ready dispatch=upstream-event-source-active queue=%u message=%u\n", kRing, kMessage);
         return true;
@@ -1066,4 +1106,25 @@ extern "C" void sheng_battery_start(void) {
         return;
     }
     battery->release();  // the platform's attachment keeps it
+}
+
+extern "C" void uke_battery_sleep_resume(void) {
+    IOInterruptEventSource *src = __atomic_load_n(&gBatteryInbox, __ATOMIC_ACQUIRE);
+    if (!src) return;
+    __atomic_store_n(&gBatteryWakeRefresh, 1u, __ATOMIC_RELEASE);
+    src->interruptOccurred(nullptr, nullptr, 0);
+}
+
+extern "C" uint32_t uke_battery_get_charge_limit(void) {
+    return __atomic_load_n(&gChargeLimitPct, __ATOMIC_ACQUIRE);
+}
+
+extern "C" int uke_battery_set_charge_limit(uint32_t limit_pct) {
+    if (limit_pct != 0u && (limit_pct < SHENG_BATTMGR_CHARGE_LIMIT_MIN || limit_pct > SHENG_BATTMGR_CHARGE_LIMIT_MAX))
+        return 22; // EINVAL
+    __atomic_store_n(&gChargeLimitPct, limit_pct, __ATOMIC_RELEASE);
+    __atomic_store_n(&gChargeLimitDirty, 1u, __ATOMIC_RELEASE);
+    IOInterruptEventSource *src = __atomic_load_n(&gBatteryInbox, __ATOMIC_ACQUIRE);
+    if (src) src->interruptOccurred(nullptr, nullptr, 0);
+    return 0;
 }

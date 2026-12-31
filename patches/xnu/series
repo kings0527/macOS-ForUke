@@ -278,3 +278,15 @@ zzzzzzzzzz-sheng-sigp-reinit-assert.patch
 ../exp-16k/uke-enable-16k-pg.patch
 ../exp-16k/sheng-edge-prime-cpu.patch
 ../exp-16k/uke-sm7675-x4-scheduler.patch
+
+# UniXNU/AppleAuthStore macOS 27.3 compatibility: opt-in dylib injection (only activates
+# when /Library/Application Support/UniXNU/AppleAuthStore/libunixnu_apple_auth_store.dylib
+# exists on the persistent Data volume; boot-args macos-auth-compat=0 / macos-store-compat=0
+# disable) + CS_OPS_ENTITLEMENTS_BLOB / CS_OPS_TEAMID fallback for ad-hoc re-signed bundles.
+../xnu-12377/apple-auth-store-inject.patch
+../xnu-12377/csops-entitlements-teamid.patch
+
+# macos-rootfs-statfs-data-space: mirror /System/Volumes/Data block counts onto "/"
+# in vfs_getattr() so App Store (Xcode), PackageKit, and Finder see full Data volume
+# free space instead of the ~2.9 GB sealed System Cryptex DMG.
+../xnu-12377/macos-rootfs-statfs-data-space.patch

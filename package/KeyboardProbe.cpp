@@ -623,23 +623,27 @@ bool applyInputState() {
         sendIfChanged(WN8030_CMD_BACKLIGHT, on ? kb->backlight : 0, kb->appliedBacklight);
 }
 
+void startAlsHidServiceOnce() {
+    static bool sAlsHidStarted = false;
+    if (sAlsHidStarted) return;
+    if (!registerClass()) return;
+    IOService *ares = IOService::getResourceService();
+    if (!ares) return;
+    sAlsHidStarted = true;
+    IOService *als = uke_als_hid_allocate();
+    bool ok = als && als->init() && als->attach(ares) && als->start(ares);
+    if (ok && als) als->registerService();
+    if (!ok && als) { als->detach(ares); OSSafeReleaseNULL(als); }
+    IOLog("UKE ALS: IOHIDEventService attach ok=%u\n", ok ? 1u : 0u);
+}
+
 void publishCover() {
     Keyboard *kb = gKb;
     kb->hid = createHid();
     if (kb->hid) {
         kb->hidRetry = 0;
         sheng_keyboard_cover_enable(kb->hid, kb->inputEnabled);
-        static bool sAlsHidStarted = false;
-        if (!sAlsHidStarted) {
-            sAlsHidStarted = true;
-            if (IOService *ares = IOService::getResourceService()) {
-                IOService *als = uke_als_hid_allocate();
-                bool ok = als && als->init() && als->attach(ares) && als->start(ares);
-                if (ok && als) als->registerService();
-                if (!ok && als) { als->detach(ares); OSSafeReleaseNULL(als); }
-                IOLog("UKE ALS: IOHIDEventService attach ok=%u\n", ok ? 1u : 0u);
-            }
-        }
+        startAlsHidServiceOnce();
     } else {
         kb->hidRetry = nowMs() + 2000;
         bump(8, 1 << 24);
@@ -1039,6 +1043,7 @@ void serve() {
         KeyboardAuthIO auth;
         kb->authentication.step(auth);
         keyboardDiagnostic();
+        if (nowMs() >= 4000) startAlsHidServiceOnce();
         if (kb->hidRetry && nowMs() >= kb->hidRetry) publishCover();
         const uint64_t next = kb->service.deadline(nowMs(), io.irqs());
         uint64_t due = next < kb->hallPoll ? next : kb->hallPoll;

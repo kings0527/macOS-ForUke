@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-30",
+  "description": "Machine-readable registry of on-device userland components for UniXNU-uke-macOS (uke / macOS 27.3 26C5035r). AI agents: run `python3 scripts/check-userland-components.py` after first boot and after every kernel/OTA update; repair anything reported MISSING using the component's `repair` commands, then re-run the checker.",
+  "checker": "scripts/check-userland-components.py",
+  "tiers": {
+    "required": "必须存在，否则正常使用会出问题（如密码验证失败）",
+    "recommended": "强烈建议安装，缺失时对应功能（旋转、灵动岛、Apple 登录）不可用",
+    "optional": "按需安装，缺失不影响基本启动"
+  },
+  "components": [
+    {
+      "id": "rotation",
+      "name": "四向自动旋转 (uke-rotationsync)",
+      "category": "rotation",
+      "tier": "recommended",
+      "files": [
+        "/usr/local/bin/uke-rotationsync",
+        "/Library/LaunchDaemons/com.uke.rotationsync.plist"
+      ],
+      "services": [
+        "com.uke.rotationsync"
+      ],
+      "source": "tools/rotationsync",
+      "source_status": "in_repo",
+      "repair": "sudo bash tools/rotationsync/install.sh",
+      "verify": "/usr/local/bin/uke-rotationsync --status",
+      "notes": "OS 级自动旋转守护；缺失时横竖屏不会跟着重力传感器切换。源码在 tools/rotationsync/，install.sh 会编译、16K codesign、安装 LaunchDaemon 并 kickstart。"
+    },
+    {
+      "id": "sep-sync",
+      "name": "MinimalAppleSEP 密码同步 (uke-sep-tool)",
+      "category": "sep",
+      "tier": "required",
+      "files": [
+        "/usr/local/bin/uke-sep-tool",
+        "/Library/LaunchDaemons/com.uke.sep-sync.plist"
+      ],
+      "services": [
+        "com.uke.sep-sync"
+      ],
+      "source": "tools/sep",
+      "source_status": "in_repo",
+      "repair": "clang -O2 -Wall -Wextra -Ipackage/minimal-applesep -framework IOKit -framework CoreFoundation tools/sep/uke_sep_tool.c -o /usr/local/bin/uke-sep-tool\ncodesign -s - -f --pagesize 16384 /usr/local/bin/uke-sep-tool\ninstall -m 644 -o root -g wheel tools/sep/com.uke.sep-sync.plist /Library/LaunchDaemons/com.uke.sep-sync.plist\nlaunchctl bootout system/com.uke.sep-sync 2>/dev/null || true\nlaunchctl bootstrap system /Library/LaunchDaemons/com.uke.sep-sync.plist",
+      "verify": "/usr/local/bin/uke-sep-tool status",
+      "notes": "acm=3 sep=3 时 REQUIRED，缺少它 MinimalAppleSEP fail-closed 会导致 GUI 管理员密码校验失败。另需执行 §4.1 的 SecureToken 修复（dscl . -append /Users/unixnu AuthenticationAuthority \";DisabledTags;SecureToken\"）。"
+    },
+    {
+      "id": "gunyah",
+      "name": "Gunyah EL2 Linux 运行器 (uke-vmm / uke-linux)",
+      "category": "gunyah",
+      "tier": "optional",
+      "files": [
+        "/usr/local/bin/uke-vmm",
+        "/usr/local/bin/uke-linux"
+      ],
+      "services": [],
+      "source": "tools/gunyah",
+      "source_status": "in_repo",
+      "repair": "clang -O2 -Wall -Wextra -pthread -framework IOKit -framework CoreFoundation -Ipackage tools/gunyah/uke-vmm.c -o /usr/local/bin/uke-vmm\ncodesign -s - -f --pagesize 16384 /usr/local/bin/uke-vmm\ninstall -m 755 tools/gunyah/uke-linux /usr/local/bin/uke-linux",
+      "verify": "/usr/local/bin/uke-vmm info && /usr/local/bin/uke-vmm selftest",
+      "notes": "uke-vmm 必须用 -Ipackage 编译（16 KiB UKE_GUNYAH_DEFAULT_SHM_SIZE）。Linux Image/initramfs 用 tools/gunyah/prepare-linux.sh 准备。"
+    },
+    {
+      "id": "dynamic-island",
+      "name": "灵动岛 (26C5035r Dynamic Island)",
+      "category": "npu",
+      "tier": "recommended",
+      "files": [
+        "/private/var/ngpu/npu/bin/uke-island-setup",
+        "/private/var/ngpu/npu/bin/uke-bind-mount",
+        "/Library/LaunchDaemons/org.unixnu.dynamic-island.plist"
+      ],
+      "services": [
+        "org.unixnu.dynamic-island"
+      ],
+      "source": "tools/dynamic-island",
+      "source_status": "in_repo",
+      "repair": "install -d /private/var/ngpu/npu/bin\nclang -O2 -Wall -Wextra tools/dynamic-island/uke_island_setup.c -o /private/var/ngpu/npu/bin/uke-island-setup\ncodesign --force --sign - --timestamp=none --pagesize 16384 /private/var/ngpu/npu/bin/uke-island-setup\n# uke-bind-mount 带 com.apple.private.bindfs-allow；新编译且 CDHash 不在 trustcache 中会被 AMFI Killed:9\n# 已有 trustcache 内版本（CDHash 181683a7...）时直接复用；否则编译后必须先登记 CDHash 进 trust-registry.json 并重包 trustcache\n[ -x /private/var/ngpu/npu/bin/uke-bind-mount ] || { clang -O2 -Wall -Wextra -arch arm64 tools/dynamic-island/uke_bind_mount.c -o /private/var/ngpu/npu/bin/uke-bind-mount; codesign --force --sign - --timestamp=none --entitlements tools/dynamic-island/uke-bind-mount.entitlements /private/var/ngpu/npu/bin/uke-bind-mount; }\ninstall -m 644 -o root -g wheel tools/dynamic-island/org.unixnu.dynamic-island.plist /Library/LaunchDaemons/org.unixnu.dynamic-island.plist\nlaunchctl bootout system/org.unixnu.dynamic-island 2>/dev/null || true\nlaunchctl bootstrap system /Library/LaunchDaemons/org.unixnu.dynamic-island.plist\n/private/var/ngpu/npu/bin/uke-island-setup",
+      "verify": "stat -f '%N %T' /System/Library/CoreServices/MenuBarAgent.app",
+      "notes": "需要内核 bindfs 支持（见 patches/xnu 的 bindfs 补丁）与精确的 26C5035r MenuBarAgent（15,876,048 B）；工具会拒绝其他版本。支持 `touch /private/var/db/uke-dynamic-island-disabled` 关闭。源码在 tools/dynamic-island/，不依赖 NPU 守护进程。 TrustCache：uke-bind-mount 需要 CDHash 已在 trustcache 中（本机实测未登记的编译产物被 AMFI Killed:9；r24 已知 CDHash 181683a7fbc26a77e24c1034a867243a8915e032）。uke-island-setup 无私有 entitlement，已真机编译通过。"
+    },
+    {
+      "id": "npu-ane",
+      "name": "Hexagon NPU / ANE 用户态套件 (x1e-aned / x1e-npud)",
+      "category": "npu",
+      "tier": "optional",
+      "files": [
+        "/private/var/ngpu/npu/bin/x1e-aned",
+        "/private/var/ngpu/npu/bin/x1e-npud",
+        "/private/var/ngpu/npu/bin/x1e-ane-stat",
+        "/private/var/ngpu/npu/bin/x1e-npu-bench",
+        "/private/var/ngpu/npu/npu-bootstrap.sh",
+        "/private/var/ngpu/npu/lib/libcdsprpc.dylib",
+        "/private/var/ngpu/npu/lib/libX1EAneBridge.dylib",
+        "/private/var/ngpu/npu/dsp/libx1e_npu_skel.so",
+        "/Library/LaunchDaemons/com.x1e.aned.plist",
+        "/Library/LaunchDaemons/org.unixnu.npu-bootstrap.plist"
+      ],
+      "services": [
+        "com.x1e.aned",
+        "org.unixnu.npu-bootstrap"
+      ],
+      "source": "tools/npu",
+      "source_status": "external",
+      "repair": "sh tools/npu/fetch-x1e-sources.sh /private/var/ngpu/npu-src\n# 然后按 tools/npu/README.md 的 build.sh 步骤构建并安装",
+      "verify": "sysctl -n debug.x1e_cdsp_pas && /usr/local/bin/x1e-ane-stat",
+      "notes": "源码在 sqlsec/Snapdragon-Hackintosh（已 pin 到 tools/npu/fetch-x1e-sources.sh），内核需要 CDSP/X1ECdsp + ANEDriver/H11ANEIn 支持；该内核驱动目前不在公共设备仓中，因此公共构建上此套件暂时不可用（先保留检测）。另需 proprietary-files.txt 中的 fastrpc_shell_unsigned_3。 x1e-aned 带 com.apple.ane.iokit-user-access，也要求其 CDHash 在 trustcache 内。"
+    },
+    {
+      "id": "apple-auth-store",
+      "name": "AppleAuthStore（Apple ID / App Store / iCloud 四件套）",
+      "category": "sep",
+      "tier": "recommended",
+      "files": [
+        "/Library/Application Support/UniXNU/AppleAuthStore/libunixnu_apple_auth_store.dylib",
+        "/usr/local/bin/unixnu-anisetted",
+        "/usr/local/bin/unixnu-sapd",
+        "/usr/local/bin/unixnu-nacd",
+        "/Library/LaunchDaemons/org.unixnu.anisetted.plist",
+        "/Library/LaunchDaemons/org.unixnu.sapd.plist",
+        "/Library/LaunchDaemons/org.unixnu.nacd.plist"
+      ],
+      "services": [
+        "org.unixnu.anisetted",
+        "org.unixnu.sapd",
+        "org.unixnu.nacd"
+      ],
+      "source": "build-apple-auth-store.yml",
+      "source_status": "ci",
+      "repair": "gh workflow run build-apple-auth-store.yml -f platform=macos -f pagesize=16384\n# 或在 UniXNU Updater: 检查更新 → 触发构建 → 等成功后再次检查更新 → 安装 Apple ID / App Store / iCloud 套件",
+      "verify": "launchctl print system/org.unixnu.anisetted >/dev/null && launchctl print system/org.unixnu.sapd >/dev/null",
+      "notes": "也包含 FairPlay 引擎 /private/var/db/unixnu-auth/fp-engines/{libCoreFP.so,libstoreapi.so} 与 seed 的 auth_native_mode.txt=fast / cdpd_guard.txt=0、/System/Volumes/Data/Library/Apple 实目录修复；推荐直接用 UniXNU Updater 安装。"
+    },
+    {
+      "id": "turnip-vulkan",
+      "name": "TurnipDarwinWSI / Vulkan ICD",
+      "category": "vulkan",
+      "tier": "optional",
+      "files": [
+        "/usr/local/lib/libvulkan_uke_wsi.dylib",
+        "/usr/local/lib/libvulkan_freedreno_16k.dylib",
+        "/usr/local/share/vulkan/icd.d/uke_turnip_icd.json",
+        "/usr/local/share/vulkan/icd.d/turnip_darwin_wsi_icd.json"
+      ],
+      "services": [],
+      "source": "https://github.com/TongHuaQWQ/TurnipDarwinWSI",
+      "source_status": "external",
+      "repair": "# 源码与构建不在本仓库：从 TongHuaQWQ/TurnipDarwinWSI 构建，或通过 UniXNU Updater 的 userland OTA 安装",
+      "verify": "ls -l /usr/local/share/vulkan/icd.d/",
+      "notes": "Vulkan 用户态驱动与 ICD JSON；Updater 白名单已允许这些安装路径。"
+    },
+    {
+      "id": "gunyah-extra",
+      "name": "Gunyah 扩展工具 (uke-docker / gunyah-vfkit / gunyah-gui / gunyah-vkd)",
+      "category": "gunyah",
+      "tier": "optional",
+      "files": [
+        "/usr/local/bin/uke-docker",
+        "/usr/local/bin/gunyah-vfkit",
+        "/usr/local/bin/gunyah-gui",
+        "/usr/local/bin/gunyah-vkd"
+      ],
+      "services": [],
+      "source": null,
+      "source_status": "not_in_repo",
+      "repair": "# 源码目前不在本仓库，暂无法自助构建；从维护者发布或后续 OTA 补齐",
+      "verify": "",
+      "notes": "Updater 白名单允许这些路径，但公共设备仓尚未包含对应源码。"
+    },
+    {
+      "id": "sep-enroll",
+      "name": "SEP 注册辅助 (uke-sep-enroll)",
+      "category": "sep",
+      "tier": "optional",
+      "files": [
+        "/usr/local/bin/uke-sep-enroll"
+      ],
+      "services": [],
+      "source": null,
+      "source_status": "not_in_repo",
+      "repair": "# 源码目前不在本仓库；从维护者发布或后续 OTA 补齐",
+      "verify": "",
+      "notes": "Updater 白名单允许该路径，公共设备仓尚未包含源码。"
+    }
+  ]
+}

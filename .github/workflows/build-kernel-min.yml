@@ -39,6 +39,11 @@ on:
           - uke-macos_defconfig
           - uke-userland_defconfig
           - uke-full_defconfig
+      include_apple_auth_store:
+        description: 'Also build AppleAuthStore (off by default so kernel runs finish faster for UniXNU-Updater)'
+        required: false
+        default: false
+        type: boolean
       core_repository:
         description: 'Core UniXNU repository (owner/name)'
         required: true
@@ -62,7 +67,7 @@ on:
           - 'false'
           - 'true'
       ram_sku:
-        description: 'Target RAM SKU (auto = 8/12 GB universal 4.75 GiB window; 8g = 8 GB; 12g = 12 GB 6 GiB high-bank window)'
+        description: 'Target RAM SKU (universal single kernel: 8 GB primary, 12 GB auto-compatible via DarwinBoot window-auto + runtime max_mem scaling)'
         required: true
         default: 'auto'
         type: choice
@@ -93,7 +98,7 @@ jobs:
     uses: ./.github/workflows/fetch-xiaomi-firmware.yml
     with:
       checkout_path: UniXNU-uke
-      cache_key: v1
+      cache_key: v3-cn
 
   kernel:
     needs: prepare-firmware
@@ -163,48 +168,36 @@ jobs:
           # The XnuPrelink submodule is initialised later, by the tree step, so this must not fail here.
           git -C UniXNU/kits/XnuPrelink rev-parse HEAD 2>/dev/null || echo 'kits/XnuPrelink not initialised yet'
 
-      - name: Apply 12 GB RAM SKU board.toml overlay (ram_sku=12g only)
-        if: env.UKE_RAM_SKU == '12g'
+      - name: Verify universal 8 GB / 12 GB memory contract
         run: |
           set -x
           python3 - <<'PY'
-          import pathlib, re, tomllib
+          import os, pathlib, tomllib
 
-          p = pathlib.Path('UniXNU-uke/board.toml')
-          text = p.read_text(encoding='utf-8')
-
-          replacements = [
-              (r'(?m)^dram_size\s*=\s*"[^"]+"', 'dram_size = "0x240000000"'),
-              (r'(?m)^dram_base\s*=\s*"[^"]+"', 'dram_base = "0x8C0000000"'),
-              (r'(?m)^owned_memory_size\s*=\s*"[^"]+"', 'owned_memory_size = "0x180000000"'),
-          ]
-          for pattern, repl in replacements:
-              text, count = re.subn(pattern, repl, text, count=1)
-              assert count == 1, f'Expected 1 match for {pattern}, got {count}'
-
-          if '"memory-window-high=1"' not in text:
-              anchor = '  "use_contiguous_hint=0",'
-              assert anchor in text, f'Missing kernel_args anchor: {anchor}'
-              text = text.replace(anchor, '  "memory-window-high=1",\n' + anchor, 1)
-
-          p.write_text(text, encoding='utf-8')
-
-          board = tomllib.loads(p.read_text(encoding='utf-8'))
+          board = tomllib.loads(pathlib.Path('UniXNU-uke/board.toml').read_text(encoding='utf-8'))
           payload = board['payload']
           adt = payload['adt']
           args = payload['kernel_args']
           joined_len = len(' '.join(args))
 
-          assert payload['dram_base'] == '0x8C0000000', payload['dram_base']
-          assert payload['dram_size'] == '0x240000000', payload['dram_size']
-          assert adt['owned_memory_size'] == '0x180000000', adt['owned_memory_size']
-          assert 'memory-window-high=1' in args, 'memory-window-high=1 missing from kernel_args'
+          # Single universal kernel (8 GB primary, 12 GB auto-compatible):
+          #   - dram_base/dram_size stay at 0x80000000 (matching dts/uke.dts) so low-bank outside
+          #     adoption works on both 8 GB and 12 GB SKUs;
+          #   - DarwinBoot window-auto expands the high window dynamically from the live UEFI map
+          #     (~6 GiB on 8 GB, ~10 GiB on 12 GB) with 64 excluded-range slots;
+          #   - XNU scales vm_compression_limit (2.5 GiB / 4 GiB) and vm_swap_high_pct (60% / 75%)
+          #     at runtime from max_mem.
+          assert payload['dram_base'] == '0x80000000', payload['dram_base']
+          assert payload['dram_size'] == '0x80000000', payload['dram_size']
+          assert adt['owned_memory_excluded_ranges'] >= 64, adt['owned_memory_excluded_ranges']
+          assert adt['owned_memory_outside_ranges'] >= 16, adt['owned_memory_outside_ranges']
           assert joined_len <= 1000, f'kernel_args exceeds 1000-byte cap: {joined_len}'
 
-          print(f'12g RAM SKU verified: dram_base={payload["dram_base"]}, '
-                f'dram_size={payload["dram_size"]}, '
+          print(f'Universal 8G/12G contract verified (ram_sku={os.environ.get("UKE_RAM_SKU", "auto")}): '
+                f'dram_base={payload["dram_base"]}, dram_size={payload["dram_size"]}, '
                 f'owned_memory_size={adt["owned_memory_size"]}, '
-                f'memory-window-high=1 present, kernel_args_bytes={joined_len}')
+                f'excluded_slots={adt["owned_memory_excluded_ranges"]}, '
+                f'kernel_args_bytes={joined_len}')
           PY
 
       - name: Install the host tools (with retry)
@@ -263,7 +256,7 @@ jobs:
         continue-on-error: true
         with:
           path: UniXNU-uke/.cache/firmware
-          key: uke-xiaomi-firmware-UniXNU-uke-v1
+          key: uke-xiaomi-firmware-UniXNU-uke-v3-cn
           restore-keys: uke-xiaomi-firmware-UniXNU-uke-
 
       - name: Expose A732 GPU firmware to core checkout path
@@ -528,6 +521,11 @@ jobs:
             SKIP_PRELINK=--skip-prelink
             echo "::warning::skip_prelink=true: the kernel carries no kernelcache kexts, so it can boot and print but cannot mount a root"
           fi
+          # Stamp kernel uname -v builder tag with repo owner (e.g. TongHuaQWQ instead of runner)
+          mkdir -p /tmp/xnu-builder-bin
+          printf '#!/bin/sh\necho "%s"\n' "${{ github.repository_owner }}" > /tmp/xnu-builder-bin/whoami
+          chmod +x /tmp/xnu-builder-bin/whoami
+          export PATH="/tmp/xnu-builder-bin:$PATH"
           ./unixnu build kernel $SKIP_PRELINK -D ../UniXNU-uke
           OUT=$(./unixnu status --json -D ../UniXNU-uke | python3 -c 'import json,sys;print(json.load(sys.stdin)["output"])')
           echo "UKE_OUT_DIR=$OUT" >> "$GITHUB_ENV"
@@ -708,6 +706,7 @@ jobs:
           retention-days: 14
 
   apple-auth-store:
+    if: ${{ inputs.include_apple_auth_store == true }}
     uses: ./.github/workflows/build-apple-auth-store.yml
     with:
       pagesize: '16384'

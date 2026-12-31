@@ -1098,31 +1098,16 @@ void ukeFormatAlsContainerUuid(uint64_t seed, char out[37]) {
     out[p] = '\0';
 }
 
-// Pure-integer IEEE-754 binary64 encoder for unsigned milli-units (val = milli / 1000.0).
-// Avoids any FP/NEON register usage inside XNU kernel context.
-uint64_t ukeEncodeDoubleMilli(uint64_t milli) {
-    if (milli == 0ULL) return 0ULL;
-    const uint64_t q = milli / 1000ULL;
-    const uint64_t rem = milli % 1000ULL;
-    const uint64_t frac24 = (rem << 24) / 1000ULL;
-    const uint64_t fixed24 = (q << 24) | frac24;
-    if (fixed24 == 0ULL) return 0ULL;
-    const int msb = 63 - __builtin_clzll(fixed24);
-    const uint64_t exp = static_cast<uint64_t>((msb - 24) + 1023);
-    const uint64_t mant = (msb <= 52)
-        ? ((fixed24 << (52 - msb)) & ((1ULL << 52) - 1ULL))
-        : ((fixed24 >> (msb - 52)) & ((1ULL << 52) - 1ULL));
-    return (exp << 52) | mant;
-}
-
-// Populate IOHIDAmbientLightSensorEventData colorSpace=1 (XYZ) & CIE X/Y/Z doubles
-// at verified 26C5035r offsets (+37, +40, +48, +56 inside event->_data at [event+16]).
+// Create an Ambient Light Sensor IOHIDEvent with CIE XYZ chromaticity via Apple's
+// official IOHIDEvent::ambientLightSensorEvent(ts, lux, colorSpace, X, Y, Z, options)
+// API (no hardcoded IOHIDAmbientLightSensorEventData struct offsets).
 // Applies STK3BCX channel white-balance calibration (G sensitivity ~1.39x, B ~0.87x)
 // and clamps chromaticity y onto the CIE daylight locus (+/-0.008) so white ambient
 // light never reports green (+Duv) and triggers magenta/pink True Tone compensation.
-void ukeAttachAlsXyz(IOHIDEvent *event, uint32_t lux, int32_t rm, int32_t gm, int32_t bm) {
-    if (!event) return;
-    if (rm <= 0 && gm <= 0 && bm <= 0) return;
+IOHIDEvent *ukeCreateAlsEvent(uint64_t timestamp, uint32_t lux, int32_t rm, int32_t gm, int32_t bm) {
+    if (rm <= 0 && gm <= 0 && bm <= 0) {
+        return IOHIDEvent::ambientLightSensorEvent(timestamp, lux, 0u, 0u, 0u, 0u, 0u);
+    }
     const uint64_t r = (rm > 0 ? static_cast<uint64_t>(rm) : 0ULL) * 1000ULL;
     const uint64_t g = (gm > 0 ? static_cast<uint64_t>(gm) : 0ULL) *  720ULL;
     const uint64_t b = (bm > 0 ? static_cast<uint64_t>(bm) : 0ULL) * 1150ULL;
@@ -1130,7 +1115,9 @@ void ukeAttachAlsXyz(IOHIDEvent *event, uint32_t lux, int32_t rm, int32_t gm, in
     const uint64_t Y = (213ULL * r + 715ULL * g +  72ULL * b) / 1000ULL;
     const uint64_t Z = ( 19ULL * r + 119ULL * g + 950ULL * b) / 1000ULL;
     const uint64_t sum = X + Y + Z;
-    if (Y == 0ULL || sum == 0ULL) return;
+    if (Y == 0ULL || sum == 0ULL) {
+        return IOHIDEvent::ambientLightSensorEvent(timestamp, lux, 0u, 0u, 0u, 0u, 0u);
+    }
     // Chromaticity x, y in 1e-4 units
     int64_t x4 = static_cast<int64_t>((X * 10000ULL) / sum);
     int64_t y4 = static_cast<int64_t>((Y * 10000ULL) / sum);
@@ -1146,16 +1133,12 @@ void ukeAttachAlsXyz(IOHIDEvent *event, uint32_t lux, int32_t rm, int32_t gm, in
     const uint64_t yMilli = static_cast<uint64_t>(lux > 0u ? lux : 1u) * 1000ULL;
     const uint64_t xMilli = (static_cast<uint64_t>(x4) * yMilli) / static_cast<uint64_t>(y4);
     const uint64_t zMilli = (static_cast<uint64_t>(z4) * yMilli) / static_cast<uint64_t>(y4);
-    const uint64_t xBits = ukeEncodeDoubleMilli(xMilli);
-    const uint64_t yBits = ukeEncodeDoubleMilli(yMilli);
-    const uint64_t zBits = ukeEncodeDoubleMilli(zMilli);
-    auto *const *words = reinterpret_cast<uint8_t *const *>(event);
-    uint8_t *evData = words[2];
-    if (!evData) return;
-    evData[37] = 0u; // kIOHIDEventColorSpaceXYZ = 0 (verified with CBColorFilter.filterEvent on 26C5035r)
-    memcpy(evData + 40, &xBits, sizeof(xBits));
-    memcpy(evData + 48, &yBits, sizeof(yBits));
-    memcpy(evData + 56, &zBits, sizeof(zBits));
+    const IOHIDDouble xVal = static_cast<IOHIDDouble>(xMilli) / 1000.0;
+    const IOHIDDouble yVal = static_cast<IOHIDDouble>(yMilli) / 1000.0;
+    const IOHIDDouble zVal = static_cast<IOHIDDouble>(zMilli) / 1000.0;
+    // kIOHIDEventColorSpaceXYZ = 0
+    return IOHIDEvent::ambientLightSensorEvent(
+        timestamp, lux, static_cast<UInt8>(0u), xVal, yVal, zVal, static_cast<IOOptionBits>(0u));
 }
 } // namespace
 
@@ -1210,15 +1193,10 @@ class UkeAlsHidService : public IOHIDEventService {
             }
             IOLockUnlock(self->stateLock);
             if (emit) {
-                const uint32_t r = rm > 0 ? static_cast<uint32_t>(rm / 1000) : 0u;
-                const uint32_t g = gm > 0 ? static_cast<uint32_t>(gm / 1000) : 0u;
-                const uint32_t b = bm > 0 ? static_cast<uint32_t>(bm / 1000) : 0u;
                 self->setProperty("CurrentLux", static_cast<unsigned long long>(lux), 32);
                 if (cct) self->setProperty("CurrentCCT", static_cast<unsigned long long>(cct), 32);
-                IOHIDEvent *event = IOHIDEvent::ambientLightSensorEvent(
-                    mach_absolute_time(), lux, r, g, b, 0u, 0u);
+                IOHIDEvent *event = ukeCreateAlsEvent(mach_absolute_time(), lux, rm, gm, bm);
                 if (event) {
-                    ukeAttachAlsXyz(event, lux, rm, gm, bm);
                     self->dispatchEvent(event, 0u);
                     event->release();
                 }
@@ -1323,16 +1301,9 @@ public:
         const uint32_t lux = lastLux;
         IOLockUnlock(stateLock);
         if (!ok) return nullptr;
-        IOHIDEvent *event = IOHIDEvent::ambientLightSensorEvent(
+        return ukeCreateAlsEvent(
             mach_absolute_time(), lux,
-            native_als_rgb[0] > 0 ? static_cast<uint32_t>(native_als_rgb[0] / 1000) : 0u,
-            native_als_rgb[1] > 0 ? static_cast<uint32_t>(native_als_rgb[1] / 1000) : 0u,
-            native_als_rgb[2] > 0 ? static_cast<uint32_t>(native_als_rgb[2] / 1000) : 0u,
-            0u, 0u);
-        if (event) {
-            ukeAttachAlsXyz(event, lux, native_als_rgb[0], native_als_rgb[1], native_als_rgb[2]);
-        }
-        return event;
+            native_als_rgb[0], native_als_rgb[1], native_als_rgb[2]);
     }
 };
 OSDefineMetaClassAndStructors(UkeAlsHidService, IOHIDEventService)

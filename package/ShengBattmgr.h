@@ -21,6 +21,10 @@ extern "C" {
 #define SHENG_BATTMGR_OP_USB_SET 0x33u
 #define SHENG_BATTMGR_OP_BOARD_GET 0x50u
 #define SHENG_BATTMGR_OP_BOARD_SET 0x51u
+#define SHENG_BATTMGR_NIGHT_CHARGING 0x37u
+#define SHENG_BATTMGR_CHARGE_LIMIT_MIN 60u
+#define SHENG_BATTMGR_CHARGE_LIMIT_MAX 100u
+#define SHENG_BATTMGR_CHARGE_LIMIT_HYST 2u
 #define SHENG_BATTMGR_REQUEST_BYTES 24u
 #define SHENG_BATTMGR_ENABLE_BYTES 28u
 
@@ -55,7 +59,7 @@ enum {
     /* Uke Xiaomi board extension telemetry (OP_BOARD_GET 0x50, verified from qti_battery_charger.ko) */
     BmAuthentic, BmBapMatch, BmRealType, BmAdapterId, BmAdapterSvid, BmPdVerified,
     BmCpMode, BmCpBusCurrent, BmCpBusVoltage, BmInputSuspend, BmFastchgMode,
-    BmSocDecimal, BmApdoMax, BmPowerMax, BmTypecMode,
+    BmSocDecimal, BmApdoMax, BmPowerMax, BmTypecMode, BmSmartChg,
     BmFg1Qmax, BmFg1Fcc, BmFg1Soh, BmFg1Cycle, BmSohNew,
     BmSlaveAuthentic,
     BmFields
@@ -87,6 +91,10 @@ typedef struct {
     uint8_t pd_verify_tries;      /* pd_verifed=1 retries for current plug */
     uint32_t limit_sets;          /* total successful SETs */
     int32_t limit_result;         /* last SET result code */
+    /* Hardware bypass charge limit (0 = off, 60..100 = stop charging & bypass at pct) via XM_PROP_SMART_CHG (0x90) */
+    uint8_t charge_limit_pct;
+    uint8_t charge_limit_active;  /* 1 while holding night_charging=1 bypass */
+    uint8_t smart_chg_tries;
 } ShengBattmgr;
 
 /* What a power source shows. Temperatures are hundredths of a degree Celsius.
@@ -109,6 +117,7 @@ typedef struct {
     int authentic;                /* -1 unknown, 0/1 */
     int bap_match;                /* -1 unknown, 0/1 */
     int input_suspend;            /* -1 unknown, 0/1 */
+    int smart_chg;                /* raw XM_PROP_SMART_CHG (0x90), -1 unknown */
     int time_to_empty_min, time_to_full_min;  /* -1 unknown */
 
     /* Adapter & 45W fast-charge protocol info */
@@ -133,6 +142,7 @@ typedef struct {
 enum {BmIgnored = 0, BmAnswer = 1, BmCycleDone = 2, BmNotified = 3, BmEnabled = 4};
 
 void sheng_battmgr_init(ShengBattmgr *b);
+void sheng_battmgr_set_charge_limit(ShengBattmgr *b, uint32_t limit_pct);
 uint32_t sheng_battmgr_enable_request(uint8_t out[SHENG_BATTMGR_ENABLE_BYTES]);
 void sheng_battmgr_refresh(ShengBattmgr *b, int slow);
 uint32_t sheng_battmgr_next(ShengBattmgr *b, uint8_t out[SHENG_BATTMGR_REQUEST_BYTES]);

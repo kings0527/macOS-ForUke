@@ -18,7 +18,7 @@ on:
         options:
           - global
           - cn
-        default: global
+        default: cn
       rom_url:
         description: 'Optional custom Xiaomi CDN Recovery ROM (.zip) URL'
         required: false
@@ -30,14 +30,14 @@ on:
       cache_key:
         description: 'Cache key suffix (bump when updating firmware)'
         required: false
-        default: 'v1'
+        default: 'v3-cn'
   workflow_call:
     inputs:
       rom:
         description: 'Xiaomi Pad 7 Recovery ROM preset (global or cn)'
         type: string
         required: false
-        default: 'global'
+        default: 'cn'
       rom_url:
         description: 'Optional custom Xiaomi CDN Recovery ROM (.zip) URL'
         type: string
@@ -52,7 +52,7 @@ on:
         description: 'Cache key suffix'
         type: string
         required: false
-        default: 'v1'
+        default: 'v3-cn'
       checkout_path:
         description: 'Checkout directory path matching the caller workflow'
         type: string
@@ -68,7 +68,7 @@ jobs:
     timeout-minutes: 30
     env:
       CHECKOUT_PATH: ${{ inputs.checkout_path || 'UniXNU-uke' }}
-      CACHE_KEY: ${{ inputs.cache_key || 'v1' }}
+      CACHE_KEY: ${{ inputs.cache_key || 'v3-cn' }}
 
     steps:
       - name: Check out the device repository
@@ -81,7 +81,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ inputs.checkout_path || 'UniXNU-uke' }}/.cache/firmware
-          key: uke-xiaomi-firmware-${{ inputs.checkout_path || 'UniXNU-uke' }}-${{ inputs.cache_key || 'v1' }}
+          key: uke-xiaomi-firmware-${{ inputs.checkout_path || 'UniXNU-uke' }}-${{ inputs.cache_key || 'v3-cn' }}
 
       - name: Install partition extraction tools (erofs-utils, mtools, zstd)
         if: steps.fw-cache.outputs.cache-hit != 'true'
@@ -94,7 +94,7 @@ jobs:
         if: steps.fw-cache.outputs.cache-hit != 'true'
         working-directory: ${{ inputs.checkout_path || 'UniXNU-uke' }}
         env:
-          ROM_PRESET: ${{ inputs.rom || 'global' }}
+          ROM_PRESET: ${{ inputs.rom || 'cn' }}
           ROM_URL: ${{ inputs.rom_url || '' }}
           PARTITIONS: ${{ inputs.partitions || 'bluetooth,modem,vendor,odm' }}
         run: |
@@ -115,14 +115,14 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ inputs.checkout_path || 'UniXNU-uke' }}/.cache/firmware/uke-gpu
-          key: uke-gpu-firmware-${{ inputs.cache_key || 'v1' }}
+          key: uke-gpu-firmware-${{ inputs.cache_key || 'v3-cn' }}
 
       - name: Save full Xiaomi firmware cache
         if: steps.fw-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ inputs.checkout_path || 'UniXNU-uke' }}/.cache/firmware
-          key: uke-xiaomi-firmware-${{ inputs.checkout_path || 'UniXNU-uke' }}-${{ inputs.cache_key || 'v1' }}
+          key: uke-xiaomi-firmware-${{ inputs.checkout_path || 'UniXNU-uke' }}-${{ inputs.cache_key || 'v3-cn' }}
 
       - name: Clean up extracted firmware and temp files
         if: always()

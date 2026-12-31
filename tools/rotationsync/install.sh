@@ -6,7 +6,7 @@ echo "== Compiling uke-rotationsync =="
 clang -O2 -fobjc-arc "$DIR/uke-rotationsync.m" \
   -framework Foundation -framework CoreGraphics -framework IOKit \
   -o /tmp/uke-rotationsync.new
-codesign -s - -f /tmp/uke-rotationsync.new
+codesign -s - -f --pagesize 16384 /tmp/uke-rotationsync.new
 
 echo "== Installing /usr/local/bin/uke-rotationsync and LaunchDaemon =="
 sudo mkdir -p /usr/local/bin

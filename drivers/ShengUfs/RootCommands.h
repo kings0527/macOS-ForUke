@@ -686,3 +686,80 @@ static IOReturn hostSyncCache (void)
   hostSlotGive (slot, pooled);
   return status;
 }
+
+// ---- Strictly whitelisted OTA write path for UFS LUN 4 inactive boot/vendor_boot slot only ----
+static bool gOtaWindowOpen = false;
+static uint64_t gOtaWindowFirst = 0, gOtaWindowBlocks = 0;
+
+static bool hostInOtaWindow (uint64_t lba, uint32_t blocks)
+{
+  if (!gOtaWindowOpen || !blocks || gOtaWindowFirst < 64ULL || !gOtaWindowBlocks) return false;
+  if (lba < gOtaWindowFirst || blocks > gOtaWindowBlocks) return false;
+  return (lba - gOtaWindowFirst) <= (gOtaWindowBlocks - blocks);
+}
+
+static IOReturn hostOtaWrite4kLun4 (uint64_t lba, uint32_t blocks, const void *src, bool fua = true)
+{
+  if (!gHost.ready || !src || !blocks || blocks > kXferMax / 4096 || !hostInOtaWindow (lba, blocks)) {
+    return kIOReturnBadArgument;
+  }
+  UfsPrd prd[kMaxPrds];
+  const unsigned prds = hostBuildPrds (src, uint64_t (blocks) * 4096, prd);
+  if (!prds && blocks > kDataMax / 4096) {
+    for (uint32_t done = 0; done < blocks; done += kDataMax / 4096) {
+      const uint32_t chunk = blocks - done > kDataMax / 4096 ? kDataMax / 4096 : blocks - done;
+      IOReturn status = hostOtaWrite4kLun4 (lba + done, chunk, static_cast<const uint8_t *> (src) + uint64_t (done) * 4096, fua);
+      if (status != kIOReturnSuccess) return status;
+    }
+    return kIOReturnSuccess;
+  }
+  bool pooled;
+  const UfsSlot slot = hostSlotTake (&pooled);
+  __atomic_fetch_add (prds ? &gDirectCommands : &gStagedCommands, 1, __ATOMIC_RELAXED);
+  if (!prds) memcpy (slot.data, src, blocks * 4096U);
+  uint8_t cdb[10] = { 0x2a, uint8_t (fua ? 0x08 : 0), uint8_t (lba >> 24), uint8_t (lba >> 16), uint8_t (lba >> 8), uint8_t (lba),
+                      0, uint8_t (blocks >> 8), uint8_t (blocks), 0 };
+  uint32_t scsi = 0;
+  IOReturn status;
+  for (unsigned attempt = 0;; ++attempt) {
+    status = hostScsiDir (slot, 4, cdb, 10, 1, blocks * 4096U, 15000000, &scsi, prds ? prd : nullptr, prds, prds ? src : nullptr);
+    if (!hostRetryable (status, scsi, attempt)) break;
+  }
+  hostSlotGive (slot, pooled);
+  return status;
+}
+
+static IOReturn hostSyncCacheLun4 (void)
+{
+  if (!gHost.ready) return kIOReturnNotReady;
+  bool pooled;
+  const UfsSlot slot = hostSlotTake (&pooled);
+  uint8_t cdb[10] = { 0x35 };
+  uint32_t scsi = 0;
+  IOReturn status;
+  for (unsigned attempt = 0;; ++attempt) {
+    status = hostScsiDir (slot, 4, cdb, 10, 0, 0, 10000000, &scsi);
+    if (!hostRetryable (status, scsi, attempt)) break;
+  }
+  hostSlotGive (slot, pooled);
+  return status;
+}
+
+// Narrow internal helper used ONLY by native_ufs_ota_gpt_op() to write verified LUN 4 primary/backup GPT sectors (FUA).
+static IOReturn hostOtaWriteGptLun4 (uint64_t lba, uint32_t blocks, const void *src)
+{
+  if (!gHost.ready || !src || !blocks || blocks > 4U) return kIOReturnBadArgument;
+  bool pooled;
+  const UfsSlot slot = hostSlotTake (&pooled);
+  memcpy (slot.data, src, blocks * 4096U);
+  uint8_t cdb[10] = { 0x2a, 0x08 /* FUA */, uint8_t (lba >> 24), uint8_t (lba >> 16), uint8_t (lba >> 8), uint8_t (lba),
+                      0, uint8_t (blocks >> 8), uint8_t (blocks), 0 };
+  uint32_t scsi = 0;
+  IOReturn status;
+  for (unsigned attempt = 0;; ++attempt) {
+    status = hostScsiDir (slot, 4, cdb, 10, 1, blocks * 4096U, 15000000, &scsi);
+    if (!hostRetryable (status, scsi, attempt)) break;
+  }
+  hostSlotGive (slot, pooled);
+  return status;
+}

@@ -57,7 +57,7 @@ jobs:
     uses: ./.github/workflows/fetch-xiaomi-firmware.yml
     with:
       checkout_path: UniXNU-uke
-      cache_key: v1
+      cache_key: v3-cn
 
   kernel:
     runs-on: macos-latest
@@ -257,7 +257,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: UniXNU-uke/.cache/firmware
-          key: uke-xiaomi-firmware-UniXNU-uke-v1
+          key: uke-xiaomi-firmware-UniXNU-uke-v3-cn
           restore-keys: uke-xiaomi-firmware-UniXNU-uke-
 
       - name: Restore the GPU firmware (fallback)

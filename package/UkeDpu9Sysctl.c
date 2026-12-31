@@ -7,9 +7,21 @@
 #include <sys/errno.h>
 #include <sys/proc.h>
 #include <sys/kauth.h>
+#include <sys/vnode.h>
+#include <sys/uio.h>
+#include <sys/fcntl.h>
 #include <libkern/libkern.h>
+#include <libkern/crypto/sha2.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include "UkeOtaGpt.h"
+
+extern int native_ufs_part_read(uint32_t lun, uint64_t lba, uint32_t blocks, void *dst) __attribute__((weak_import));
+extern int native_ufs_ota_set_window(uint64_t first_lba, uint64_t blocks) __attribute__((weak_import));
+extern int native_ufs_ota_write_lun4(uint64_t lba, uint32_t blocks, const void *src) __attribute__((weak_import));
+extern int native_ufs_ota_sync_lun4(void) __attribute__((weak_import));
+extern int native_ufs_ota_gpt_op(int op) __attribute__((weak_import));
+extern int native_ufs_ota_get_boot_lun(uint32_t *out_lun) __attribute__((weak_import));
 
 extern volatile int32_t native_dpu9_ubwc_mode;
 extern volatile int32_t native_dpu9_stats[16];
@@ -201,6 +213,25 @@ static int uke_dpu9_truetone_sysctl SYSCTL_HANDLER_ARGS {
     return uke_dpu9_set_truetone((int32_t)value);
 }
 
+extern uint32_t uke_battery_get_charge_limit(void) __attribute__((weak_import));
+extern int uke_battery_set_charge_limit(uint32_t limit_pct) __attribute__((weak_import));
+
+static int uke_charge_limit_sysctl SYSCTL_HANDLER_ARGS {
+#pragma unused(oidp, arg1, arg2)
+    int value = uke_battery_get_charge_limit ? (int)uke_battery_get_charge_limit() : 0;
+    const int error = sysctl_handle_int(oidp, &value, 0, req);
+    if (error || !req->newptr) return error;
+    if (kauth_cred_getuid(kauth_cred_get()) != 0) return EPERM;
+    if (value != 0 && (value < 60 || value > 100)) return EINVAL;
+    if (!uke_battery_set_charge_limit) return ENODEV;
+    return uke_battery_set_charge_limit((uint32_t)value);
+}
+
+SYSCTL_PROC(_kern, OID_AUTO, unixnu_charge_limit,
+            CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED,
+            NULL, 0, uke_charge_limit_sysctl, "I",
+            "Hardware bypass charge limit percent via XM_PROP_NIGHT_CHARGING 0x37 (0=off, 60..100)");
+
 SYSCTL_PROC(_kern, OID_AUTO, unixnu_dpu9_truetone,
             CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_LOCKED,
             NULL, 0, uke_dpu9_truetone_sysctl, "I",
@@ -316,5 +347,379 @@ SYSCTL_PROC(_kern, OID_AUTO, unixnu_dpu9_pipe_dump,
             CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED,
             NULL, 0, uke_dpu9_pipe_dump_sysctl, "A",
             "SM7675 DPU 9.x VIG0/1 DMA0/1/2 LM0/1 & SMMU FSR live dump");
+
+static uint8_t g_ota_sector_buf[UKE_OTA_GPT_SECTOR_BYTES];
+static volatile uint32_t g_ota_probe_busy = 0;
+
+static int uke_ota_ufs_read_cb(uint32_t lun, uint64_t lba, uint32_t blocks, void *dst, void *ctx) {
+#pragma unused(ctx)
+    if (!native_ufs_part_read) return 0;
+    return native_ufs_part_read(lun, lba, blocks, dst);
+}
+
+static int uke_ota_slots_sysctl SYSCTL_HANDLER_ARGS {
+#pragma unused(oidp, arg1, arg2)
+    if (!native_ufs_part_read) return ENXIO;
+    if (__atomic_exchange_n(&g_ota_probe_busy, 1u, __ATOMIC_ACQUIRE) != 0u) return EBUSY;
+    uke_ota_slots_t slots;
+    (void)uke_ota_probe_lun(UKE_OTA_LUN_BOOT, uke_ota_ufs_read_cb, NULL, g_ota_sector_buf, &slots);
+    __atomic_store_n(&g_ota_probe_busy, 0u, __ATOMIC_RELEASE);
+
+    char buf[512];
+    int n = uke_ota_format_slots(&slots, buf, sizeof(buf));
+    if (n <= 0) return ENOTSUP;
+    uint32_t boot_lun = 0;
+    if (native_ufs_ota_get_boot_lun && native_ufs_ota_get_boot_lun(&boot_lun) == 0 && (size_t)n + 32 < sizeof(buf)) {
+        n += snprintf(buf + n, sizeof(buf) - (size_t)n, " bootlun=%u ver=r82r", boot_lun);
+    }
+    const size_t len = (size_t)n < sizeof(buf) ? (size_t)n : sizeof(buf) - 1;
+    return SYSCTL_OUT(req, buf, len + 1);
+}
+
+SYSCTL_PROC(_kern, OID_AUTO, unixnu_ota_slots,
+            CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED,
+            NULL, 0, uke_ota_slots_sysctl, "A",
+            "SM7675 UFS LUN 4 A/B boot & vendor_boot GPT slot status (read-only)");
+
+// ---- Stage 2a: Strictly whitelisted inactive-slot LUN 4 writer + full readback SHA-256 verifier ----
+#define UKE_OTA_IO_CHUNK_BYTES (64u * 1024u)
+static uint8_t g_ota_io_buf[UKE_OTA_IO_CHUNK_BYTES];
+static volatile uint32_t g_ota_flash_busy = 0;
+
+static struct {
+    volatile uint32_t state;  // 0=idle, 1=writing, 2=verifying, 3=verified, 4=error
+    volatile uint32_t part;   // uke_ota_part_kind_t
+    volatile char     slot;   // 'a', 'b', or '?'
+    volatile int32_t  err;
+    volatile uint64_t done;
+    volatile uint64_t total;
+    char              sha_hex[65];
+} g_ota_status = { 0, 0, '?', 0, 0, 0, "none" };
+
+static const char *uke_ota_state_str(uint32_t st) {
+    switch (st) {
+        case 0: return "idle";
+        case 1: return "writing";
+        case 2: return "verifying";
+        case 3: return "verified";
+        default: return "error";
+    }
+}
+
+static const char *uke_ota_part_str(uint32_t p) {
+    if (p == UKE_OTA_PART_BOOT) return "boot";
+    if (p == UKE_OTA_PART_VENDOR_BOOT) return "vendor_boot";
+    return "none";
+}
+
+static int uke_ota_format_status(char *buf, size_t cap) {
+    return snprintf(buf, cap,
+        "state=%s part=%s slot=%c done=%llu total=%llu err=%d sha=%s",
+        uke_ota_state_str(g_ota_status.state),
+        uke_ota_part_str(g_ota_status.part),
+        g_ota_status.slot ? g_ota_status.slot : '?',
+        (unsigned long long)g_ota_status.done,
+        (unsigned long long)g_ota_status.total,
+        (int)g_ota_status.err,
+        g_ota_status.sha_hex);
+}
+
+static int uke_ota_status_sysctl SYSCTL_HANDLER_ARGS {
+#pragma unused(oidp, arg1, arg2)
+    char buf[256];
+    const int n = uke_ota_format_status(buf, sizeof(buf));
+    if (n <= 0) return ENOTSUP;
+    const size_t len = (size_t)n < sizeof(buf) ? (size_t)n : sizeof(buf) - 1;
+    return SYSCTL_OUT(req, buf, len + 1);
+}
+
+SYSCTL_PROC(_kern, OID_AUTO, unixnu_ota_status,
+            CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED,
+            NULL, 0, uke_ota_status_sysctl, "A",
+            "SM7675 OTA inactive-slot flash & SHA-256 readback verification status");
+
+static int uke_ota_flash_sysctl SYSCTL_HANDLER_ARGS {
+#pragma unused(oidp, arg1, arg2)
+    char cur[256];
+    const int cn = uke_ota_format_status(cur, sizeof(cur));
+    char req_buf[512];
+    if (cn > 0) {
+        const size_t clen = (size_t)cn < sizeof(cur) ? (size_t)cn : sizeof(cur) - 1;
+        memcpy(req_buf, cur, clen + 1);
+    } else {
+        req_buf[0] = '\0';
+    }
+    const int err = sysctl_handle_string(oidp, req_buf, sizeof(req_buf), req);
+    if (err || !req->newptr) return err;
+
+    if (kauth_cred_getuid(kauth_cred_get()) != 0) return EPERM;
+    if (!native_ufs_part_read || !native_ufs_ota_set_window ||
+        !native_ufs_ota_write_lun4 || !native_ufs_ota_sync_lun4) {
+        return ENXIO;
+    }
+
+    uke_ota_part_kind_t kind = UKE_OTA_PART_NONE;
+    uint8_t expected_sha[32];
+    char img_path[384];
+    if (!uke_ota_parse_flash_cmd(req_buf, &kind, expected_sha, img_path, sizeof(img_path))) {
+        return EINVAL;
+    }
+    if (__atomic_exchange_n(&g_ota_flash_busy, 1u, __ATOMIC_ACQUIRE) != 0u) return EBUSY;
+
+    int rc = 0;
+    vnode_t vp = NULL;
+    bool window_open = false;
+    vfs_context_t vctx = vfs_context_kernel();
+
+    // 1. Probe LUN 4 GPT and resolve strictly inactive target slot.
+    uke_ota_slots_t slots;
+    if (uke_ota_probe_lun(UKE_OTA_LUN_BOOT, uke_ota_ufs_read_cb, NULL, g_ota_io_buf, &slots) != 0 ||
+        (slots.target_slot != 'a' && slots.target_slot != 'b') || slots.active_slot == slots.target_slot) {
+        rc = ENXIO;
+        goto fail;
+    }
+    const uke_ota_part_t *target = (kind == UKE_OTA_PART_VENDOR_BOOT)
+        ? ((slots.target_slot == 'b') ? &slots.vendor_boot_b : &slots.vendor_boot_a)
+        : ((slots.target_slot == 'b') ? &slots.boot_b : &slots.boot_a);
+    if (!target->found || target->active || target->first_lba < 64ULL || target->blocks == 0 || target->blocks > 24576ULL) {
+        rc = EACCES;
+        goto fail;
+    }
+
+    // 2. Open image file and validate size and header magic BEFORE opening any write window.
+    rc = vnode_open(img_path, FREAD, 0, 0, &vp, vctx);
+    if (rc != 0) goto fail;
+
+    struct vnode_attr va;
+    VATTR_INIT(&va);
+    VATTR_WANTED(&va, va_data_size);
+    rc = vnode_getattr(vp, &va, vctx);
+    if (rc != 0 || vnode_vtype(vp) != VREG) {
+        if (!rc) rc = EINVAL;
+        goto fail;
+    }
+    const uint64_t file_size = va.va_data_size;
+    const uint64_t max_bytes = target->blocks * (uint64_t)UKE_OTA_GPT_SECTOR_BYTES;
+    if (file_size <= UKE_OTA_GPT_SECTOR_BYTES || file_size > max_bytes) {
+        rc = EFBIG;
+        goto fail;
+    }
+
+    int resid = 0;
+    rc = vn_rdwr(UIO_READ, vp, (caddr_t)g_ota_io_buf, (int)UKE_OTA_GPT_SECTOR_BYTES, 0,
+                 UIO_SYSSPACE, IO_NOAUTH, vfs_context_ucred(vctx), &resid, vfs_context_proc(vctx));
+    if (rc != 0 || resid != 0) {
+        if (!rc) rc = EIO;
+        goto fail;
+    }
+    if (!uke_ota_check_image_magic(kind, g_ota_io_buf, UKE_OTA_GPT_SECTOR_BYTES)) {
+        rc = EFTYPE;
+        goto fail;
+    }
+
+    // 3. Open ShengUfs-verified inactive-slot write window.
+    if (!native_ufs_ota_set_window(target->first_lba, target->blocks)) {
+        rc = EACCES;
+        goto fail;
+    }
+    window_open = true;
+
+    g_ota_status.state = 1u;
+    g_ota_status.part  = (uint32_t)kind;
+    g_ota_status.slot  = slots.target_slot;
+    g_ota_status.err   = 0;
+    g_ota_status.done  = 0;
+    g_ota_status.total = file_size;
+    strlcpy(g_ota_status.sha_hex, "pending", sizeof(g_ota_status.sha_hex));
+
+    // 4. Stream file -> UFS LUN 4 inactive slot (64 KiB chunks, FUA enabled).
+    uint64_t off = 0;
+    uint64_t cur_lba = target->first_lba;
+    while (off < file_size) {
+        const uint64_t rem = file_size - off;
+        const size_t want = rem > UKE_OTA_IO_CHUNK_BYTES ? UKE_OTA_IO_CHUNK_BYTES : (size_t)rem;
+        resid = 0;
+        rc = vn_rdwr(UIO_READ, vp, (caddr_t)g_ota_io_buf, (int)want, (off_t)off,
+                     UIO_SYSSPACE, IO_NOAUTH, vfs_context_ucred(vctx), &resid, vfs_context_proc(vctx));
+        if (rc != 0 || resid != 0) {
+            if (!rc) rc = EIO;
+            goto fail;
+        }
+        const uint32_t blks = (uint32_t)((want + UKE_OTA_GPT_SECTOR_BYTES - 1u) / UKE_OTA_GPT_SECTOR_BYTES);
+        const size_t padded = (size_t)blks * UKE_OTA_GPT_SECTOR_BYTES;
+        if (padded > want) memset(g_ota_io_buf + want, 0, padded - want);
+
+        if (!native_ufs_ota_write_lun4(cur_lba, blks, g_ota_io_buf)) {
+            rc = EIO;
+            goto fail;
+        }
+        cur_lba += blks;
+        off += want;
+        g_ota_status.done = off;
+    }
+
+    if (!native_ufs_ota_sync_lun4()) {
+        rc = EIO;
+        goto fail;
+    }
+    native_ufs_ota_set_window(0, 0);
+    window_open = false;
+
+    vnode_close(vp, FREAD, vctx);
+    vp = NULL;
+
+    // 5. Full readback from UFS LUN 4 inactive slot + SHA-256 verification.
+    g_ota_status.state = 2u;
+    g_ota_status.done  = 0;
+    SHA256_CTX sha;
+    SHA256_Init(&sha);
+    off = 0;
+    cur_lba = target->first_lba;
+    while (off < file_size) {
+        const uint64_t rem = file_size - off;
+        const size_t want = rem > UKE_OTA_IO_CHUNK_BYTES ? UKE_OTA_IO_CHUNK_BYTES : (size_t)rem;
+        const uint32_t blks = (uint32_t)((want + UKE_OTA_GPT_SECTOR_BYTES - 1u) / UKE_OTA_GPT_SECTOR_BYTES);
+        if (!native_ufs_part_read(UKE_OTA_LUN_BOOT, cur_lba, blks, g_ota_io_buf)) {
+            rc = EIO;
+            goto fail;
+        }
+        SHA256_Update(&sha, g_ota_io_buf, want);
+        cur_lba += blks;
+        off += want;
+        g_ota_status.done = off;
+    }
+    uint8_t actual_sha[32];
+    SHA256_Final(actual_sha, &sha);
+    uke_ota_format_sha256_hex(actual_sha, g_ota_status.sha_hex);
+
+    if (memcmp(actual_sha, expected_sha, 32u) != 0) {
+        rc = EIO;
+        goto fail;
+    }
+
+    g_ota_status.state = 3u;
+    g_ota_status.err   = 0;
+    __atomic_store_n(&g_ota_flash_busy, 0u, __ATOMIC_RELEASE);
+    return 0;
+
+fail:
+    if (window_open) native_ufs_ota_set_window(0, 0);
+    if (vp) vnode_close(vp, FREAD, vctx);
+    g_ota_status.state = 4u;
+    g_ota_status.err   = rc;
+    __atomic_store_n(&g_ota_flash_busy, 0u, __ATOMIC_RELEASE);
+    return rc;
+}
+
+SYSCTL_PROC(_kern, OID_AUTO, unixnu_ota_flash,
+            CTLTYPE_STRING | CTLFLAG_RW | CTLFLAG_LOCKED,
+            NULL, 0, uke_ota_flash_sysctl, "A",
+            "Root-only whitelisted LUN 4 inactive-slot flash + SHA-256 readback verify (Stage 2a, no GPT switch)");
+
+static int uke_ota_slot_ctrl_sysctl SYSCTL_HANDLER_ARGS {
+#pragma unused(oidp, arg1, arg2)
+    char req_buf[64] = "ready";
+    const int err = sysctl_handle_string(oidp, req_buf, sizeof(req_buf), req);
+    if (err || !req->newptr) return err;
+    if (kauth_cred_getuid(kauth_cred_get()) != 0) return EPERM;
+    if (!native_ufs_ota_gpt_op) return ENXIO;
+
+    size_t len = strlen(req_buf);
+    while (len > 0 && (req_buf[len - 1] == '\n' || req_buf[len - 1] == '\r' || req_buf[len - 1] == ' ')) {
+        req_buf[--len] = '\0';
+    }
+    int op = 0;
+    if (strcmp(req_buf, "mark_successful") == 0) {
+        op = UKE_OTA_GPT_OP_MARK_SUCCESSFUL;
+    } else if (strcmp(req_buf, "switch_slot") == 0) {
+        op = UKE_OTA_GPT_OP_SWITCH_SLOT;
+    } else {
+        return EINVAL;
+    }
+    if (__atomic_exchange_n(&g_ota_flash_busy, 1u, __ATOMIC_ACQUIRE) != 0u) return EBUSY;
+    const int rc = native_ufs_ota_gpt_op(op);
+    g_ota_status.err = rc;
+    __atomic_store_n(&g_ota_flash_busy, 0u, __ATOMIC_RELEASE);
+    if (rc == -12 || rc == -13) return EFTYPE;
+    return rc == 0 ? 0 : EIO;
+}
+
+SYSCTL_PROC(_kern, OID_AUTO, unixnu_ota_slot_ctrl,
+            CTLTYPE_STRING | CTLFLAG_RW | CTLFLAG_LOCKED,
+            NULL, 0, uke_ota_slot_ctrl_sysctl, "A",
+            "Root-only atomic LUN 4 dual-GPT A/B control (mark_successful | switch_slot)");
+
+static int uke_ota_dump_active_sysctl SYSCTL_HANDLER_ARGS {
+#pragma unused(oidp, arg1, arg2)
+    char req_buf[416] = "ready";
+    const int err = sysctl_handle_string(oidp, req_buf, sizeof(req_buf), req);
+    if (err || !req->newptr) return err;
+    if (kauth_cred_getuid(kauth_cred_get()) != 0) return EPERM;
+    if (!native_ufs_part_read) return ENXIO;
+
+    size_t len = strlen(req_buf);
+    while (len > 0 && (req_buf[len - 1] == '\n' || req_buf[len - 1] == '\r' || req_buf[len - 1] == ' ')) {
+        req_buf[--len] = '\0';
+    }
+    static const char kPrefix[] = "vendor_boot:";
+    const size_t plen = sizeof(kPrefix) - 1u;
+    if (len <= plen + 1u || strncmp(req_buf, kPrefix, plen) != 0) return EINVAL;
+    const char *out_path = req_buf + plen;
+    if (out_path[0] != '/' || strnstr(out_path, "..", len - plen) != NULL) return EINVAL;
+
+    if (__atomic_exchange_n(&g_ota_flash_busy, 1u, __ATOMIC_ACQUIRE) != 0u) return EBUSY;
+
+    int rc = 0;
+    vnode_t vp = NULL;
+    vfs_context_t vctx = vfs_context_kernel();
+
+    uke_ota_slots_t slots;
+    if (uke_ota_probe_lun(UKE_OTA_LUN_BOOT, uke_ota_ufs_read_cb, NULL, g_ota_io_buf, &slots) != 0 ||
+        (slots.active_slot != 'a' && slots.active_slot != 'b')) {
+        rc = ENXIO;
+        goto out;
+    }
+    const uke_ota_part_t *active = (slots.active_slot == 'b') ? &slots.vendor_boot_b : &slots.vendor_boot_a;
+    if (!active->found || !active->active || active->first_lba < 64ULL ||
+        active->blocks == 0 || active->blocks > 24576ULL) {
+        rc = EACCES;
+        goto out;
+    }
+
+    rc = vnode_open(out_path, O_CREAT | O_TRUNC | FWRITE | O_NOFOLLOW, 0600, 0, &vp, vctx);
+    if (rc != 0) goto out;
+
+    const uint64_t total_bytes = active->blocks * (uint64_t)UKE_OTA_GPT_SECTOR_BYTES;
+    uint64_t off = 0;
+    uint64_t cur_lba = active->first_lba;
+    while (off < total_bytes) {
+        const uint64_t rem = total_bytes - off;
+        const size_t want = rem > UKE_OTA_IO_CHUNK_BYTES ? UKE_OTA_IO_CHUNK_BYTES : (size_t)rem;
+        const uint32_t blks = (uint32_t)(want / UKE_OTA_GPT_SECTOR_BYTES);
+        if (!native_ufs_part_read(UKE_OTA_LUN_BOOT, cur_lba, blks, g_ota_io_buf)) {
+            rc = EIO;
+            goto out;
+        }
+        int resid = 0;
+        rc = vn_rdwr(UIO_WRITE, vp, (caddr_t)g_ota_io_buf, (int)want, (off_t)off,
+                     UIO_SYSSPACE, IO_NOAUTH, vfs_context_ucred(vctx), &resid, vfs_context_proc(vctx));
+        if (rc != 0 || resid != 0) {
+            if (!rc) rc = EIO;
+            goto out;
+        }
+        cur_lba += blks;
+        off += want;
+    }
+
+out:
+    if (vp) vnode_close(vp, FWRITE, vctx);
+    __atomic_store_n(&g_ota_flash_busy, 0u, __ATOMIC_RELEASE);
+    return rc;
+}
+
+SYSCTL_PROC(_kern, OID_AUTO, unixnu_ota_dump_active,
+            CTLTYPE_STRING | CTLFLAG_RW | CTLFLAG_LOCKED,
+            NULL, 0, uke_ota_dump_active_sysctl, "A",
+            "Root-only read-only dump of active LUN 4 vendor_boot slot for in-place kernel OTA repack");
 
 void uke_dpu9_sysctl_anchor(void) {}

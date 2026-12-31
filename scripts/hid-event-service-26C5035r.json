@@ -5,6 +5,7 @@
  "gMetaClass": "0xfffffe000cc24c28",
  "slots_verified": 326,
  "bindings": {
+  "__ZN10IOHIDEvent23ambientLightSensorEventEyjhdddj": "0xfffffe000ab65030",
   "__ZN10IOHIDEvent23ambientLightSensorEventEyjjjjjj": "0xfffffe000ab64f28",
   "__ZN17IOHIDEventService10gMetaClassE": "0xfffffe000cc24c28",
   "__ZN17IOHIDEventService10getVersionEv": "0xfffffe000ab57b80",

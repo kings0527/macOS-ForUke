@@ -53,6 +53,7 @@ EXACT_TARGETS = {
     "amss.bin": "wcn6750/amss.bin",
     "m3.bin": "wcn6750/m3.bin",
     "board-2.bin": "wcn6750/board-2.bin",
+    "MCU_Upgrade.bin": "nanosic/MCU_Upgrade.bin",
 }
 
 DEVAUTH_RE = re.compile(r"^devauth\.(mdt|b[0-9]{2})$")
@@ -448,8 +449,8 @@ def main() -> None:
     ap.add_argument(
         "--rom",
         choices=sorted(ROM_PRESETS),
-        default="global",
-        help="Xiaomi Pad 7 Recovery ROM preset (default: global)",
+        default="cn",
+        help="Xiaomi Pad 7 Recovery ROM preset (default: cn)",
     )
     ap.add_argument("--url", default="", help="Override Xiaomi CDN Recovery ROM .zip URL")
     ap.add_argument(

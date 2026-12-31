@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "upstream": "TongHuaQWQ/UniXNU-uke-macOS",
+  "ed25519_pubkey": "uxed1:OFOJ+ojENDiloQq3O85USdsTTs6trosqfiEyZw2JllE=",
+  "default_workflow": "build-kernel-linux.yml",
+  "channels": {
+    "stable": {
+      "version": "v1.1.0",
+      "tag": "v1.1.0",
+      "date": "2026-12-30",
+      "title": "UniXNU-uke-macOS v1.1.0 · 稳定版（原生 16K + Apple 生态全通）",
+      "notes": "• 纯 Linux 云端 16K 内核构建（8 分钟零排队）+ 无线 A/B 槽 OTA 闭环\n• 根卷 `/` 空间镜像 `/System/Volumes/Data`（支持 App Store 直接安装 Xcode 等大型应用）\n• UFS 3.1（8+128 GB）自动回退 Legacy 单队列，256/512 GB UFS 4.0 保持 8 队列满速 MCQ\n• Wi-Fi 开机自动加入（DriverAvailable 事件 55）+ 触控/电池/停充旁路大修\n• Apple ID + App Store + 设备列表 + iCloud 密码/钥匙串同步全通\n• 统一 8G/12G UEFI 固件（含 0xA700DFAC 暖重启修复）",
+      "release_source": "releases",
+      "required_userland": []
+    },
+    "fast": {
+      "branch": "main",
+      "workflow": "build-kernel-linux.yml",
+      "compare_mode": "tag_or_head",
+      "title": "快更版（Fast / Nightly）",
+      "notes": "对比 GitHub 最新标签与 main 分支最新绿灯 Linux 构建，有更新立即推送。"
+    }
+  },
+  "components": [
+    {
+      "id": "unixnu-updater",
+      "name": "UniXNU Updater",
+      "kind": "app_zip",
+      "category": "companion_app",
+      "repo": "TongHuaQWQ/UniXNU-Updater",
+      "source": "release_latest",
+      "asset_name": "UniXNU-Updater-macos-arm64.zip",
+      "sig_asset_name": "UniXNU-Updater-macos-arm64.zip.sig",
+      "install_path": "/Applications/UniXNU Updater.app",
+      "sf_symbol": "arrow.triangle.2.circlepath.circle.fill",
+      "description": "UniXNU 无线 OTA 更新器与用户态组件管家",
+      "channels": ["stable", "fast"]
+    },
+    {
+      "id": "apple-auth-store",
+      "name": "Apple ID / App Store / iCloud 套件",
+      "version": "0.0.1",
+      "kind": "apple_auth_store",
+      "category": "userland",
+      "repo": "TongHuaQWQ/UniXNU-uke-macOS",
+      "workflow": "build-apple-auth-store.yml",
+      "artifact_name": "uke-apple-auth-store",
+      "sf_symbol": "person.crop.circle.badge.checkmark",
+      "description": "PR #12 四件套（libunixnu_apple_auth_store + unixnu-anisetted + unixnu-sapd + unixnu-nacd 零 VM APNs/NAC，每机独立序列号与 ID）",
+      "channels": ["stable", "fast"]
+    },
+    {
+      "id": "uefi-unified",
+      "name": "UniXNU UEFI 固件（8G / 12G 统一版）",
+      "version": "0.0.1",
+      "kind": "uefi_boot",
+      "category": "firmware",
+      "repo": "TongHuaQWQ/UniXNU-uke-macOS",
+      "workflow": "build-uefi.yml",
+      "artifact_name": "uke-uefi",
+      "sf_symbol": "cpu.fill",
+      "description": "16K + 8G/12G 统一 UEFI（含 0xA700DFAC 暖重启修复）",
+      "channels": ["stable", "fast"]
+    },
+    {
+      "id": "nativemetal-v2",
+      "name": "NativeAdrenoMetalV2 GPU 驱动",
+      "version": "0.0.1",
+      "kind": "gpu_bundle",
+      "category": "userland",
+      "repo": "TongHuaQWQ/UniXNU-uke-macOS",
+      "workflow": "build-nativemetal-v2.yml",
+      "artifact_name": "uke-nativemetal-v2",
+      "install_path": "/System/Library/Extensions/NativeAdrenoMetalV2.bundle",
+      "sf_symbol": "display",
+      "description": "Adreno 732 原生 Metal 驱动（含 HW-VSC 与 ir3_spill OOM 修复）",
+      "channels": ["stable", "fast"]
+    }
+  ]
+}

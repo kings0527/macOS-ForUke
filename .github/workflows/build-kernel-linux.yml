@@ -33,6 +33,11 @@ on:
         options:
           - 'false'
           - 'true'
+      include_apple_auth_store:
+        description: 'Also build AppleAuthStore on macOS runner (off by default so Linux runs complete fast for UniXNU-Updater)'
+        required: false
+        default: false
+        type: boolean
       ram_sku:
         description: 'Target RAM SKU (auto = 8/12 GB universal; 8g = 8 GB; 12g = 12 GB 6 GiB window)'
         required: true
@@ -59,7 +64,7 @@ jobs:
     uses: ./.github/workflows/fetch-xiaomi-firmware.yml
     with:
       checkout_path: UniXNU-uke
-      cache_key: v1
+      cache_key: v3-cn
 
   kernel-linux:
     needs: prepare-firmware
@@ -104,28 +109,21 @@ jobs:
           git -C UniXNU-sm7675-common checkout -q "$sha"
           git -C UniXNU-sm7675-common log -1 --format='%h %s'
 
-      - name: Apply 12 GB RAM SKU board.toml overlay (ram_sku=12g only)
-        if: env.UKE_RAM_SKU == '12g'
+      - name: Verify universal 8 GB / 12 GB memory contract
         run: |
           python3 - <<'PY'
-          import pathlib, re, tomllib
-          p = pathlib.Path('UniXNU-uke/board.toml')
-          text = p.read_text(encoding='utf-8')
-          for pat, rep in [
-              (r'(?m)^dram_size\s*=\s*"[^"]+"', 'dram_size = "0x240000000"'),
-              (r'(?m)^dram_base\s*=\s*"[^"]+"', 'dram_base = "0x8C0000000"'),
-              (r'(?m)^owned_memory_size\s*=\s*"[^"]+"', 'owned_memory_size = "0x180000000"'),
-          ]:
-              text, n = re.subn(pat, rep, text, count=1)
-              assert n == 1, f'Expected 1 match for {pat}'
-          if '"memory-window-high=1"' not in text:
-              anchor = '  "use_contiguous_hint=0",'
-              assert anchor in text
-              text = text.replace(anchor, '  "memory-window-high=1",\n' + anchor, 1)
-          p.write_text(text, encoding='utf-8')
-          board = tomllib.loads(p.read_text(encoding='utf-8'))
-          assert board['payload']['dram_size'] == '0x240000000'
-          print('12g RAM SKU overlay applied')
+          import pathlib, tomllib
+          board = tomllib.loads(pathlib.Path('UniXNU-uke/board.toml').read_text(encoding='utf-8'))
+          payload = board['payload']
+          adt = payload['adt']
+          joined_len = len(' '.join(payload['kernel_args']))
+          assert payload['dram_base'] == '0x80000000', payload['dram_base']
+          assert payload['dram_size'] == '0x80000000', payload['dram_size']
+          assert adt['owned_memory_excluded_ranges'] >= 64, adt['owned_memory_excluded_ranges']
+          assert joined_len <= 1000, f'kernel_args exceeds 1000-byte cap: {joined_len}'
+          print(f'Universal 8G/12G contract verified: dram_base={payload["dram_base"]}, '
+                f'dram_size={payload["dram_size"]}, excluded_slots={adt["owned_memory_excluded_ranges"]}, '
+                f'kernel_args_bytes={joined_len}')
           PY
 
       - name: Install Linux host dependencies
@@ -162,7 +160,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /home/runner/.local/xnu-linux
-          key: xnu-linux-tc-v3-${{ runner.os }}-${{ hashFiles('xnu-linux-toolchain/bootstrap.sh', 'xnu-linux-toolchain/toolchain/**', 'UniXNU/scripts/linux/setup-toolchain.py', 'UniXNU/scripts/linux/iig-port-darwin-target.patch') }}
+          key: xnu-linux-tc-v6-iig-pac-${{ runner.os }}-${{ hashFiles('xnu-linux-toolchain/bootstrap.sh', 'xnu-linux-toolchain/toolchain/**', 'UniXNU/scripts/linux/setup-toolchain.py', 'UniXNU/scripts/linux/iig-port-darwin-target.patch') }}
 
       - name: Bootstrap xnu-linux-toolchain (cache miss only)
         if: steps.tc-cache.outputs.cache-hit != 'true'
@@ -208,6 +206,25 @@ jobs:
           git -C "$IIG_WORK" fetch -q --depth 1 https://github.com/Nyktis/iig-port "$IIG_COMMIT"
           git -C "$IIG_WORK" checkout -q FETCH_HEAD
           patch -d "$IIG_WORK" -p1 --batch --forward -i "$GITHUB_WORKSPACE/UniXNU/scripts/linux/iig-port-darwin-target.patch"
+          # Patch iig.cpp so KERNEL builds use OSMemberFunctionCast (_ptmf2ptf + PAC re-sign)
+          # instead of a raw union bit-cast when __builtin_load_member_function_pointer is absent.
+          # Without this, IOService::_Dispatch hits 36 arm64e FPAC discriminator mismatches at boot.
+          python3 - "$IIG_WORK/iig.cpp" <<'PY'
+          import pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          s = p.read_text()
+          if '#elif defined(KERNEL)' not in s:
+              old = '<< "#else\\n"\n\t    << "#define SimpleMemberFunctionCast(cfnty, self, func) ({ union { typeof(func) memfun; cfnty cfun; } pair; pair.memfun = func; pair.cfun; })\\n"'
+              new = (
+                  '<< "#elif defined(KERNEL)\\n"\n'
+                  '\t    << "#define SimpleMemberFunctionCast(cfnty, self, func) OSMemberFunctionCast(cfnty, &(self), func)\\n"\n'
+                  '\t    << "#else\\n"\n'
+                  '\t    << "#define SimpleMemberFunctionCast(cfnty, self, func) ({ union { typeof(func) memfun; cfnty cfun; } pair; pair.memfun = func; pair.cfun; })\\n"'
+              )
+              assert old in s, 'SimpleMemberFunctionCast #else block not found in iig.cpp'
+              p.write_text(s.replace(old, new, 1))
+              print('Patched iig.cpp with KERNEL OSMemberFunctionCast PAC re-sign fallback')
+          PY
           LLVM_CONFIG=$(command -v llvm-config || true)
           if [ -z "$LLVM_CONFIG" ]; then
             for v in 21 20 19 18; do
@@ -233,7 +250,7 @@ jobs:
         continue-on-error: true
         with:
           path: UniXNU-uke/.cache/firmware
-          key: uke-xiaomi-firmware-UniXNU-uke-v1
+          key: uke-xiaomi-firmware-UniXNU-uke-v3-cn
           restore-keys: uke-xiaomi-firmware-UniXNU-uke-
 
       - name: Expose A732 GPU firmware to core checkout path
@@ -306,6 +323,7 @@ jobs:
           export XNU_NATIVE_CS_HASH_CACHE=0
           export XNU_QCOM_USB_DEBUG=0
           export XNU_BOOT_PROGRESS=0
+          export XNU_UBSAN_MINIMAL_RUNTIME=DEBUG
           export CCC_OVERRIDE_OPTIONS="# +-Wno-error=missing-designated-field-initializers +-Wno-error=unused-but-set-global +-Wno-shadow-header +-Wno-unknown-warning-option"
 
           (cd UniXNU && ./unixnu defconfig ${{ env.UKE_DEFCONFIG }} -D ../UniXNU-uke && ./unixnu tree -D ../UniXNU-uke)
@@ -362,6 +380,12 @@ jobs:
           cp -f "$XNU_WORK/osfmk/atm/atm_internal.h" "$FAKEROOT/usr/local/include/atm/atm_internal.h"
           cp -f "$PREFIX/lib/libcc_kext_arm64e.a" "$FAKEROOT/usr/local/lib/kernel/libcc_kext.a"
 
+          # Stamp kernel uname -v builder tag with repo owner (e.g. TongHuaQWQ instead of runner)
+          mkdir -p /tmp/xnu-builder-bin
+          printf '#!/bin/sh\necho "%s"\n' "${{ github.repository_owner }}" > /tmp/xnu-builder-bin/whoami
+          chmod +x /tmp/xnu-builder-bin/whoami
+          export PATH="/tmp/xnu-builder-bin:$PATH"
+
           # Pass 1 bootstrap (compile records + link.filelist)
           (cd "$TREE" && XNU_BOOTSTRAP=1 bash scripts/build-xnu-4k-baseline.sh) || true
           OBJ_DIR="$TREE/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837"
@@ -383,6 +407,11 @@ jobs:
           args = cli.parser().parse_args(['build', 'kernel', '-D', str(device)])
           ctx = config.Context(args)
           ctx.modules = feeds.resolve(ctx)
+          # Skip optional LTO RELEASE reference on Linux CI (avoids cctools ld64/libLTO
+          # version mismatch with LLVM 21 and saves ~6 min; prelink still resolves 0 stubbed).
+          kcfg = ctx.board.get('kernel')
+          if kcfg and 'archives' in kcfg:
+              kcfg['archives'] = [a for a in kcfg['archives'] if 'build-fileset-release-reference.py' not in str(a)]
           kernel.build_archives(ctx, dict(os.environ))
           PY
 
@@ -391,6 +420,38 @@ jobs:
 
           # Final 16K XNU link
           (cd "$TREE" && bash scripts/build-xnu-4k-baseline.sh)
+
+          # Verify arm64e ptrauth discriminator consistency in IOService::_Dispatch
+          # (catches the LLVM 18 member-function-pointer PAC mismatch bug before prelink)
+          python3 - "$TREE/build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped.noctf" <<'PY'
+          import re, subprocess, sys
+          macho = sys.argv[1]
+          out = subprocess.check_output(['llvm-objdump', '-d', '--disassemble-symbols=__ZN9IOService9_DispatchEPS_5IORPC', macho], text=True)
+          lines = out.splitlines()
+          mismatches = []
+          for i, l in enumerate(lines):
+              if '\tpacia\tx16, x17' in l:
+                  d1 = None
+                  for b in range(max(0, i-3), i):
+                      m = re.search(r'mov\tx17, #(0x[0-9a-f]+)', lines[b])
+                      if m:
+                          d1 = m.group(1)
+                  for f in range(i+1, min(len(lines), i+8)):
+                      if 'pacia' in lines[f] or 'autia' in lines[f]:
+                          break
+                      if '\tblraa\t' in lines[f]:
+                          d2 = None
+                          for b in range(i+1, f):
+                              m = re.search(r'mov\tx17, #(0x[0-9a-f]+)', lines[b])
+                              if m:
+                                  d2 = m.group(1)
+                          if d1 and d2 and d1 != d2:
+                              mismatches.append((lines[f].split(':')[0].strip(), d1, d2))
+                          break
+          if mismatches:
+              raise SystemExit(f'FATAL: {len(mismatches)} arm64e ptrauth discriminator mismatches in IOService::_Dispatch (sample: {mismatches[:5]})')
+          print('ptrauth gate PASS: 0 discriminator mismatches in IOService::_Dispatch')
+          PY
           NATIVE="$OBJ_DIR/mach.development.bcm2837.unstripped.noctf"
           test -f "$NATIVE"
           python3 "$PWD/UniXNU-uke/scripts/check-16k-contract.py" --repo "$PWD/UniXNU-uke" --macho "$NATIVE"
@@ -433,6 +494,35 @@ jobs:
           fi
           ls -lhR artifacts | head -50
 
+      - name: Sign OTA payload with Ed25519 (optional OTA_SIGNING_KEY)
+        if: always()
+        env:
+          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          if [ -n "${OTA_SIGNING_KEY:-}" ] && [ -f artifacts/kernel.macho ] && [ -f UniXNU-uke/scripts/sign-ota.py ]; then
+            python3 -c 'import cryptography' 2>/dev/null || python3 -m pip install --break-system-packages --quiet cryptography
+            python3 UniXNU-uke/scripts/sign-ota.py sign-file \
+              --key-env OTA_SIGNING_KEY \
+              --in artifacts/kernel.macho \
+              --out artifacts/kernel.macho.sig
+            cat artifacts/kernel.macho.sig
+          else
+            echo "OTA_SIGNING_KEY not configured or kernel.macho missing; skipping Ed25519 signature."
+          fi
+
+      - name: Ed25519 sign kernel artifact (if OTA_SIGNING_KEY set)
+        env:
+          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          if [ -n "${OTA_SIGNING_KEY:-}" ] && [ -f artifacts/kernel.macho ]; then
+            python3 -c 'import cryptography' 2>/dev/null || python3 -m pip install --quiet cryptography
+            python3 UniXNU-uke/scripts/sign-ota.py sign-file \
+              --key-env OTA_SIGNING_KEY \
+              --in artifacts/kernel.macho \
+              --out artifacts/kernel.macho.sig
+            cat artifacts/kernel.macho.sig
+          fi
+
       - name: Upload Linux-built kernel artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -443,6 +533,7 @@ jobs:
           retention-days: 14
 
   apple-auth-store:
+    if: ${{ inputs.include_apple_auth_store == true }}
     uses: ./.github/workflows/build-apple-auth-store.yml
     with:
       pagesize: '16384'

@@ -501,7 +501,64 @@ extern volatile uint32_t native_hid_class_sizes[5];                     // [4] m
 extern volatile uint64_t native_hid_input_object;
 }
 static volatile uint32_t gTouchIrqEvents;
+static volatile uint32_t gTouchWakeCheck;
+static volatile uint32_t gTouchRecoveries;
 static volatile uint32_t *gTouchPin;
+
+extern "C" void uke_touch_sleep_resume(void) {
+    __atomic_store_n(&gTouchWakeCheck, 1u, __ATOMIC_RELEASE);
+    __atomic_fetch_add(&gTouchIrqEvents, 1, __ATOMIC_RELEASE);
+    thread_wakeup((event_t)&gTouchIrqEvents);
+}
+
+static bool touchScanLive(struct nvt_chip &chip) {
+    struct nvt_fw_info winfo = {};
+    if (nvt_get_fw_info(&chip, &winfo) != 0 || !winfo.fw_ver) return false;
+    bool haveFirst = false;
+    unsigned firstCounter = 0;
+    for (unsigned i = 0; i < 4; ++i) {
+        if (i) IOSleep(25);
+        uint8_t pk[NVT_THP_PEEK_LEN];
+        if (nvt_peek_frame_header(&chip, pk) != 0 || !nvt_peek_valid(pk)) continue;
+        const unsigned c = nvt_peek_counter(pk);
+        if (!haveFirst) {
+            firstCounter = c;
+            haveFirst = true;
+        } else if (c != firstCounter) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static int touchReloadFirmware(Session &s, const struct nvt_fw &fw) {
+    struct nvt_fw_info info = {};
+    int r = NVT_ERR_FW;
+    for (unsigned attempt = 1; attempt <= 2; ++attempt) {
+        s.chip.reset_retries = 60;
+        r = nvt_download_firmware(&s.chip, &fw);
+        if (r) {
+            IOSleep(50);
+            continue;
+        }
+        r = nvt_start_scanning(&s.chip, &info);
+        if (!r || r == NVT_ERR_FW || r == NVT_ERR_TIMEOUT) {
+            s.vals[18] = info.fw_ver;
+            s.vals[19] = info.pid;
+            s.vals[20] = info.x_num;
+            s.vals[21] = info.y_num;
+            r = 0;
+            break;
+        }
+        IOSleep(50);
+    }
+    if (s.core) nvt_touch_reset(s.core);
+    if (gTouchPin) {
+        gTouchPin[0xc / 4] = 0;
+        __asm__ volatile("dsb sy" ::: "memory");
+    }
+    return r;
+}
 static void touchIrq(void *) {
     if (!(gTouchPin[0xc / 4] & 1)) {native_touch_irq_stats[2] = native_touch_irq_stats[2] + 1; return;}
     gTouchPin[0xc / 4] = 0;
@@ -675,9 +732,13 @@ static void touchThread(void *, wait_result_t) {
         }
         const bool irqArmed = !pollOnly && armTouchIrq(*s);
         uint32_t seen = gTouchIrqEvents;
-        uint64_t dozeAfter, lastContact = mach_absolute_time(), lastWake = lastContact;
+        uint64_t dozeAfter, stallAfter, recoveryCooldown;
+        uint64_t lastContact = mach_absolute_time(), lastWake = lastContact, lastFresh = lastContact, lastRecovery = 0;
         nanoseconds_to_absolutetime(3000000000ull, &dozeAfter);
+        nanoseconds_to_absolutetime(15000000000ull, &stallAfter);
+        nanoseconds_to_absolutetime(30000000000ull, &recoveryCooldown);
         bool dozeAsked = false;
+        unsigned consecBusErr = 0, consecBadPeek = 0;
         struct touch_lid_gate lidGate = TOUCH_LID_GATE_INIT;
         for (;;) {
             if (irqArmed) {
@@ -685,6 +746,21 @@ static void touchThread(void *, wait_result_t) {
                 if (gTouchIrqEvents != seen) clear_wait(current_thread(), THREAD_AWAKENED);
                 else thread_block(THREAD_CONTINUE_NULL);
                 seen = gTouchIrqEvents;
+            }
+            if (__atomic_exchange_n(&gTouchWakeCheck, 0u, __ATOMIC_ACQ_REL)) {
+                IOSleep(30);
+                if (!touchScanLive(s->chip)) {
+                    const uint32_t recNum = __atomic_add_fetch(&gTouchRecoveries, 1u, __ATOMIC_RELAXED);
+                    const int recRc = touchReloadFirmware(*s, fw);
+                    IOLog("UKE TCH: wake recovery #%u rc=%d v%02x bad=%u\n",
+                          recNum, recRc, s->vals[18], s->bad);
+                    lastCounter = 0xffffffffu;
+                    dozeAsked = false;
+                    consecBusErr = 0;
+                    consecBadPeek = 0;
+                    lastRecovery = mach_absolute_time();
+                    lastContact = lastFresh = lastWake = lastRecovery;
+                }
             }
             native_touch_cost[0] = native_touch_cost[0] + 1;
             for (;;) {   // every frame that is ready now
@@ -695,24 +771,27 @@ static void touchThread(void *, wait_result_t) {
                 uint8_t pk[NVT_THP_PEEK_LEN];
                 native_touch_loop_step = 2;
                 const uint64_t peekAt = mach_absolute_time();
-                if (nvt_peek_frame_header(&s->chip, pk)) {fail(11, NVT_ERR_BUS); break;}
+                if (nvt_peek_frame_header(&s->chip, pk)) {++consecBusErr; fail(11, NVT_ERR_BUS); break;}
+                consecBusErr = 0;
                 touchCostAdd(6, peekAt);
                 native_touch_cost[1] = native_touch_cost[1] + 1;
                 native_touch_loop_step = 3;
                 ++s->peeks;
                 for (unsigned q = 0; q < 24; ++q) s->thp[q] = pk[q];
                 if ((++rowTick & 255) == 0) rows(*s);
-                if (!nvt_peek_valid(pk)) {++s->bad; native_touch_cost[3] = native_touch_cost[3] + 1; break;}
+                if (!nvt_peek_valid(pk)) {++s->bad; ++consecBadPeek; native_touch_cost[3] = native_touch_cost[3] + 1; break;}
+                consecBadPeek = 0;
                 const unsigned counter = nvt_peek_counter(pk), type = nvt_peek_type(pk);
                 if (counter == lastCounter) {native_touch_cost[2] = native_touch_cost[2] + 1; break;}
                 lastCounter = counter;
+                lastFresh = mach_absolute_time();
                 ++s->fresh;
                 s->lastType = type;
                 native_touch_doze[3] = type;
                 if (type != 2 && type != 4) continue;
                 native_touch_loop_step = 4;
                 const uint64_t readAt = mach_absolute_time();
-                if (nvt_read_frame(&s->chip, s->frame)) {fail(11, NVT_ERR_BUS); break;}
+                if (nvt_read_frame(&s->chip, s->frame)) {++consecBusErr; fail(11, NVT_ERR_BUS); break;}
                 touchCostAdd(7, readAt);
                 native_touch_cost[4] = native_touch_cost[4] + 1;
                 native_touch_loop_step = 5;
@@ -755,6 +834,25 @@ static void touchThread(void *, wait_result_t) {
                 if (irqArmed && gTouchIrqEvents == seen) break;   // no further pulse: the frame just read was the only one
             }
             const uint64_t now = mach_absolute_time();
+            // NT36532 ESD / firmware-loss watchdog: even in doze mode the controller emits ~0.65 Hz
+            // frames, so 15 s with zero fresh frames (or repeated bus/header faults) indicates a reset
+            // or wedged SRAM firmware that needs an in-place firmware reload.
+            const bool lidClosedNow = uke_keyboard_lid_closed && uke_keyboard_lid_closed();
+            if (!lidClosedNow &&
+                (lastRecovery == 0 || now - lastRecovery >= recoveryCooldown) &&
+                (consecBusErr >= 10 || consecBadPeek >= 50 || now - lastFresh >= stallAfter)) {
+                const uint32_t recNum = __atomic_add_fetch(&gTouchRecoveries, 1u, __ATOMIC_RELAXED);
+                const char *reason = consecBusErr >= 10 ? "bus" : (consecBadPeek >= 50 ? "bad" : "stall");
+                const int recRc = touchReloadFirmware(*s, fw);
+                IOLog("UKE TCH: watchdog recovery #%u reason=%s rc=%d v%02x bad=%u busErr=%u\n",
+                      recNum, reason, recRc, s->vals[18], s->bad, consecBusErr);
+                lastCounter = 0xffffffffu;
+                dozeAsked = false;
+                consecBusErr = 0;
+                consecBadPeek = 0;
+                lastRecovery = mach_absolute_time();
+                lastContact = lastFresh = lastWake = lastRecovery;
+            }
             // A wake after a quiet interval starts a fresh doze window, even if its frame has no contact yet.
             if (now - lastWake >= dozeAfter) {lastContact = now; dozeAsked = false;}
             lastWake = now;
@@ -768,12 +866,13 @@ static void touchThread(void *, wait_result_t) {
             }
             if (!irqArmed) IOSleep(pollOnly ? 2 : 10);   // fallback / diagnosis only
             if ((++hbTick & 127) == 0) {   // heartbeat ~1.3 s in poll mode: driver, report and edge counters with the finger set
-                char hb[144];
-                snprintf(hb, sizeof hb, "f%u ok%u c%u hid%u %d,%d drv%u rpt%u r%d edge%u %u/%u irq%u",
+                char hb[160];
+                snprintf(hb, sizeof hb, "f%u ok%u c%u hid%u %d,%d drv%u rpt%u r%d edge%u %u/%u irq%u bad%u rec%u",
                     native_touch_frames, native_touch_valid, native_touch_contacts, native_touch_hid_reports,
                     native_touch_last_x, native_touch_last_y, native_hid_input_results[3], native_hid_input_events[6],
                     (int)native_hid_input_results[6], native_touch_edge_stats[0], native_touch_edge_stats[1],
-                    native_touch_edge_stats[2], native_touch_irq_stats[1]);
+                    native_touch_edge_stats[2], native_touch_irq_stats[1], s->bad,
+                    __atomic_load_n(&gTouchRecoveries, __ATOMIC_RELAXED));
                 native_progress_touch_line(hb);
                 uint64_t nowNs;
                 absolutetime_to_nanoseconds(mach_absolute_time(), &nowNs);

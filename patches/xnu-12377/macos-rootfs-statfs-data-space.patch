@@ -1,0 +1,73 @@
+From: TongHuaQWQ <tonghua@unixnu.local>
+Subject: [PATCH] vfs: mirror /System/Volumes/Data block counts onto rootfs (/)
+
+On UniXNU macOS, the sealed root volume (/) is a ~2.9 GB System Cryptex DMG
+in a separate APFS container from /System/Volumes/Data (~200 GB). Mirroring
+/System/Volumes/Data's block counts onto "/" in vfs_getattr() fixes
+ASDErrorDomain Code=706 ('Not enough space') when installing large App Store
+apps such as Xcode.
+
+diff --git a/bsd/vfs/kpi_vfs.c b/bsd/vfs/kpi_vfs.c
+index b4a5832..d7b2648 100644
+--- a/bsd/vfs/kpi_vfs.c
++++ b/bsd/vfs/kpi_vfs.c
+@@ -765,6 +779,59 @@ vfs_getattr(mount_t mp, struct vfs_attr *vfa, vfs_context_t ctx)
+ 		}
+ 	}
+ 
++	/*
++	 * UniXNU macOS: root (/) is a small read-only System Cryptex DMG (~2.9 GB)
++	 * in a separate APFS container from /System/Volumes/Data (~200 GB).
++	 * On real Macs both share one APFS container, so apps like appstoreagent
++	 * (Xcode install), installer, and Finder check free space on "/".
++	 * Mirror /System/Volumes/Data's block counts onto "/" when mounted.
++	 */
++	if ((((mp->mnt_flag & MNT_ROOTFS) != 0) ||
++	     (mp->mnt_vfsstat.f_mntonname[0] == '/' && mp->mnt_vfsstat.f_mntonname[1] == '\0')) &&
++	    (vfa->f_active & (VFSATTR_f_blocks | VFSATTR_f_bfree | VFSATTR_f_bavail | VFSATTR_f_bused)) != 0) {
++		uint32_t root_bsize = VFSATTR_IS_SUPPORTED(vfa, f_bsize) ? vfa->f_bsize : mp->mnt_vfsstat.f_bsize;
++		uint32_t data_bsize = 0;
++		uint64_t data_blocks = 0, data_bfree = 0, data_bavail = 0, data_bused = 0;
++		mount_t dmp = NULL;
++
++		mount_list_lock();
++		TAILQ_FOREACH(dmp, &mountlist, mnt_list) {
++			if (dmp != mp &&
++			    strcmp(dmp->mnt_vfsstat.f_mntonname, "/System/Volumes/Data") == 0 &&
++			    dmp->mnt_vfsstat.f_bsize > 0 &&
++			    dmp->mnt_vfsstat.f_blocks > 0) {
++				data_bsize = dmp->mnt_vfsstat.f_bsize;
++				data_blocks = dmp->mnt_vfsstat.f_blocks;
++				data_bfree = dmp->mnt_vfsstat.f_bfree;
++				data_bavail = dmp->mnt_vfsstat.f_bavail;
++				data_bused = dmp->mnt_vfsstat.f_bused;
++				break;
++			}
++		}
++		mount_list_unlock();
++
++		if (data_bsize > 0 && root_bsize > 0) {
++			if (data_bsize != root_bsize) {
++				data_blocks = (data_blocks * data_bsize) / root_bsize;
++				data_bfree = (data_bfree * data_bsize) / root_bsize;
++				data_bavail = (data_bavail * data_bsize) / root_bsize;
++				data_bused = (data_bused * data_bsize) / root_bsize;
++			}
++			if (VFSATTR_IS_SUPPORTED(vfa, f_blocks) && data_blocks > vfa->f_blocks) {
++				vfa->f_blocks = data_blocks;
++			}
++			if (VFSATTR_IS_SUPPORTED(vfa, f_bfree) && data_bfree > vfa->f_bfree) {
++				vfa->f_bfree = data_bfree;
++			}
++			if (VFSATTR_IS_SUPPORTED(vfa, f_bavail) && data_bavail > vfa->f_bavail) {
++				vfa->f_bavail = data_bavail;
++			}
++			if (VFSATTR_IS_SUPPORTED(vfa, f_bused) && data_blocks > vfa->f_bused) {
++				vfa->f_bused = data_bused;
++			}
++		}
++	}
++
+ 	return 0;
+ }
+ 

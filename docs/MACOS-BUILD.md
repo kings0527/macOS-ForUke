@@ -1,4 +1,11 @@
-# Building the uke kernel on macOS
+# Building the uke kernel on macOS (LEGACY 4 KiB ARCHIVE)
+
+> [!WARNING]
+> **已废弃的早期 4 KiB 首控制台历史文档（DEPRECATED）**：
+> 请**不要**再按本文档构建旧的 4 KiB `uke_defconfig`！请改为阅读最新的原生 16 KiB 构建指南：
+> - 🌟 **主推（无需本地 Mac，纯 Linux 云端 8 分钟出包）**：[`docs/BUILD-GITHUB-ACTIONS.md`](BUILD-GITHUB-ACTIONS.md)
+> - **macOS (Xcode) 本地构建（16 KiB `uke-macos_defconfig`）**：[`docs/BUILD-MACOS-LOCAL.md`](BUILD-MACOS-LOCAL.md)
+> - **Windows WSL2 本地构建**：[`docs/BUILD-WSL.md`](BUILD-WSL.md)
 
 The Linux host builds the UEFI firmware and boot image. The kernel, prelink and
 userdata steps need macOS with Xcode and `compression_tool`/`hdiutil`.

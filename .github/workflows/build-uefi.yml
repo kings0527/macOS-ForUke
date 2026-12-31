@@ -1,0 +1,209 @@
+name: build-uke-uefi
+
+# Standalone Ubuntu CI workflow to build the unified 16K + 8GB/12GB auto-detect UEFI
+# (Mu-Silicium for Xiaomi Pad 7 / uke) and upload `uke-uefi` (ANDROID! boot.img + .sha256)
+# for direct paired-slot OTA consumption by UniXNU-Updater.
+
+on:
+  workflow_call:
+    inputs:
+      uefi_repo:
+        description: 'UEFI repository (owner/name)'
+        required: false
+        default: 'TongHuaQWQ/uefi-uke'
+        type: string
+      uefi_ref:
+        description: 'UEFI branch or commit'
+        required: false
+        default: 'uke'
+        type: string
+      build_mode:
+        description: 'EDK2 build target (DEBUG or RELEASE)'
+        required: false
+        default: 'DEBUG'
+        type: string
+  workflow_dispatch:
+    inputs:
+      uefi_repo:
+        description: 'UEFI repository (owner/name)'
+        required: false
+        default: 'TongHuaQWQ/uefi-uke'
+      uefi_ref:
+        description: 'UEFI branch or commit'
+        required: false
+        default: 'uke'
+      build_mode:
+        description: 'EDK2 build target'
+        required: false
+        default: 'DEBUG'
+        type: choice
+        options:
+          - DEBUG
+          - RELEASE
+
+permissions:
+  contents: read
+
+jobs:
+  uefi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out device repository (for fallback DTB)
+        uses: actions/checkout@v4
+        with:
+          path: UniXNU-uke
+
+      - name: Check out UniXNU core (for UniXNUPkg & DarwinBootPkg)
+        uses: actions/checkout@v4
+        with:
+          repository: TongHuaQWQ/UniXNU
+          ref: macos
+          path: UniXNU
+
+      - name: Init DarwinBoot submodule (DarwinBootPkg)
+        working-directory: UniXNU
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth 1 drivers/DarwinBoot
+          cp -R drivers/DarwinBoot/DarwinBootPkg package/DarwinBootPkg
+          ls -la package/DarwinBootPkg/Driver/DarwinBoot.inf
+
+      - name: Check out uefi-uke with submodules
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.uefi_repo || 'TongHuaQWQ/uefi-uke' }}
+          ref: ${{ inputs.uefi_ref || 'uke' }}
+          submodules: recursive
+          path: uefi-uke
+
+      - name: Restore cached uke UEFI DXE binaries
+        id: uefi-bins-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: uefi-uke/Binaries/uke
+          key: uke-uefi-binaries-v1-cn
+
+      - name: Extract uke UEFI DXE binaries from Xiaomi CDN Recovery ROM (on cache miss)
+        if: steps.uefi-bins-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          python3 UniXNU-uke/scripts/extract-uefi-binaries.py --rom cn --out uefi-uke/Binaries/uke
+
+      - name: Save uke UEFI DXE binaries cache
+        if: steps.uefi-bins-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: uefi-uke/Binaries/uke
+          key: uke-uefi-binaries-v1-cn
+
+      - name: Install host build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            build-essential clang lld llvm nasm uuid-dev \
+            gcc-aarch64-linux-gnu python3-venv python3-pip \
+            device-tree-compiler android-sdk-libsparse-utils mkbootimg \
+            gettext mono-devel ca-certificates-mono || \
+          sudo apt-get install -y -qq \
+            build-essential clang lld llvm nasm uuid-dev \
+            gcc-aarch64-linux-gnu python3-venv python3-pip \
+            device-tree-compiler gettext mono-devel ca-certificates-mono
+          # Install official nuget.exe wrapper for edk2-pytool stuart_update (Ubuntu 24.04 dropped apt nuget)
+          sudo curl -fsSL https://dist.nuget.org/win-x86-commandline/latest/nuget.exe -o /usr/local/lib/nuget.exe
+          printf '#!/bin/sh\nexec mono /usr/local/lib/nuget.exe "$@"\n' | sudo tee /usr/local/bin/nuget >/dev/null
+          sudo chmod +x /usr/local/bin/nuget
+          nuget help | head -n 3 || true
+          python3 -m venv .venv-edk2
+          .venv-edk2/bin/pip install --quiet --upgrade pip
+          .venv-edk2/bin/pip install --quiet -r uefi-uke/pip-requirements.txt
+          echo "$PWD/.venv-edk2/bin" >> "$GITHUB_PATH"
+
+      - name: Build uke UEFI (BootShim + SILICIUM_UEFI.fd)
+        working-directory: uefi-uke
+        env:
+          CLANGPDB_AARCH64_PREFIX: aarch64-linux-gnu-
+          UNIXNU_PACKAGE_DIR: ${{ github.workspace }}/UniXNU/package
+          DARWINBOOT_PACKAGE_DIR: ${{ github.workspace }}/UniXNU/drivers/DarwinBoot
+          BUILD_MODE: ${{ inputs.build_mode || 'DEBUG' }}
+        run: |
+          set -euo pipefail
+          ../.venv-edk2/bin/python3 ./build_uefi.py -d uke -r "$BUILD_MODE"
+          ls -lh BootShim/BootShim.bin "Build/ukePkg/${BUILD_MODE}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+
+      - name: Pack ANDROID! v4 UEFI boot image + SHA-256
+        env:
+          BUILD_MODE: ${{ inputs.build_mode || 'DEBUG' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out-uefi
+          python3 - "$BUILD_MODE" <<'PY'
+          import gzip, hashlib, pathlib, shutil, struct, subprocess, sys
+
+          mode = sys.argv[1]
+          uefi = pathlib.Path('uefi-uke')
+          bs = (uefi / 'BootShim/BootShim.bin').read_bytes()
+          fd = (uefi / f'Build/ukePkg/{mode}_CLANGPDB/FV/SILICIUM_UEFI.fd').read_bytes()
+          payload = gzip.compress(bs + fd, compresslevel=9)
+
+          # Append uke DTB from uefi-uke/Resources/DTBs/uke.dtb
+          dtb = b''
+          for cand in [
+              uefi / 'Resources/DTBs/uke.dtb',
+              uefi / 'Platforms/Xiaomi/ukePkg/DeviceTree/uke.dtb',
+          ]:
+              if cand.is_file():
+                  dtb = cand.read_bytes()
+                  print(f'Appending DTB: {cand} ({len(dtb)} B)')
+                  break
+          assert dtb, 'uke.dtb not found in uefi-uke/Resources/DTBs/uke.dtb'
+
+          # Pack spec-compliant Android boot v4 image (byte-for-byte identical header to mkbootimg v4)
+          kbytes = payload + dtb
+          boot_img = pathlib.Path('out-uefi/boot-uke-unified.img')
+          hdr = bytearray(4096)
+          hdr[0:8] = b'ANDROID!'
+          struct.pack_into('<IIII', hdr, 8, len(kbytes), 0, 0x1E0001AC, 1584)
+          struct.pack_into('<I', hdr, 40, 4)  # header_version = 4
+          pad = (4096 - (len(kbytes) % 4096)) % 4096
+          boot_img.write_bytes(bytes(hdr) + kbytes + bytes(pad))
+
+          raw = boot_img.read_bytes()
+          assert raw[:8] == b'ANDROID!', 'Packed UEFI image missing ANDROID! magic'
+          sha = hashlib.sha256(raw).hexdigest()
+          (pathlib.Path('out-uefi/boot-uke-unified.img.sha256')).write_text(
+              f'{sha}  boot-uke-unified.img\n', encoding='utf-8'
+          )
+          print(f'[OK] Packed {boot_img} ({len(raw):,} B) sha256={sha}')
+          PY
+          ls -lh out-uefi/
+
+      - name: Ed25519 sign UEFI artifact (if OTA_SIGNING_KEY set)
+        env:
+          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          if [ -n "${OTA_SIGNING_KEY:-}" ] && [ -f out-uefi/boot-uke-unified.img ]; then
+            python3 -c 'import cryptography' 2>/dev/null || python3 -m pip install --quiet cryptography
+            python3 scripts/sign-ota.py sign-file \
+              --key-env OTA_SIGNING_KEY \
+              --in out-uefi/boot-uke-unified.img \
+              --out out-uefi/boot-uke-unified.img.sig
+            cat out-uefi/boot-uke-unified.img.sig
+          fi
+
+      - name: Upload UEFI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uke-uefi
+          path: |
+            out-uefi/boot-uke-unified.img
+            out-uefi/boot-uke-unified.img.sha256
+            out-uefi/boot-uke-unified.img.sig
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Clean up extracted UEFI binaries
+        if: always()
+        run: rm -rf uefi-uke/Binaries/uke

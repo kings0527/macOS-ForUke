@@ -1104,11 +1104,7 @@ owned_memory_outside_reserved = [
   "0xd0000000:0x00010000",   # UkeAudioProbe fixed ADSP DMA buffer
   "0xe5400000:0x01040000",   # Display Reserved (splash_region) tail
 ]
-# r16-uke's DarwinBoot fills this with the within-window reserved ranges it finds in the live
-# UEFI map (high-bank holes, boot stamps, PRAM hole); 64 slots match upstream's 8G+12G
-# contract. The old main-branch loader ignored the property (run 52480758051 booted it and died
-# before its console), so the workflow now checks out r16-uke @ 510e17d explicitly.
-owned_memory_excluded_ranges = 64
+owned_memory_excluded_ranges = 64     # DarwinBoot fills this with the within-window reserved ranges (high-bank holes, pram window, boot stamps; 64 slots match UniXNU-sheng for 8G+12G).
 loader_inputs = true                  # DarwinBoot fills darwinboot-loader-inputs so outside-bs=1 safely excludes the payload disk.
                                       # Enabled after the uke_mark panic fix: the merged DarwinBoot only reserves the window head and
                                       # relies on this table; without it XNU can allocate over the pram/mark/payload windows and freeze
