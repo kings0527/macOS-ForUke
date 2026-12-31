@@ -7,7 +7,7 @@ UID_NUM=$(id -u)
 LABELS="com.apple.mediaanalysisd com.apple.photoanalysisd com.apple.photolibraryd com.apple.cloudphotod com.apple.assistantd com.apple.assistant_service com.apple.assistant_cdmd com.apple.siriactionsd com.apple.siriappintentsd com.apple.siriknowledged com.apple.siriinferenced com.apple.SiriTTSTrainingAgent com.apple.suggestd com.apple.spotlightknowledged com.apple.spotlightknowledged.importer com.apple.spotlightknowledged.updater com.apple.WorkflowKit.ShortcutsViewService com.apple.campo com.apple.wallpaper.agent"
 for l in $LABELS; do launchctl disable "gui/$UID_NUM/$l" 2>/dev/null; done
 killall WallpaperAerialsExtension 2>/dev/null
-for p in BackgroundShortcutRunner spotlightknowledged.updater siriactionsd assistantd assistant_cdmd suggestd mediaanalysisd photoanalysisd photolibraryd cloudphotod; do killall "$p" 2>/dev/null; done
+for p in BackgroundShortcutRunner spotlightknowledged.updater corepersonalizationd wifivelocityd corespotlightd siriactionsd assistantd assistant_cdmd suggestd mediaanalysisd photoanalysisd photolibraryd cloudphotod; do killall "$p" 2>/dev/null; done
 killall "Siri AI" 2>/dev/null
 EOF
 chmod 755 /tmp/uke-heatguard.sh
