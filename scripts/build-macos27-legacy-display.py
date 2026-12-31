@@ -1012,6 +1012,41 @@ if (sep_dir / 'MinimalAppleSEP.cpp').is_file() and (sep_dir / 'MinimalAppleSEPPr
         extra_objects.append(SEP_OUT / 'MinimalAppleSEPUkeBridge.o')
     print('MinimalAppleSEP: compiled MinimalAppleSEPProbe + Registry + late MinimalAppleSEP + UkeBridge')
 
+# SM7675 camera Stage 1: WOA OV13B10 hardware layer + Darwin MMIO/DMA/sysctl glue.
+cam_dir = KITS / 'UkeCamera'
+if (cam_dir / 'uke_camera_hw.c').is_file() and (cam_dir / 'UkeCameraProbe.cpp').is_file():
+    CAM_OUT = OUT / 'camera'
+    CAM_OUT.mkdir(exist_ok=True)
+    cam_flags = ('-Oz', '-I', str(cam_dir))
+    cam_c = [cam_dir / 'uke_camera_model.c', cam_dir / 'uke_camera_hw.c']
+    for src in cam_c:
+        obj = CAM_OUT / (src.stem + '.o')
+        compile_c(src, obj, cam_flags)
+        extra_objects.append(obj)
+    compile_cpp(cam_dir / 'UkeCameraProbe.cpp', CAM_OUT / 'UkeCameraProbe.o', cam_flags)
+    extra_objects.append(CAM_OUT / 'UkeCameraProbe.o')
+    if (cam_dir / 'UkeCameraSysctl.c').is_file():
+        bsd_rec = json.loads((ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT/kern_sysctl.o.json').read_text().rstrip().rstrip(','))
+        bsd_cmd = [bsd_rec['arguments'][0], '-xc', str(cam_dir / 'UkeCameraSysctl.c'),
+                   '-o', str(CAM_OUT / 'UkeCameraSysctl.o'), '-I', str(cam_dir)]
+        skip = False
+        for a in bsd_rec['arguments'][1:]:
+            if skip:
+                skip = False
+                continue
+            if a in ('-o', '-MF', '-MT', '-MQ', '-c') and a != '-c':
+                skip = True
+                continue
+            if a == '-c':
+                bsd_cmd.append(a)
+                continue
+            if a.endswith('.c') or a.endswith('.o') or a in ('-MD', '-MMD', '-MP') or a.startswith('-Werror'):
+                continue
+            bsd_cmd.append(a)
+        run(bsd_cmd, cwd=bsd_rec['directory'])
+        extra_objects.append(CAM_OUT / 'UkeCameraSysctl.o')
+    print('Camera(OV13B10 Stage 1): compiled WOA hw/model + Darwin MMIO/DMA probe + sysctl')
+
 # SM7675 Iris 3.0 VPU (QcomIris + Sm7675VideoCc + Sm8550AppsSmmu + UkeVideoProbe + VideoToolboxProbe + VtParavirt).
 iris_dir = ROOT / 'drivers/QcomIris'
 if not (iris_dir / 'src/IrisCore.c').is_file():
@@ -1134,6 +1169,16 @@ sources = [
     KITS / 'ShengEthernet.cpp',
     eth_abi_path,
 ]
+if (cam_dir / 'UkeCameraProbe.cpp').is_file():
+    sources += [
+        cam_dir / 'UkeCameraProbe.cpp',
+        cam_dir / 'UkeCameraSysctl.c',
+        cam_dir / 'uke_camera_hw.c',
+        cam_dir / 'uke_camera_hw.h',
+        cam_dir / 'uke_camera_model.c',
+        cam_dir / 'uke_camera_model.h',
+        cam_dir / 'uke_camera_stage1_tables.h',
+    ]
 if adreno_enabled:
     sources += [KITS / 'GpuPowerProbe.cpp', KITS / 'GpuPowerBoard.h']
 
