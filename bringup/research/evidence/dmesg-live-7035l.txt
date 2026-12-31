@@ -1,0 +1,1522 @@
+rker_shared status 0x9 reason 2:9 flags 0
+[ 1041.748115]: UKE GPU1: H974 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1042.444142]: uke-heartbeat 504
+[ 1043.496355]: exit: pid 1592 mdworker_shared status 0x9 reason 2:9 flags 0
+[ 1043.750249]: UKE GPU1: H976 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1044.445229]: uke-heartbeat 505
+[ 1045.752084]: UKE GPU1: H978 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1046.029595]: exec: pid 1616 xpcproxy
+[ 1046.030564]: xpcproxy[1616] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1046.043177]: exec: pid 1616 seputil
+[ 1046.043509]: exit: pid 1616 xpcproxy status 0
+[ 1046.044305]: seputil[1616] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc52ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1046.068457]: exit: pid 1616 seputil status 0
+[ 1046.446301]: uke-heartbeat 506
+[ 1047.753158]: UKE GPU1: H980 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1048.447389]: uke-heartbeat 507
+[ 1049.754879]: UKE GPU1: H982 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1050.249076]: UKE TCH: hb f13544 ok13544 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1050.448451]: uke-heartbeat 508
+[ 1051.756317]: UKE GPU1: H984 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1052.449503]: uke-heartbeat 509
+[ 1053.758312]: UKE GPU1: H986 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1054.450611]: uke-heartbeat 510
+[ 1055.760340]: UKE GPU1: H988 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1055.834810]: UKE WIFI STATS: stage=14 scans=35 frames=26365 beacons=0 bss=29 err=0 primary=present
+[ 1055.834846]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1055832 stuck=2ms
+[ 1055.834860]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1055.834891]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1055.834995]: UKE WIFI DIAG: open error 2
+[ 1056.079812]: exec: pid 1617 xpcproxy
+[ 1056.080803]: xpcproxy[1617] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1056.095230]: exec: pid 1617 seputil
+[ 1056.095543]: exit: pid 1617 xpcproxy status 0
+[ 1056.096397]: seputil[1617] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1056.122891]: exit: pid 1617 seputil status 0
+[ 1056.451716]: uke-heartbeat 511
+[ 1057.762408]: UKE GPU1: H990 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1058.359402]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1058.359419]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1058.452850]: uke-heartbeat 512
+[ 1059.763500]: UKE GPU1: H992 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1060.453904]: uke-heartbeat 513
+[ 1061.423014]: UKE TCH: hb f13552 ok13552 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1061.765102]: UKE GPU1: H994 R1 I0 F0 r1b6b/1b6b f1a75 g1 s400 G0 q1219
+[ 1062.454807]: uke-heartbeat 514
+[ 1062.882626]: exec: pid 1618 xpcproxy
+[ 1062.883313]: xpcproxy[1618] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1062.905727]: exec: pid 1618 ProtectedCloudKe
+[ 1062.905957]: exit: pid 1618 xpcproxy status 0
+[ 1062.906492]: ProtectedCloudKe[1618] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc52ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1063.004181]: Sandbox apply: ProtectedCloudKeySyncing[1618] <bytes>udp connect: [192.168.0.76:59306<->17.248.216.64:443] interface:  (skipped: 0)
+so_gencnt: 7167 so_state: 0x0102 process: cloudd:439 bytes in/out: 0/0 pkts in/out: 0/0 error: 0 so_error: 0 svc/tc: 0 flow: 0x8ce47ad3sandboxd rejected approval request from ProtectedCloudKeySyncing for kTCCServiceSystemPolicyAllFiles (/private/var/folders/lp/lnfr_sbd5dj65__csrv28fdh0000gn/T/com.apple.ProtectedCloudKeySyncing/TemporaryItems): deniedSystem Policy: ProtectedCloudKeySyncing(1618) deny(1) file-read-data /private/var/folders/lp/lnfr_sbd5dj65__csrv28fdh0000gn/T/com.apple.ProtectedCloudKeySyncing/TemporaryItemsUKE GPU1: H996 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q1219
+[ 1063.767338]: UKE GPU2: S SystemP0 x28516 c28475 f0 l4/0 g30 u159      
+[ 1063.830108]: exit: pid 1505 mdworker_shared status 0x9 reason 2:9 flags 0
+[ 1064.455856]: uke-heartbeat 515
+[ 1065.421446]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:19876] interface: en0 (skipped: 0)
+so_gencnt: 7184 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c8a78fa
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:19876] interface: en0 (skipped: 0)
+so_gencnt: 7184 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c8a78fa
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:19876] interface: en0 (skipped: 0)
+so_gencnt: 7184 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 4.0 ms rttvar: 2.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8c8a78faexec: pid 1619 xpcproxy
+[ 1065.428285]: xpcproxy[1619] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.438785]: exec: pid 1619 sshd-keygen-wrap
+[ 1065.438980]: exit: pid 1619 xpcproxy status 0
+[ 1065.440564]: sshd-keygen-wrap[1619] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.482971]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1619 sshd
+[ 1065.483509]: exit: pid 1619 sshd-keygen-wrap status 0
+[ 1065.484431]: sshd[1619] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.537726]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1619 sshd-session
+[ 1065.538223]: exit: pid 1619 sshd status 0
+[ 1065.538629]: sshd-session[1619] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.543774]: exit: pid 1620 sshd status 0
+[ 1065.577349]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1621 sshd-auth
+[ 1065.578104]: exit: pid 1621 sshd-session status 0
+[ 1065.578912]: sshd-auth[1621] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.613504]: Sandbox apply: sshd-auth[1621] com.openssh.sshdUKE GPU1: H998 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q1219
+[ 1065.768654]: UKE GPU2: S SystemP0 x28518 c28477 f0 l4/0 g30 u159      
+[ 1065.838918]: exit: pid 1621 sshd-auth status 0
+[ 1065.947640]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1623 zsh
+[ 1065.948350]: exit: pid 1623 sshd-session status 0
+[ 1065.949126]: zsh[1623] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d94b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.973831]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1623 sh
+[ 1065.974517]: exit: pid 1623 zsh status 0
+[ 1065.975378]: sh[1623] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1065.988192]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1623 bash
+[ 1065.988789]: exit: pid 1623 sh status 0
+[ 1066.007864]: exec: pid 1624 log
+[ 1066.008141]: exit: pid 1624 bash status 0
+[ 1066.009098]: exec: pid 1625 tail
+[ 1066.009351]: exit: pid 1625 bash status 0
+[ 1066.131639]: exec: pid 1626 xpcproxy
+[ 1066.142000]: exec: pid 1626 seputil
+[ 1066.142355]: exit: pid 1626 xpcproxy status 0
+[ 1066.160942]: exit: pid 1626 seputil status 0
+[ 1066.456066]: uke-heartbeat 516
+[ 1067.769722]: UKE GPU1: H1000 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1068.347991]: Sandbox: contextstored(136) deny(1) mach-lookup com.apple.tccd.systemuke-heartbeat 517
+[ 1069.770374]: UKE GPU1: H1002 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1070.457602]: uke-heartbeat 518
+[ 1071.461501]: UKE TCH: hb f13558 ok13558 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1071.773001]: UKE GPU1: H1004 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1072.458610]: uke-heartbeat 519
+[ 1073.774813]: UKE GPU1: H1006 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1074.460663]: uke-heartbeat 520
+[ 1075.775468]: UKE GPU1: H1008 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1075.836074]: UKE WIFI STATS: stage=14 scans=35 frames=26400 beacons=0 bss=29 err=0 primary=present
+[ 1075.836103]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1075827 stuck=9ms
+[ 1075.836110]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1075.836124]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1075.836178]: UKE WIFI DIAG: open error 2
+[ 1076.172944]: exec: pid 1627 xpcproxy
+[ 1076.173744]: xpcproxy[1627] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1076.221657]: exec: pid 1627 seputil
+[ 1076.222006]: exit: pid 1627 xpcproxy status 0
+[ 1076.222358]: seputil[1627] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4de0b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1076.284645]: exit: pid 1627 seputil status 0
+[ 1076.462722]: uke-heartbeat 521
+[ 1077.778015]: UKE GPU1: H1010 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1078.464791]: uke-heartbeat 522
+[ 1078.484978]: tx_flush:1344: disk2 xid 13462 tx stats: # 1700 owait 31 468us finish 1710 bar2 1700 f 104 enter 69 fq 111 755 569us close 0us prep 388us flush 1577us
+[ 1079.780339]: UKE GPU1: H1012 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1080.466845]: uke-heartbeat 523
+[ 1081.782952]: UKE GPU1: H1014 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1082.061624]: UKE TCH: hb f13565 ok13565 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1082.468903]: uke-heartbeat 524
+[ 1083.785282]: UKE GPU1: H1016 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1083.785611]: UKE GPU2: S SystemP0 x28520 c28479 f0 l4/0 g30 u159      
+[ 1084.470965]: uke-heartbeat 525
+[ 1085.787681]: UKE GPU1: H1018 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1086.290729]: exec: pid 1628 xpcproxy
+[ 1086.291697]: xpcproxy[1628] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1086.338412]: exec: pid 1628 seputil
+[ 1086.338753]: exit: pid 1628 xpcproxy status 0
+[ 1086.339114]: seputil[1628] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4de0b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1086.395974]: exit: pid 1628 seputil status 0
+[ 1086.471640]: uke-heartbeat 526
+[ 1087.789234]: UKE GPU1: H1020 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1088.472135]: uke-heartbeat 527
+[ 1088.478497]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1088.478512]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1089.791814]: UKE GPU1: H1022 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1089.991471]: 1 duplicate report for Sandbox: contextstored(136) deny(1) mach-lookup com.apple.tccd.systemSandbox: intelligenceflowd(618) deny(1) network-bind local:*:0uke-heartbeat 528
+[ 1091.794330]: UKE GPU1: H1024 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1092.474618]: uke-heartbeat 529
+[ 1092.491053]: tx_flush:1344: disk2 xid 13482 tx stats: # 1720 owait 31 468us finish 1730 bar2 1720 f 105 enter 1 fq 8 10 40us close 0us prep 79us flush 813us
+[ 1092.635871]: UKE TCH: hb f13572 ok13572 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1093.796721]: UKE GPU1: H1026 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1094.476677]: uke-heartbeat 530
+[ 1095.645406]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20114] interface: en0 (skipped: 0)
+so_gencnt: 7204 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9715446d
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20114] interface: en0 (skipped: 0)
+so_gencnt: 7204 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9715446d
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20114] interface: en0 (skipped: 0)
+so_gencnt: 7204 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 33/0 pkts in/out: 1/0 rtt: 5.0 ms rttvar: 2.500 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9715446dexec: pid 1629 xpcproxy
+[ 1095.654079]: xpcproxy[1629] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1095.663687]: exec: pid 1629 sshd-keygen-wrap
+[ 1095.663999]: exit: pid 1629 xpcproxy status 0
+[ 1095.664345]: sshd-keygen-wrap[1629] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4de0b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1095.694790]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1629 sshd
+[ 1095.695674]: exit: pid 1629 sshd-keygen-wrap status 0
+[ 1095.696024]: sshd[1629] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1095.726259]: exit: pid 1630 sshd status 0
+[ 1095.726341]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1629 sshd-session
+[ 1095.726806]: exit: pid 1629 sshd status 0
+[ 1095.727673]: sshd-session[1629] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e06b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1095.767605]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1631 sshd-auth
+[ 1095.768418]: exit: pid 1631 sshd-session status 0
+[ 1095.769280]: sshd-auth[1631] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e65b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1095.794721]: Sandbox apply: sshd-auth[1631] com.openssh.sshdUKE GPU1: H1028 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1095.836348]: UKE WIFI STATS: stage=14 scans=35 frames=26408 beacons=0 bss=29 err=0 primary=present
+[ 1095.836377]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1095828 stuck=8ms
+[ 1095.836384]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1095.836397]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1095.836471]: UKE WIFI DIAG: open error 2
+[ 1095.939046]: exit: pid 1631 sshd-auth status 0
+[ 1096.036421]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1633 zsh
+[ 1096.036772]: exit: pid 1633 sshd-session status 0
+[ 1096.037540]: zsh[1633] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4f82b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1096.062082]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1633 sh
+[ 1096.062728]: exit: pid 1633 zsh status 0
+[ 1096.063487]: sh[1633] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4de0b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1096.074712]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1633 bash
+[ 1096.075509]: exit: pid 1633 sh status 0
+[ 1096.092375]: exec: pid 1634 uptime
+[ 1096.092496]: exit: pid 1634 bash status 0
+[ 1096.121932]: exit: pid 1634 uptime status 0
+[ 1096.128120]: exec: pid 1635 log
+[ 1096.128373]: exit: pid 1635 bash status 0
+[ 1096.130361]: exec: pid 1636 tail
+[ 1096.130657]: exit: pid 1636 bash status 0
+[ 1096.405796]: exec: pid 1637 xpcproxy
+[ 1096.416957]: exec: pid 1637 seputil
+[ 1096.417358]: exit: pid 1637 xpcproxy status 0
+[ 1096.432883]: exit: pid 1637 seputil status 0
+[ 1096.478323]: uke-heartbeat 531
+[ 1097.800826]: UKE GPU1: H1030 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1098.480363]: uke-heartbeat 532
+[ 1099.454295]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20140] interface: en0 (skipped: 0)
+so_gencnt: 7218 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x94cc240d
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20140] interface: en0 (skipped: 0)
+so_gencnt: 7218 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x94cc240d
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20140] interface: en0 (skipped: 0)
+so_gencnt: 7218 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 7.0 ms rttvar: 3.500 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x94cc240dexec: pid 1638 xpcproxy
+[ 1099.471891]: exec: pid 1638 sshd-keygen-wrap
+[ 1099.472223]: exit: pid 1638 xpcproxy status 0
+[ 1099.496869]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1638 sshd
+[ 1099.497684]: exit: pid 1638 sshd-keygen-wrap status 0
+[ 1099.541430]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1638 sshd-session
+[ 1099.542353]: exit: pid 1638 sshd status 0
+[ 1099.545901]: exit: pid 1639 sshd status 0
+[ 1099.579667]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1640 sshd-auth
+[ 1099.580483]: exit: pid 1640 sshd-session status 0
+[ 1099.614860]: Sandbox apply: sshd-auth[1640] com.openssh.sshdexit: pid 1640 sshd-auth status 0
+[ 1099.803434]: UKE GPU1: H1032 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1099.851051]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1642 zsh
+[ 1099.851453]: exit: pid 1642 sshd-session status 0
+[ 1099.872548]: exec: pid 1643 date
+[ 1099.872849]: exit: pid 1643 zsh status 0
+[ 1099.889844]: exit: pid 1643 date status 0
+[ 1099.896658]: exec: pid 1644 uptime
+[ 1099.896927]: exit: pid 1644 zsh status 0
+[ 1099.923688]: exit: pid 1644 uptime status 0
+[ 1099.930533]: exec: pid 1645 sysctl
+[ 1099.930814]: exit: pid 1645 zsh status 0
+[ 1099.938078]: exit: pid 1645 sysctl status 0
+[ 1099.944727]: exec: pid 1646 sysctl
+[ 1099.945015]: exit: pid 1646 zsh status 0
+[ 1099.957241]: exit: pid 1646 sysctl status 0
+[ 1099.960938]: exec: pid 1647 sysctl
+[ 1099.961062]: exit: pid 1647 zsh status 0
+[ 1099.967685]: exit: pid 1647 sysctl status 0
+[ 1099.971447]: exec: pid 1648 sysctl
+[ 1099.971594]: exit: pid 1648 zsh status 0
+[ 1099.975723]: exit: pid 1648 sysctl status 0
+[ 1099.978826]: exec: pid 1649 sleep
+[ 1099.978972]: exit: pid 1649 zsh status 0
+[ 1100.480788]: uke-heartbeat 533
+[ 1101.804735]: UKE GPU1: H1034 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1102.001832]: exit: pid 1649 sleep status 0
+[ 1102.008880]: exec: pid 1650 sysctl
+[ 1102.009146]: exit: pid 1650 zsh status 0
+[ 1102.021065]: exit: pid 1650 sysctl status 0
+[ 1102.026723]: exec: pid 1651 sleep
+[ 1102.027007]: exit: pid 1651 zsh status 0
+[ 1102.481773]: uke-heartbeat 534
+[ 1103.243877]: UKE TCH: hb f13579 ok13579 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1103.807279]: UKE GPU1: H1036 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1104.043682]: exit: pid 1651 sleep status 0
+[ 1104.047059]: exec: pid 1652 sysctl
+[ 1104.047154]: exit: pid 1652 zsh status 0
+[ 1104.059451]: exit: pid 1652 sysctl status 0
+[ 1104.062514]: exec: pid 1653 sleep
+[ 1104.062637]: exit: pid 1653 zsh status 0
+[ 1104.483266]: uke-heartbeat 535
+[ 1105.807894]: UKE GPU1: H1038 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1106.079490]: exit: pid 1653 sleep status 0
+[ 1106.084322]: exec: pid 1654 sysctl
+[ 1106.084455]: exit: pid 1654 zsh status 0
+[ 1106.084844]: sysctl[1654] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc509fb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1106.091033]: exit: pid 1654 sysctl status 0
+[ 1106.097168]: exec: pid 1655 sleep
+[ 1106.097458]: exit: pid 1655 zsh status 0
+[ 1106.098220]: sleep[1655] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc508cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1106.442295]: exec: pid 1656 xpcproxy
+[ 1106.442926]: xpcproxy[1656] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc50b2b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1106.485299]: uke-heartbeat 536
+[ 1106.492890]: exec: pid 1656 seputil
+[ 1106.493231]: exit: pid 1656 xpcproxy status 0
+[ 1106.493622]: seputil[1656] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc50c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1106.551861]: exit: pid 1656 seputil status 0
+[ 1107.810537]: UKE GPU1: H1040 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1108.116117]: exit: pid 1655 sleep status 0
+[ 1108.122834]: exec: pid 1657 sysctl
+[ 1108.123120]: exit: pid 1657 zsh status 0
+[ 1108.123964]: sysctl[1657] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1108.136504]: exit: pid 1657 sysctl status 0
+[ 1108.141803]: exec: pid 1658 sleep
+[ 1108.142041]: exit: pid 1658 zsh status 0
+[ 1108.142792]: sleep[1658] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc501ab. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1108.487341]: uke-heartbeat 537
+[ 1108.775648]: exit: pid 1624 log status 0
+[ 1108.777246]: exit: pid 1625 tail status 0
+[ 1108.783095]: exec: pid 1659 ioreg
+[ 1108.783237]: exit: pid 1659 bash status 0
+[ 1108.783621]: exec: pid 1660 grep
+[ 1108.783653]: ioreg[1659] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4ff4b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1108.783725]: exit: pid 1660 bash status 0
+[ 1109.078925]: exit: pid 1659 ioreg status 0
+[ 1109.081388]: exit: pid 1660 grep status 0
+[ 1109.086626]: exec: pid 1661 sysctl
+[ 1109.086857]: exit: pid 1661 bash status 0
+[ 1109.098576]: exit: pid 1661 sysctl status 0
+[ 1109.104072]: exec: pid 1662 sysctl
+[ 1109.104358]: exit: pid 1662 bash status 0
+[ 1109.105081]: exec: pid 1663 grep
+[ 1109.105358]: exit: pid 1663 bash status 0
+[ 1109.105999]: exec: pid 1664 head
+[ 1109.106215]: exit: pid 1664 bash status 0
+[ 1109.136102]: [bluetooth tty] power=1 error=0 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE speed=3000000
+[ 1109.136210]: [bluetooth] power=1 state=2 error=0 baud=3000000 soc=40140120 rom=102 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE
+[ 1109.202285]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1109.202300]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1109.230050]: sysctl:1662 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1662 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1662 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1662 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1662 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1662 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1662 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1662 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1662 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1662 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1662 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1662 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1662 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:1662 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1109.277818]: sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1109.280533]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1109.280560]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1109.290915]: sysctl:1662 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1662 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1662 sysctl net.restricted_port.test_superuser: 0 -> 0)sysctl:1662 sysctl net.restricted_port.test_superuser: 0 -> 0)exit: pid 1662 sysctl status 0
+[ 1109.334786]: exit: pid 1664 head status 0
+[ 1109.334786]: exit: pid 1663 grep status 0
+[ 1109.339636]: exit: pid 1665 bash status 0x7f00
+[ 1109.340915]: exit: pid 1623 bash status 0x7f00
+[ 1109.345523]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:19876] interface: en0 (skipped: 0)
+so_gencnt: 7184 t_state: ESTABLISHED process: sshd-session:1622 Duration: 43.925 sec Conn_Time: 0.004 sec bytes in/out: 2917/10374 pkts in/out: 15/27 pkt rxmit: 1 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 10.281 ms rttvar: 11.250 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0x8c8a78fatcp_connection_summary [192.168.0.76:22<->192.168.0.46:19876] interface: en0 (skipped: 0)
+so_gencnt: 7184 t_state: ESTABLISHED process: sshd-session:1622 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1109.348643]: exit: pid 1622 sshd-session status 0xff00
+[ 1109.367197]: exit: pid 1619 sshd-session status 0xff00
+[ 1109.812532]: UKE GPU1: H1042 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1110.163905]: exit: pid 1658 sleep status 0
+[ 1110.170246]: exec: pid 1666 sysctl
+[ 1110.170507]: exit: pid 1666 zsh status 0
+[ 1110.182611]: exit: pid 1666 sysctl status 0
+[ 1110.186390]: exec: pid 1667 sleep
+[ 1110.186526]: exit: pid 1667 zsh status 0
+[ 1110.489402]: uke-heartbeat 538
+[ 1111.815357]: UKE GPU1: H1044 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1112.203527]: exit: pid 1667 sleep status 0
+[ 1112.209222]: exec: pid 1668 sysctl
+[ 1112.209491]: exit: pid 1668 zsh status 0
+[ 1112.223913]: exit: pid 1668 sysctl status 0
+[ 1112.229402]: exec: pid 1669 sleep
+[ 1112.229645]: exit: pid 1669 zsh status 0
+[ 1112.491441]: uke-heartbeat 539
+[ 1113.817708]: UKE GPU1: H1046 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1113.859325]: UKE TCH: hb f13586 ok13586 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1114.242435]: exit: pid 1669 sleep status 0
+[ 1114.251829]: exec: pid 1670 sysctl
+[ 1114.252081]: exit: pid 1670 zsh status 0
+[ 1114.266703]: exit: pid 1670 sysctl status 0
+[ 1114.272076]: exec: pid 1671 sleep
+[ 1114.272352]: exit: pid 1671 zsh status 0
+[ 1114.493488]: uke-heartbeat 540
+[ 1115.819693]: UKE GPU1: H1048 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1115.838507]: UKE WIFI STATS: stage=14 scans=35 frames=26455 beacons=0 bss=29 err=0 primary=present
+[ 1115.838523]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1115832 stuck=6ms
+[ 1115.838527]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1115.838533]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1115.838568]: UKE WIFI DIAG: open error 2
+[ 1116.289056]: exit: pid 1671 sleep status 0
+[ 1116.293216]: exec: pid 1672 pmset
+[ 1116.293335]: exit: pid 1672 zsh status 0
+[ 1116.294135]: pmset[1672] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1116.316189]: fileset-wait: IOResources timeout 1000000000
+[ 1116.316208]: fileset-wait: IOResources timeout 1000000000
+[ 1116.349669]: exit: pid 1672 pmset status 0
+[ 1116.353604]: exec: pid 1673 top
+[ 1116.353739]: exit: pid 1673 zsh status 0
+[ 1116.354504]: top[1673] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4de0b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1116.356993]: exec: pid 1674 tail
+[ 1116.357214]: exit: pid 1674 zsh status 0
+[ 1116.357533]: tail[1674] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1116.495548]: uke-heartbeat 541
+[ 1116.562733]: exec: pid 1675 xpcproxy
+[ 1116.563325]: xpcproxy[1675] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1116.572756]: exec: pid 1675 seputil
+[ 1116.573115]: exit: pid 1675 xpcproxy status 0
+[ 1116.573444]: seputil[1675] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d94b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1116.587871]: exit: pid 1675 seputil status 0
+[ 1117.822418]: UKE GPU1: H1050 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1118.198292]: exit: pid 1635 log status 0
+[ 1118.202333]: exit: pid 1636 tail status 0
+[ 1118.206873]: exec: pid 1677 grep
+[ 1118.207013]: exit: pid 1677 bash status 0
+[ 1118.207408]: grep[1677] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e2cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1118.208245]: exec: pid 1676 ps
+[ 1118.208491]: exit: pid 1676 bash status 0
+[ 1118.209290]: ps[1676] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e65b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1118.210169]: exec: pid 1678 grep
+[ 1118.210371]: exit: pid 1678 bash status 0
+[ 1118.497626]: uke-heartbeat 542
+[ 1118.580213]: exit: pid 1676 ps status 0
+[ 1118.581568]: exit: pid 1677 grep status 0
+[ 1118.583263]: exit: pid 1678 grep status 0
+[ 1118.589855]: exec: pid 1680 head
+[ 1118.590014]: exit: pid 1680 bash status 0
+[ 1118.591164]: exec: pid 1679 find
+[ 1118.591421]: exit: pid 1679 bash status 0
+[ 1118.617425]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1118.617435]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1118.940168]: exit: pid 1673 top status 0
+[ 1118.941590]: exit: pid 1674 tail status 0
+[ 1118.944886]: exec: pid 1681 ps
+[ 1118.945014]: exit: pid 1681 zsh status 0
+[ 1118.949324]: exec: pid 1682 head
+[ 1118.949554]: exit: pid 1682 zsh status 0
+[ 1119.161694]: exit: pid 1682 head status 0
+[ 1119.177290]: exit: pid 1681 ps status 0xd reason 2:13 flags 0
+[ 1119.184227]: exec: pid 1683 ps
+[ 1119.184511]: exit: pid 1683 zsh status 0
+[ 1119.187179]: exec: pid 1684 grep
+[ 1119.187405]: exit: pid 1684 zsh status 0
+[ 1119.190867]: exec: pid 1685 grep
+[ 1119.191156]: exit: pid 1685 zsh status 0
+[ 1119.342840]: Sandbox: parsecd(515) deny(1) mach-lookup com.apple.apsdSystem Policy: find(1679) deny(1) file-read-metadata /Library/Caches/com.apple.amsengagementd.classicdatavaultSystem Policy: find(1679) deny(1) file-read-metadata /Library/Caches/com.apple.aneuserdSystem Policy: find(1679) deny(1) file-read-metadata /Library/Caches/com.apple.anedSystem Policy: find(1679) deny(1) file-read-data /private/var/networkd/dbexit: pid 1683 ps status 0
+[ 1119.457822]: 1 duplicate report for System Policy: find(1679) deny(1) file-read-data /private/var/networkd/dbSystem Policy: find(1679) deny(1) file-read-data /private/var/OOPJit1 duplicate report for System Policy: find(1679) deny(1) file-read-data /private/var/OOPJitSystem Policy: find(1679) deny(1) file-read-data /private/var/networkd/dbexit: pid 1684 grep status 0
+[ 1119.474604]: exit: pid 1685 grep status 0
+[ 1119.475925]: 1 duplicate report for System Policy: find(1679) deny(1) file-read-data /private/var/networkd/dbSystem Policy: find(1679) deny(1) file-read-data /private/var/OOPJitexec: pid 1686 sysctl
+[ 1119.480910]: exit: pid 1686 zsh status 0
+[ 1119.493751]: exit: pid 1686 sysctl status 0
+[ 1119.496738]: exec: pid 1687 sysctl
+[ 1119.496865]: exit: pid 1687 zsh status 0
+[ 1119.508545]: exit: pid 1687 sysctl status 0
+[ 1119.513462]: exec: pid 1688 sysctl
+[ 1119.513715]: exit: pid 1688 zsh status 0
+[ 1119.525043]: exit: pid 1688 sysctl status 0
+[ 1119.527299]: exit: pid 1642 zsh status 0
+[ 1119.531172]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20140] interface: en0 (skipped: 0)
+so_gencnt: 7218 t_state: ESTABLISHED process: sshd-session:1641 Duration: 20.078 sec Conn_Time: 0.007 sec bytes in/out: 3253/11970 pkts in/out: 13/46 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 25.781 ms rttvar: 22.625 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0x94cc240dtcp_connection_summary [192.168.0.76:22<->192.168.0.46:20140] interface: en0 (skipped: 0)
+so_gencnt: 7218 t_state: ESTABLISHED process: sshd-session:1641 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1119.534268]: exit: pid 1641 sshd-session status 0xff00
+[ 1119.551376]: exit: pid 1638 sshd-session status 0xff00
+[ 1119.824361]: UKE GPU1: H1052 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1120.255846]: 1 duplicate report for System Policy: find(1679) deny(1) file-read-data /private/var/OOPJitSystem Policy: find(1679) deny(1) file-read-metadata /Library/Caches/com.apple.amsengagementd.classicdatavaultSystem Policy: find(1679) deny(1) file-read-metadata /Library/Caches/com.apple.aneuserdSystem Policy: find(1679) deny(1) file-read-metadata /Library/Caches/com.apple.anedexit: pid 1679 find status 0x100
+[ 1120.263015]: exit: pid 1680 head status 0
+[ 1120.268428]: exec: pid 1689 ls
+[ 1120.268705]: exit: pid 1689 bash status 0
+[ 1120.269653]: exec: pid 1690 head
+[ 1120.269911]: exit: pid 1690 bash status 0
+[ 1120.294171]: exit: pid 1689 ls status 0
+[ 1120.295449]: exit: pid 1690 head status 0
+[ 1120.300659]: exec: pid 1692 grep
+[ 1120.300791]: exit: pid 1692 bash status 0
+[ 1120.301977]: exec: pid 1691 ioreg
+[ 1120.302211]: exit: pid 1691 bash status 0
+[ 1120.304066]: exec: pid 1693 head
+[ 1120.304298]: exit: pid 1693 bash status 0
+[ 1120.316194]: exit: pid 1693 head status 0x100
+[ 1120.366334]: exit: pid 1691 ioreg status 0
+[ 1120.368351]: exit: pid 1692 grep status 0xd reason 2:13 flags 0
+[ 1120.369478]: exit: pid 1633 bash status 0x100
+[ 1120.373608]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20114] interface: en0 (skipped: 0)
+so_gencnt: 7204 t_state: ESTABLISHED process: sshd-session:1632 Duration: 24.728 sec Conn_Time: 0.005 sec bytes in/out: 3245/10242 pkts in/out: 15/30 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 13.281 ms rttvar: 13.687 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0x9715446dtcp_connection_summary [192.168.0.76:22<->192.168.0.46:20114] interface: en0 (skipped: 0)
+so_gencnt: 7204 t_state: ESTABLISHED process: sshd-session:1632 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1120.376477]: exit: pid 1632 sshd-session status 0xff00
+[ 1120.393758]: exit: pid 1629 sshd-session status 0xff00
+[ 1120.499665]: uke-heartbeat 543
+[ 1121.710456]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20285] interface: en0 (skipped: 0)
+so_gencnt: 7248 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb3ecdb67
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20285] interface: en0 (skipped: 0)
+so_gencnt: 7248 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb3ecdb67
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20285] interface: en0 (skipped: 0)
+so_gencnt: 7248 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 33/0 pkts in/out: 1/0 rtt: 4.0 ms rttvar: 2.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xb3ecdb67exec: pid 1694 xpcproxy
+[ 1121.734062]: exec: pid 1694 sshd-keygen-wrap
+[ 1121.734479]: exit: pid 1694 xpcproxy status 0
+[ 1121.768729]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1694 sshd
+[ 1121.769584]: exit: pid 1694 sshd-keygen-wrap status 0
+[ 1121.808536]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1694 sshd-session
+[ 1121.808964]: exit: pid 1694 sshd status 0
+[ 1121.815153]: exit: pid 1695 sshd status 0
+[ 1121.826975]: UKE GPU1: H1054 R1 I0 F0 r1b9b/1b9b f1a76 g1 s400 G0 q121
+[ 1121.856872]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1696 sshd-auth
+[ 1121.857671]: exit: pid 1696 sshd-session status 0
+[ 1121.889624]: Sandbox apply: sshd-auth[1696] com.openssh.sshdexit: pid 1696 sshd-auth status 0
+[ 1122.162545]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1698 zsh
+[ 1122.162904]: exit: pid 1698 sshd-session status 0
+[ 1122.190431]: exit: pid 1699 zsh status 0
+[ 1122.195209]: exec: pid 1700 base64
+[ 1122.195429]: exit: pid 1700 zsh status 0
+[ 1122.197113]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1701 sh
+[ 1122.197782]: exit: pid 1701 zsh status 0
+[ 1122.202892]: exit: pid 1700 base64 status 0
+[ 1122.209802]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1701 bash
+[ 1122.210406]: exit: pid 1701 sh status 0
+[ 1122.228348]: exit: pid 1702 bash status 0
+[ 1122.231481]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1703 sudo
+[ 1122.231951]: exit: pid 1703 bash status 0
+[ 1122.232557]: exec: pid 1705 tail
+[ 1122.232668]: exit: pid 1705 bash status 0
+[ 1122.232932]: exec: pid 1704 grep
+[ 1122.233188]: exit: pid 1704 bash status 0
+[ 1122.356137]: exec: pid 1706 xpcproxy
+[ 1122.367312]: exec: pid 1706 ctkahp
+[ 1122.367656]: exit: pid 1706 xpcproxy status 0
+[ 1122.463842]: Sandbox apply: ctkahp[1706] <bytes>uke-heartbeat 544
+[ 1122.755884]: apfs_keybag_init:2877: failed to initialize volume keybag, err = 2
+[ 1122.767915]: exec: pid 1707 dmesg
+[ 1122.768172]: exit: pid 1707 sudo status 0
+[ 1122.792825]: exit: pid 1707 dmesg status 0
+[ 1122.800890]: exit: pid 1703 sudo status 0
+[ 1122.803216]: exit: pid 1704 grep status 0x100
+[ 1122.804974]: exit: pid 1705 tail status 0
+[ 1122.809111]: exit: pid 1708 bash status 0
+[ 1122.809569]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1709 sudo
+[ 1122.809947]: exit: pid 1709 bash status 0
+[ 1122.814263]: exec: pid 1710 grep
+[ 1122.814484]: exit: pid 1710 bash status 0
+[ 1122.814537]: exec: pid 1711 tail
+[ 1122.814667]: exit: pid 1711 bash status 0
+[ 1122.858581]: exec: pid 1712 dmesg
+[ 1122.858712]: exit: pid 1712 sudo status 0
+[ 1122.878721]: exit: pid 1712 dmesg status 0
+[ 1122.886824]: exit: pid 1709 sudo status 0
+[ 1122.889017]: exit: pid 1710 grep status 0x100
+[ 1122.890154]: exit: pid 1711 tail status 0
+[ 1122.896402]: exec: pid 1713 which
+[ 1122.896635]: exit: pid 1713 bash status 0
+[ 1122.911978]: exit: pid 1713 which status 0
+[ 1122.918295]: exec: pid 1714 ls
+[ 1122.918565]: exit: pid 1714 bash status 0
+[ 1122.930811]: exit: pid 1714 ls status 0x100
+[ 1122.937408]: exec: pid 1715 ls
+[ 1122.937673]: exit: pid 1715 bash status 0
+[ 1122.949858]: exit: pid 1715 ls status 0
+[ 1122.953704]: exec: pid 1716 ps
+[ 1122.953826]: exit: pid 1716 bash status 0
+[ 1122.970224]: exit: pid 1716 ps status 0
+[ 1122.974539]: exec: pid 1717 ps
+[ 1122.974664]: exit: pid 1717 bash status 0
+[ 1122.984846]: exit: pid 1717 ps status 0
+[ 1122.990250]: exec: pid 1718 ls
+[ 1122.990482]: exit: pid 1718 bash status 0
+[ 1123.008305]: exit: pid 1718 ls status 0
+[ 1123.014024]: exec: pid 1719 ifconfig
+[ 1123.014153]: exit: pid 1719 bash status 0
+[ 1123.016393]: exec: pid 1720 head
+[ 1123.016648]: exit: pid 1720 bash status 0
+[ 1123.030797]: exit: pid 1720 head status 0
+[ 1123.030829]: exit: pid 1719 ifconfig status 0
+[ 1123.036832]: exec: pid 1721 log
+[ 1123.037109]: exit: pid 1721 bash status 0
+[ 1123.037597]: exec: pid 1722 tail
+[ 1123.037831]: exit: pid 1722 bash status 0
+[ 1123.516171]: udp_connection_summary [192.168.0.76:59306<->17.248.216.64:443] interface: en0 (skipped: 0)
+so_gencnt: 7167 so_state: 0x0102 process: cloudd:439 Duration: 60.427 sec Conn_Time: 60.426 sec bytes in/out: 9035/5922 pkts in/out: 14/13 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x8ce47ad3 flowctl: 0us (0x) UKE GPU1: H1056 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1123.830013]: UKE GPU2: S SystemP0 x28532 c28491 f0 l4/0 g30 u159      
+[ 1124.399594]: UKE TCH: hb f13593 ok13593 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1124.503381]: uke-heartbeat 545
+[ 1124.750906]: exec: pid 1723 xpcproxy
+[ 1124.752445]: exec: pid 1724 xpcproxy
+[ 1124.753647]: exec: pid 1725 xpcproxy
+[ 1124.768322]: exec: pid 1723 mdworker_shared
+[ 1124.768476]: exit: pid 1723 xpcproxy status 0
+[ 1124.769637]: exec: pid 1724 mdworker_shared
+[ 1124.769805]: exit: pid 1724 xpcproxy status 0
+[ 1124.773197]: exec: pid 1725 mdworker_shared
+[ 1124.773381]: exit: pid 1725 xpcproxy status 0
+[ 1124.835627]: Sandbox apply: mdworker_shared[1723] <bytes>Sandbox apply: mdworker_shared[1724] <bytes>Sandbox apply: mdworker_shared[1725] <bytes>UKE GPU1: H1058 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1125.831436]: UKE GPU2: S SystemP0 x28534 c28493 f0 l4/0 g30 u159      
+[ 1126.503500]: uke-heartbeat 546
+[ 1126.590299]: exec: pid 1726 xpcproxy
+[ 1126.591241]: xpcproxy[1726] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e06b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1126.605308]: exec: pid 1726 seputil
+[ 1126.605646]: exit: pid 1726 xpcproxy status 0
+[ 1126.605990]: seputil[1726] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e3fb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1126.620339]: exit: pid 1726 seputil status 0
+[ 1127.490959]: tx_flush:1344: disk2 xid 13502 tx stats: # 1740 owait 31 468us finish 1750 bar2 1740 f 106 enter 106 fq 10 11 95us close 0us prep 283us flush 1534us
+[ 1127.833516]: UKE GPU1: H1060 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1128.505548]: uke-heartbeat 547
+[ 1129.283324]: exit: pid 1721 log status 0
+[ 1129.285619]: exit: pid 1722 tail status 0
+[ 1129.287624]: exit: pid 1701 bash status 0
+[ 1129.289782]: exit: pid 1698 zsh status 0
+[ 1129.295789]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20285] interface: en0 (skipped: 0)
+so_gencnt: 7248 t_state: ESTABLISHED process: sshd-session:1697 Duration: 7.585 sec Conn_Time: 0.004 sec bytes in/out: 3701/5986 pkts in/out: 13/33 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 10.187 ms rttvar: 9.125 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0xb3ecdb67tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20285] interface: en0 (skipped: 0)
+so_gencnt: 7248 t_state: ESTABLISHED process: sshd-session:1697 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1129.298673]: exit: pid 1697 sshd-session status 0xff00
+[ 1129.317027]: exit: pid 1694 sshd-session status 0xff00
+[ 1129.835895]: UKE GPU1: H1062 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1130.507605]: uke-heartbeat 548
+[ 1131.838640]: UKE GPU1: H1064 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1132.509677]: uke-heartbeat 549
+[ 1133.170522]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20355] interface: en0 (skipped: 0)
+so_gencnt: 7275 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b950d94
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20355] interface: en0 (skipped: 0)
+so_gencnt: 7275 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b950d94
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20355] interface: en0 (skipped: 0)
+so_gencnt: 7275 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 4.0 ms rttvar: 2.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x8b950d94exec: pid 1727 xpcproxy
+[ 1133.180570]: xpcproxy[1727] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1133.196080]: exec: pid 1727 sshd-keygen-wrap
+[ 1133.196696]: exit: pid 1727 xpcproxy status 0
+[ 1133.197190]: sshd-keygen-wrap[1727] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1133.229582]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1727 sshd
+[ 1133.230058]: exit: pid 1727 sshd-keygen-wrap status 0
+[ 1133.230879]: sshd[1727] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1133.276536]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1727 sshd-session
+[ 1133.276984]: exit: pid 1727 sshd status 0
+[ 1133.277354]: sshd-session[1727] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d94b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1133.282715]: exit: pid 1728 sshd status 0
+[ 1133.311484]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1729 sshd-auth
+[ 1133.311869]: exit: pid 1729 sshd-session status 0
+[ 1133.312656]: sshd-auth[1729] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1133.344426]: Sandbox apply: sshd-auth[1729] com.openssh.sshdexit: pid 1729 sshd-auth status 0
+[ 1133.643922]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1731 zsh
+[ 1133.644288]: exit: pid 1731 sshd-session status 0
+[ 1133.672922]: exec: pid 1732 ps
+[ 1133.673169]: exit: pid 1732 zsh status 0
+[ 1133.675424]: exec: pid 1733 grep
+[ 1133.675664]: exit: pid 1733 zsh status 0
+[ 1133.678898]: exec: pid 1734 grep
+[ 1133.679181]: exit: pid 1734 zsh status 0
+[ 1133.840391]: UKE GPU1: H1066 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1133.967757]: exit: pid 1732 ps status 0
+[ 1133.968963]: exit: pid 1733 grep status 0
+[ 1133.969965]: exit: pid 1734 grep status 0
+[ 1133.972823]: exit: pid 1411 head status 0xf reason 2:15 flags 0
+[ 1133.972849]: exit: pid 1390 zsh status 0xf reason 2:15 flags 0
+[ 1133.978152]: exec: pid 1735 sleep
+[ 1133.978232]: exit: pid 1735 zsh status 0
+[ 1133.991297]: exit: pid 1410 say status 0xf reason 2:15 flags 0
+[ 1133.997199]: exit: pid 1412 com.apple.audio. status 0x9 reason 2:9 flags 0
+[ 1133.999343]: exit: pid 1413 com.apple.SiriTT status 0x9 reason 2:9 flags 0
+[ 1134.511752]: uke-heartbeat 550
+[ 1134.949407]: UKE TCH: hb f13600 ok13600 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1135.836242]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20381] interface: en0 (skipped: 0)
+so_gencnt: 7288 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x82d59850
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 UKE WIFI STATS: stage=14 scans=35 frames=26525 beacons=0 bss=29 err=0 primary=present
+[ 1135.840645]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1135839 stuck=1ms
+[ 1135.840663]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1135.840700]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1135.840798]: UKE WIFI DIAG: open error 2
+[ 1135.842023]: tcp connected: [192.168.0.76:22<->192.168.0.46:20381] interface: en0 (skipped: 0)
+so_gencnt: 7288 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x82d59850
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20381] interface: en0 (skipped: 0)
+so_gencnt: 7288 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 33/0 pkts in/out: 1/0 rtt: 7.0 ms rttvar: 3.500 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x82d59850UKE GPU1: H1068 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1135.844527]: exec: pid 1736 xpcproxy
+[ 1135.856164]: exec: pid 1736 sshd-keygen-wrap
+[ 1135.856336]: exit: pid 1736 xpcproxy status 0
+[ 1135.884404]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1736 sshd
+[ 1135.884898]: exit: pid 1736 sshd-keygen-wrap status 0
+[ 1135.929842]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1736 sshd-session
+[ 1135.930741]: exit: pid 1736 sshd status 0
+[ 1135.933974]: exit: pid 1737 sshd status 0
+[ 1135.972267]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1738 sshd-auth
+[ 1135.973138]: exit: pid 1738 sshd-session status 0
+[ 1135.998896]: Sandbox apply: sshd-auth[1738] com.openssh.sshdexit: pid 1735 sleep status 0
+[ 1136.003903]: exec: pid 1739 ps
+[ 1136.004029]: exit: pid 1739 zsh status 0
+[ 1136.006623]: exec: pid 1740 grep
+[ 1136.006732]: exit: pid 1740 zsh status 0
+[ 1136.009152]: exec: pid 1741 grep
+[ 1136.009267]: exit: pid 1741 zsh status 0
+[ 1136.149654]: exit: pid 1738 sshd-auth status 0
+[ 1136.237206]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1743 zsh
+[ 1136.237925]: exit: pid 1743 sshd-session status 0
+[ 1136.253239]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1743 sh
+[ 1136.253612]: exit: pid 1743 zsh status 0
+[ 1136.265116]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1743 bash
+[ 1136.265785]: exit: pid 1743 sh status 0
+[ 1136.280482]: exec: pid 1744 ioreg
+[ 1136.280600]: exit: pid 1744 bash status 0
+[ 1136.282005]: exec: pid 1746 head
+[ 1136.282155]: exit: pid 1746 bash status 0
+[ 1136.283163]: exec: pid 1745 grep
+[ 1136.283373]: exit: pid 1745 bash status 0
+[ 1136.292112]: exit: pid 1739 ps status 0
+[ 1136.293681]: exit: pid 1740 grep status 0
+[ 1136.294978]: exit: pid 1741 grep status 0
+[ 1136.301926]: exec: pid 1748 grep
+[ 1136.301973]: exec: pid 1747 ps
+[ 1136.302049]: exit: pid 1748 zsh status 0
+[ 1136.302204]: exit: pid 1747 zsh status 0
+[ 1136.305742]: exec: pid 1749 grep
+[ 1136.305955]: exit: pid 1749 zsh status 0
+[ 1136.320218]: exit: pid 1744 ioreg status 0
+[ 1136.321512]: exit: pid 1745 grep status 0
+[ 1136.323156]: exit: pid 1746 head status 0
+[ 1136.328847]: exec: pid 1750 find
+[ 1136.329096]: exit: pid 1750 bash status 0
+[ 1136.329427]: exec: pid 1751 head
+[ 1136.329652]: exit: pid 1751 bash status 0
+[ 1136.340935]: System Policy: find(1750) deny(1) file-read-data /private/var/networkd/db1 duplicate report for System Policy: find(1750) deny(1) file-read-data /private/var/networkd/dbSystem Policy: find(1750) deny(1) file-read-data /private/var/OOPJitexit: pid 1750 find status 0x100
+[ 1136.352314]: exit: pid 1751 head status 0
+[ 1136.356341]: exec: pid 1753 grep
+[ 1136.356457]: exit: pid 1753 bash status 0
+[ 1136.358001]: exec: pid 1752 sysctl
+[ 1136.358235]: exit: pid 1752 bash status 0
+[ 1136.359495]: exec: pid 1754 head
+[ 1136.359699]: exit: pid 1754 bash status 0
+[ 1136.389645]: [bluetooth tty] power=1 error=0 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE speed=3000000
+[ 1136.389710]: [bluetooth] power=1 state=2 error=0 baud=3000000 soc=40140120 rom=102 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE
+[ 1136.463440]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1136.463468]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1136.491367]: sysctl:1752 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1752 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1752 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1752 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1752 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1752 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1752 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1752 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1752 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1752 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1752 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1752 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1752 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:1752 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)uke-heartbeat 551
+[ 1136.531001]: sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1136.535895]: sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1136.538438]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1136.538459]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1136.542139]: exit: pid 1747 ps status 0
+[ 1136.544113]: exit: pid 1748 grep status 0
+[ 1136.545219]: exit: pid 1749 grep status 0
+[ 1136.547120]: exit: pid 1731 zsh status 0
+[ 1136.549081]: sysctl:1752 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1752 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1752 sysctl net.restricted_port.test_superuser: 0 -> 0)sysctl:1752 sysctl net.restricted_port.test_superuser: 0 -> 0)tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20355] interface: en0 (skipped: 0)
+so_gencnt: 7275 t_state: ESTABLISHED process: sshd-session:1730 Duration: 3.384 sec Conn_Time: 0.004 sec bytes in/out: 2821/4370 pkts in/out: 13/19 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 14.187 ms rttvar: 16.375 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0x8b950d94tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20355] interface: en0 (skipped: 0)
+so_gencnt: 7275 t_state: ESTABLISHED process: sshd-session:1730 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1136.556099]: exit: pid 1730 sshd-session status 0xff00
+[ 1136.572241]: exit: pid 1727 sshd-session status 0xff00
+[ 1136.588896]: exit: pid 1752 sysctl status 0
+[ 1136.590988]: exit: pid 1753 grep status 0
+[ 1136.592149]: exit: pid 1754 head status 0
+[ 1136.599755]: exec: pid 1755 log
+[ 1136.600008]: exit: pid 1755 bash status 0
+[ 1136.600019]: exec: pid 1756 tail
+[ 1136.600189]: exit: pid 1756 bash status 0
+[ 1136.600910]: log[1755] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4f23b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1136.601246]: tail[1756] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d94b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1136.629460]: exec: pid 1757 xpcproxy
+[ 1136.630030]: xpcproxy[1757] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1136.637464]: exec: pid 1757 seputil
+[ 1136.637642]: exit: pid 1757 xpcproxy status 0
+[ 1136.637990]: seputil[1757] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4da7b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1136.655256]: exit: pid 1757 seputil status 0
+[ 1137.845070]: UKE GPU1: H1070 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1138.514294]: uke-heartbeat 552
+[ 1139.847385]: UKE GPU1: H1072 R1 I0 F0 r1bcb/1bcb f1a77 g1 s400 G0 q122
+[ 1140.128681]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20397] interface: en0 (skipped: 0)
+so_gencnt: 7307 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa19c6ab2
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20397] interface: en0 (skipped: 0)
+so_gencnt: 7307 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa19c6ab2
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20397] interface: en0 (skipped: 0)
+so_gencnt: 7307 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 4.0 ms rttvar: 2.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa19c6ab2exec: pid 1758 xpcproxy
+[ 1140.136271]: xpcproxy[1758] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1140.146098]: exec: pid 1758 sshd-keygen-wrap
+[ 1140.146433]: exit: pid 1758 xpcproxy status 0
+[ 1140.146775]: sshd-keygen-wrap[1758] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4da7b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1140.168232]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1758 sshd
+[ 1140.168545]: exit: pid 1758 sshd-keygen-wrap status 0
+[ 1140.168945]: sshd[1758] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1140.200691]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1758 sshd-session
+[ 1140.201182]: exit: pid 1758 sshd status 0
+[ 1140.207878]: exit: pid 1759 sshd status 0
+[ 1140.236555]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1760 sshd-auth
+[ 1140.237374]: exit: pid 1760 sshd-session status 0
+[ 1140.262605]: Sandbox apply: sshd-auth[1760] com.openssh.sshdexit: pid 1760 sshd-auth status 0
+[ 1140.508648]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1762 zsh
+[ 1140.509051]: exit: pid 1762 sshd-session status 0
+[ 1140.516342]: uke-heartbeat 553
+[ 1140.528939]: exit: pid 1763 zsh status 0
+[ 1140.535025]: exec: pid 1764 base64
+[ 1140.535312]: exit: pid 1764 zsh status 0
+[ 1140.537393]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1765 sh
+[ 1140.538017]: exit: pid 1765 zsh status 0
+[ 1140.543994]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1765 bash
+[ 1140.544353]: exit: pid 1765 sh status 0
+[ 1140.548914]: exit: pid 1764 base64 status 0
+[ 1140.553528]: exec: pid 1767 head
+[ 1140.553647]: exit: pid 1767 bash status 0
+[ 1140.555840]: exec: pid 1766 clang
+[ 1140.556057]: exit: pid 1766 bash status 0
+[ 1140.593052]: exit: pid 1767 head status 0
+[ 1140.594061]: exec: pid 1768 xpcproxy
+[ 1140.598471]: exit: pid 1766 clang status 0x100
+[ 1140.603892]: exec: pid 1769 python3
+[ 1140.604187]: exit: pid 1769 bash status 0
+[ 1140.612857]: AMFI: [non-fatal] unable to accelerate context: com.apple.dt.CommandLineTools.installondemand | 65285
+[ 1140.615814]: exec: pid 1768 Install Command 
+[ 1140.616164]: exit: pid 1768 xpcproxy status 0
+[ 1140.637372]: exit: pid 1769 python3 status 0x100
+[ 1140.643503]: exec: pid 1770 xcrun
+[ 1140.643843]: exit: pid 1770 bash status 0
+[ 1140.670580]: exit: pid 1770 xcrun status 0x100
+[ 1140.673324]: exec: pid 1771 ls
+[ 1140.673443]: exit: pid 1771 bash status 0
+[ 1140.686824]: exit: pid 1771 ls status 0x100
+[ 1140.694283]: exec: pid 1773 head
+[ 1140.694367]: exec: pid 1772 ls
+[ 1140.694407]: exit: pid 1773 bash status 0
+[ 1140.694581]: exit: pid 1772 bash status 0
+[ 1140.701157]: exit: pid 1772 ls status 0x100
+[ 1140.707226]: exit: pid 1773 head status 0
+[ 1140.711391]: exec: pid 1774 date
+[ 1140.711523]: exit: pid 1774 bash status 0
+[ 1140.728211]: exit: pid 1774 date status 0
+[ 1140.734454]: exec: pid 1775 sysctl
+[ 1140.734683]: exit: pid 1775 bash status 0
+[ 1140.751312]: exit: pid 1775 sysctl status 0
+[ 1140.755686]: exec: pid 1776 uptime
+[ 1140.755813]: exit: pid 1776 bash status 0
+[ 1140.774037]: exit: pid 1776 uptime status 0
+[ 1140.778135]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1778 sudo
+[ 1140.778562]: exit: pid 1778 bash status 0
+[ 1140.778562]: exit: pid 1777 bash status 0
+[ 1140.782135]: exec: pid 1779 head
+[ 1140.782391]: exit: pid 1779 bash status 0
+[ 1140.987568]: apfs_keybag_init:2877: failed to initialize volume keybag, err = 2
+[ 1140.995840]: exec: pid 1780 id
+[ 1140.995965]: exit: pid 1780 sudo status 0
+[ 1141.090887]: exit: pid 1780 id status 0
+[ 1141.096860]: exit: pid 1778 sudo status 0
+[ 1141.099230]: exit: pid 1779 head status 0
+[ 1141.103342]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1782 sudo
+[ 1141.103671]: exit: pid 1782 bash status 0
+[ 1141.103815]: exit: pid 1781 bash status 0
+[ 1141.105725]: exec: pid 1783 wc
+[ 1141.105849]: exit: pid 1783 bash status 0
+[ 1141.146766]: exec: pid 1784 dmesg
+[ 1141.146926]: exit: pid 1784 sudo status 0
+[ 1141.162042]: exit: pid 1784 dmesg status 0
+[ 1141.167439]: exit: pid 1782 sudo status 0
+[ 1141.170519]: exit: pid 1783 wc status 0
+[ 1141.175624]: exec: pid 1786 grep
+[ 1141.175624]: exec: pid 1785 sysctl
+[ 1141.175777]: exit: pid 1785 bash status 0
+[ 1141.175779]: exit: pid 1786 bash status 0
+[ 1141.179304]: exec: pid 1787 head
+[ 1141.179562]: exit: pid 1787 bash status 0
+[ 1141.207406]: [bluetooth tty] power=1 error=0 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE speed=3000000
+[ 1141.207438]: [bluetooth] power=1 state=2 error=0 baud=3000000 soc=40140120 rom=102 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE
+[ 1141.270289]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1141.270304]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1141.286264]: sysctl:1785 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1785 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1785 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1785 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1785 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1785 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1785 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1785 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1785 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1785 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1785 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1785 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1785 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:1785 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1141.308260]: sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1141.308528]: exec: pid 1788 xpcproxy
+[ 1141.309604]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1141.309629]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1141.313988]: sysctl:1785 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1785 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1785 sysctl net.restricted_port.test_superuser: 0 -> 0)sysctl:1785 sysctl net.restricted_port.test_superuser: 0 -> 0)exec: pid 1788 SetStoreUpdateSe
+[ 1141.322164]: exit: pid 1788 xpcproxy status 0
+[ 1141.341703]: exit: pid 1785 sysctl status 0
+[ 1141.343420]: exit: pid 1786 grep status 0
+[ 1141.344741]: exit: pid 1787 head status 0
+[ 1141.348062]: exec: pid 1789 which
+[ 1141.348204]: exit: pid 1789 bash status 0
+[ 1141.362646]: exit: pid 1789 which status 0
+[ 1141.370381]: AMFI: [non-fatal] unable to accelerate context: com.apple.security.codesign | 65285
+[ 1141.371234]: exec: pid 1790 codesign
+[ 1141.371335]: exit: pid 1790 bash status 0
+[ 1141.372041]: exec: pid 1791 head
+[ 1141.372151]: exit: pid 1791 bash status 0
+[ 1141.403447]: exit: pid 1791 head status 0
+[ 1141.407943]: exit: pid 1790 codesign status 0x200
+[ 1141.409441]: exit: pid 1765 bash status 0
+[ 1141.411231]: exit: pid 1762 zsh status 0
+[ 1141.416449]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20397] interface: en0 (skipped: 0)
+so_gencnt: 7307 t_state: ESTABLISHED process: sshd-session:1761 Duration: 1.288 sec Conn_Time: 0.004 sec bytes in/out: 3293/6074 pkts in/out: 13/32 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 14.906 ms rttvar: 14.062 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0xa19c6ab2tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20397] interface: en0 (skipped: 0)
+so_gencnt: 7307 t_state: ESTABLISHED process: sshd-session:1761 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1141.417006]: Sandbox apply: SetStoreUpdateService[1788] <bytes>exit: pid 1761 sshd-session status 0xff00
+[ 1141.435807]: exit: pid 1758 sshd-session status 0xff00
+[ 1141.849089]: UKE GPU1: H1074 R1 I0 F0 r1fbb/1fbb f1a8c g1 s400 G0 q122
+[ 1141.849639]: UKE GPU3: M a5.0/0.ffffffff k0 s5/0 r1 o43/0/5 n46 d00:0/
+[ 1141.849653]: UKE GPU2: S InstalP0 x28675 c28633 f0 l6/0 g30 u159      
+[ 1142.517149]: uke-heartbeat 554
+[ 1143.189287]: UKE BL: req=234 target=1019 effective=1019/1019 code=1019/1019 read=1019/1019 enable=7f/7f err=0/0 tmo=0
+[ 1143.850180]: UKE GPU1: H1076 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1143.850691]: UKE GPU2: S InstalP0 x28922 c28880 f0 l6/0 g30 u159      
+[ 1144.517241]: uke-heartbeat 555
+[ 1145.115931]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20445] interface: en0 (skipped: 0)
+so_gencnt: 7326 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xac89f306
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20445] interface: en0 (skipped: 0)
+so_gencnt: 7326 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xac89f306
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20445] interface: en0 (skipped: 0)
+so_gencnt: 7326 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 6.0 ms rttvar: 3.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xac89f306exec: pid 1792 xpcproxy
+[ 1145.141316]: exec: pid 1792 sshd-keygen-wrap
+[ 1145.141643]: exit: pid 1792 xpcproxy status 0
+[ 1145.175587]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1792 sshd
+[ 1145.176500]: exit: pid 1792 sshd-keygen-wrap status 0
+[ 1145.216100]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1792 sshd-session
+[ 1145.216590]: exit: pid 1792 sshd status 0
+[ 1145.222856]: exit: pid 1793 sshd status 0
+[ 1145.251472]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1794 sshd-auth
+[ 1145.252373]: exit: pid 1794 sshd-session status 0
+[ 1145.282672]: Sandbox apply: sshd-auth[1794] com.openssh.sshdUKE TCH: hb f13607 ok13607 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1145.487448]: tx_flush:1344: disk2 xid 13522 tx stats: # 1760 owait 31 468us finish 1770 bar2 1760 f 109 enter 8 fq 32 297 336us close 0us prep 123us flush 1003us
+[ 1145.497418]: exit: pid 1794 sshd-auth status 0
+[ 1145.600300]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1796 zsh
+[ 1145.601055]: exit: pid 1796 sshd-session status 0
+[ 1145.631808]: exec: pid 1797 date
+[ 1145.632082]: exit: pid 1797 zsh status 0
+[ 1145.641941]: exit: pid 1797 date status 0
+[ 1145.646634]: exec: pid 1798 uptime
+[ 1145.646782]: exit: pid 1798 zsh status 0
+[ 1145.673488]: exit: pid 1798 uptime status 0
+[ 1145.680347]: exec: pid 1799 sysctl
+[ 1145.680634]: exit: pid 1799 zsh status 0
+[ 1145.694312]: exit: pid 1799 sysctl status 0
+[ 1145.700653]: exec: pid 1800 top
+[ 1145.700850]: exec: pid 1801 tail
+[ 1145.700917]: exit: pid 1800 zsh status 0
+[ 1145.700948]: exit: pid 1801 zsh status 0
+[ 1145.852798]: UKE GPU1: H1078 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1145.853166]: UKE GPU2: S InstalP0 x28930 c28888 f0 l4/0 g30 u159      
+[ 1146.517961]: uke-heartbeat 556
+[ 1146.660040]: exec: pid 1802 xpcproxy
+[ 1146.661128]: xpcproxy[1802] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4da7b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1146.673370]: exec: pid 1802 seputil
+[ 1146.673566]: exit: pid 1802 xpcproxy status 0
+[ 1146.673947]: seputil[1802] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e3fb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1146.692983]: exit: pid 1802 seputil status 0
+[ 1147.855369]: UKE GPU1: H1080 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1147.855768]: UKE GPU2: S InstalP0 x28936 c28894 f0 l4/0 g30 u159      
+[ 1147.892776]: exit: pid 1800 top status 0
+[ 1147.894788]: exit: pid 1801 tail status 0
+[ 1147.901237]: exec: pid 1804 head
+[ 1147.901363]: exit: pid 1804 zsh status 0
+[ 1147.901625]: exec: pid 1803 system_profiler
+[ 1147.901741]: head[1804] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4f5cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1147.901853]: exit: pid 1803 zsh status 0
+[ 1147.902604]: system_profiler[1803] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e2cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1147.950158]: exec: pid 1805 system_profiler
+[ 1147.951123]: system_profiler[1805] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4f82b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1148.520014]: uke-heartbeat 557
+[ 1148.546998]: exit: pid 1805 system_profiler status 0
+[ 1148.746169]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1148.746192]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1148.950617]: exit: pid 1803 system_profiler status 0
+[ 1148.952318]: exit: pid 1804 head status 0
+[ 1148.955722]: exit: pid 1806 zsh status 0
+[ 1148.957017]: exit: pid 1806 zsh status 0x7f00
+[ 1148.958260]: exec: pid 1807 grep
+[ 1148.958371]: exit: pid 1807 zsh status 0
+[ 1148.958750]: grep[1807] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4fceb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1148.961900]: exec: pid 1808 tail
+[ 1148.962101]: exit: pid 1808 zsh status 0
+[ 1148.962464]: tail[1808] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e65b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1148.965822]: exit: pid 1807 grep status 0x100
+[ 1148.968412]: exit: pid 1808 tail status 0
+[ 1148.975248]: exec: pid 1809 log
+[ 1148.975455]: exec: pid 1810 tail
+[ 1148.975487]: exit: pid 1809 zsh status 0
+[ 1148.975555]: exit: pid 1810 zsh status 0
+[ 1149.632960]: exit: pid 1809 log status 0x4000
+[ 1149.634766]: exit: pid 1810 tail status 0
+[ 1149.637921]: exec: pid 1811 log
+[ 1149.638049]: exit: pid 1811 zsh status 0
+[ 1149.639987]: exec: pid 1812 tail
+[ 1149.640102]: exit: pid 1812 zsh status 0
+[ 1149.857844]: UKE GPU1: H1082 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1150.283629]: exit: pid 1811 log status 0x4000
+[ 1150.286016]: exit: pid 1812 tail status 0
+[ 1150.292631]: exec: pid 1813 sysctl
+[ 1150.292917]: exit: pid 1813 zsh status 0
+[ 1150.306377]: exit: pid 1813 sysctl status 0
+[ 1150.310202]: exec: pid 1814 sysctl
+[ 1150.310337]: exit: pid 1814 zsh status 0
+[ 1150.323137]: exit: pid 1814 sysctl status 0
+[ 1150.325603]: exit: pid 1796 zsh status 0
+[ 1150.328556]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20445] interface: en0 (skipped: 0)
+so_gencnt: 7326 t_state: ESTABLISHED process: sshd-session:1795 Duration: 5.213 sec Conn_Time: 0.006 sec bytes in/out: 3133/5166 pkts in/out: 13/30 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 11.375 ms rttvar: 10.062 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0xac89f306tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20445] interface: en0 (skipped: 0)
+so_gencnt: 7326 t_state: ESTABLISHED process: sshd-session:1795 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1150.330570]: exit: pid 1795 sshd-session status 0xff00
+[ 1150.341893]: exit: pid 1792 sshd-session status 0xff00
+[ 1150.520275]: uke-heartbeat 558
+[ 1151.860458]: UKE GPU1: H1084 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1151.860980]: UKE GPU2: S InstalP0 x28950 c28908 f0 l4/0 g30 u159      
+[ 1152.522330]: uke-heartbeat 559
+[ 1152.974220]: 1 duplicate report for System Policy: find(1750) deny(1) file-read-data /private/var/OOPJitSandbox: intelligenceflowd(618) deny(1) network-bind local:*:0UKE GPU1: H1086 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1153.862443]: UKE GPU2: S InstalP0 x28968 c28926 f0 l4/0 g30 u159      
+[ 1154.523108]: uke-heartbeat 560
+[ 1155.842013]: UKE WIFI STATS: stage=14 scans=35 frames=26610 beacons=0 bss=29 err=0 primary=present
+[ 1155.842042]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1155835 stuck=7ms
+[ 1155.842050]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1155.842112]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1155.842177]: UKE WIFI DIAG: open error 2
+[ 1155.864516]: UKE GPU1: H1088 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1156.053772]: UKE TCH: hb f13614 ok13614 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1156.523192]: uke-heartbeat 561
+[ 1156.704713]: exec: pid 1815 xpcproxy
+[ 1156.705631]: xpcproxy[1815] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1156.719576]: exec: pid 1815 seputil
+[ 1156.719912]: exit: pid 1815 xpcproxy status 0
+[ 1156.720262]: seputil[1815] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4da7b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1156.735176]: exit: pid 1815 seputil status 0
+[ 1157.492359]: tx_flush:1344: disk2 xid 13542 tx stats: # 1780 owait 31 468us finish 1790 bar2 1780 f 110 enter 2 fq 9 85 64us close 0us prep 189us flush 1141us
+[ 1157.867139]: UKE GPU1: H1090 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1157.928431]: exit: pid 1755 log status 0
+[ 1157.930819]: exit: pid 1756 tail status 0
+[ 1157.937495]: exec: pid 1816 ps
+[ 1157.937810]: exit: pid 1816 bash status 0
+[ 1157.938249]: ps[1816] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4f5cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1157.938805]: exec: pid 1817 grep
+[ 1157.939042]: exit: pid 1817 bash status 0
+[ 1157.939203]: exec: pid 1818 grep
+[ 1157.939438]: exit: pid 1818 bash status 0
+[ 1157.939750]: grep[1817] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d94b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1157.940231]: grep[1818] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e2cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1158.300353]: exit: pid 1816 ps status 0
+[ 1158.302273]: exit: pid 1817 grep status 0
+[ 1158.303341]: exit: pid 1818 grep status 0x100
+[ 1158.308028]: exec: pid 1820 grep
+[ 1158.308147]: exit: pid 1820 bash status 0
+[ 1158.309019]: grep[1820] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc502db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1158.309441]: exec: pid 1819 log
+[ 1158.309725]: exit: pid 1819 bash status 0
+[ 1158.310039]: log[1819] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4f82b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1158.312860]: exec: pid 1821 tail
+[ 1158.313081]: exit: pid 1821 bash status 0
+[ 1158.325338]: exit: pid 1821 tail status 0x100
+[ 1158.525238]: uke-heartbeat 562
+[ 1159.869471]: UKE GPU1: H1092 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1159.900076]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20545] interface: en0 (skipped: 0)
+so_gencnt: 7358 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9d48e0c5
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20545] interface: en0 (skipped: 0)
+so_gencnt: 7358 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9d48e0c5
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20545] interface: en0 (skipped: 0)
+so_gencnt: 7358 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 3.0 ms rttvar: 1.500 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x9d48e0c5exec: pid 1822 xpcproxy
+[ 1159.912233]: exec: pid 1822 sshd-keygen-wrap
+[ 1159.912397]: exit: pid 1822 xpcproxy status 0
+[ 1159.937874]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1822 sshd
+[ 1159.938356]: exit: pid 1822 sshd-keygen-wrap status 0
+[ 1159.994455]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1822 sshd-session
+[ 1159.994953]: exit: pid 1822 sshd status 0
+[ 1160.001454]: exit: pid 1823 sshd status 0
+[ 1160.029475]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1824 sshd-auth
+[ 1160.029848]: exit: pid 1824 sshd-session status 0
+[ 1160.060683]: Sandbox apply: sshd-auth[1824] com.openssh.sshdexit: pid 1824 sshd-auth status 0
+[ 1160.314972]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1826 zsh
+[ 1160.315327]: exit: pid 1826 sshd-session status 0
+[ 1160.340185]: exit: pid 1827 zsh status 0
+[ 1160.344295]: exec: pid 1828 base64
+[ 1160.344559]: exit: pid 1828 zsh status 0
+[ 1160.345023]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1829 sh
+[ 1160.345344]: exit: pid 1829 zsh status 0
+[ 1160.357722]: exit: pid 1828 base64 status 0
+[ 1160.357763]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1829 bash
+[ 1160.358389]: exit: pid 1829 sh status 0
+[ 1160.375885]: exit: pid 1830 bash status 0
+[ 1160.379137]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1833 tail
+[ 1160.379329]: exit: pid 1833 bash status 0
+[ 1160.379702]: exec: pid 1831 sudo
+[ 1160.379962]: exit: pid 1831 bash status 0
+[ 1160.380225]: exec: pid 1832 grep
+[ 1160.380477]: exit: pid 1832 bash status 0
+[ 1160.527321]: uke-heartbeat 563
+[ 1160.601067]: apfs_keybag_init:2877: failed to initialize volume keybag, err = 2
+[ 1160.611512]: exec: pid 1834 dmesg
+[ 1160.611770]: exit: pid 1834 sudo status 0
+[ 1160.634699]: exit: pid 1834 dmesg status 0
+[ 1160.640118]: exit: pid 1831 sudo status 0
+[ 1160.641580]: exit: pid 1832 grep status 0x100
+[ 1160.642809]: exit: pid 1833 tail status 0
+[ 1160.647005]: exit: pid 1835 bash status 0
+[ 1160.648960]: exec: pid 1838 tail
+[ 1160.649098]: exit: pid 1838 bash status 0
+[ 1160.649949]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1837 grep
+[ 1160.650267]: exit: pid 1837 bash status 0
+[ 1160.650456]: exec: pid 1836 sudo
+[ 1160.650687]: exit: pid 1836 bash status 0
+[ 1160.709343]: exec: pid 1839 dmesg
+[ 1160.709626]: exit: pid 1839 sudo status 0
+[ 1160.737315]: exit: pid 1839 dmesg status 0
+[ 1160.742440]: exit: pid 1836 sudo status 0
+[ 1160.752440]: exit: pid 1837 grep status 0x100
+[ 1160.753612]: exit: pid 1838 tail status 0
+[ 1160.757836]: exit: pid 1840 bash status 0
+[ 1160.759888]: exec: pid 1842 grep
+[ 1160.760014]: exit: pid 1842 bash status 0
+[ 1160.760709]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1841 sudo
+[ 1160.761517]: exit: pid 1841 bash status 0
+[ 1160.763294]: exec: pid 1843 tail
+[ 1160.763515]: exit: pid 1843 bash status 0
+[ 1160.817048]: exec: pid 1844 dmesg
+[ 1160.817327]: exit: pid 1844 sudo status 0
+[ 1160.844123]: exit: pid 1844 dmesg status 0
+[ 1160.849377]: exit: pid 1841 sudo status 0
+[ 1160.851929]: exit: pid 1842 grep status 0x100
+[ 1160.853508]: exit: pid 1843 tail status 0
+[ 1160.859331]: exec: pid 1845 which
+[ 1160.859655]: exit: pid 1845 bash status 0
+[ 1160.867960]: exit: pid 1845 which status 0
+[ 1160.874370]: exec: pid 1847 grep
+[ 1160.874517]: exit: pid 1847 bash status 0
+[ 1160.875239]: exec: pid 1846 vm_stat
+[ 1160.875525]: exit: pid 1846 bash status 0
+[ 1160.882448]: exit: pid 1846 vm_stat status 0
+[ 1160.888080]: exit: pid 1847 grep status 0
+[ 1160.893826]: exec: pid 1848 top
+[ 1160.894240]: exit: pid 1848 bash status 0
+[ 1160.895046]: exec: pid 1849 grep
+[ 1160.895238]: exec: pid 1850 tail
+[ 1160.895270]: exit: pid 1849 bash status 0
+[ 1160.895415]: exit: pid 1850 bash status 0
+[ 1161.872040]: UKE GPU1: H1094 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1162.529366]: uke-heartbeat 564
+[ 1162.771899]: exit: pid 1848 top status 0
+[ 1162.773327]: exit: pid 1849 grep status 0
+[ 1162.774509]: exit: pid 1850 tail status 0
+[ 1162.775511]: exit: pid 1829 bash status 0
+[ 1162.778021]: exit: pid 1826 zsh status 0
+[ 1162.782258]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20545] interface: en0 (skipped: 0)
+so_gencnt: 7358 t_state: ESTABLISHED process: sshd-session:1825 Duration: 2.883 sec Conn_Time: 0.003 sec bytes in/out: 3493/4814 pkts in/out: 13/22 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 16.968 ms rttvar: 16.375 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0x9d48e0c5tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20545] interface: en0 (skipped: 0)
+so_gencnt: 7358 t_state: ESTABLISHED process: sshd-session:1825 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1162.785379]: exit: pid 1825 sshd-session status 0xff00
+[ 1162.802978]: exit: pid 1822 sshd-session status 0xff00
+[ 1163.874411]: UKE GPU1: H1096 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1163.874967]: UKE GPU2: S InstalP0 x28976 c28934 f0 l4/0 g30 u159      
+[ 1164.531445]: uke-heartbeat 565
+[ 1164.796947]: exit: pid 1820 grep status 0xd reason 2:13 flags 0
+[ 1164.835194]: exit: pid 1819 log status 0xd reason 2:13 flags 0
+[ 1164.837260]: exit: pid 1743 bash status 0x100
+[ 1164.845035]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20381] interface: en0 (skipped: 0)
+so_gencnt: 7288 t_state: ESTABLISHED process: sshd-session:1742 Duration: 29.010 sec Conn_Time: 0.007 sec bytes in/out: 3389/7518 pkts in/out: 15/26 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 13.656 ms rttvar: 13.687 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0x82d59850tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20381] interface: en0 (skipped: 0)
+so_gencnt: 7288 t_state: ESTABLISHED process: sshd-session:1742 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1164.845774]: exit: pid 1742 sshd-session status 0xff00
+[ 1164.864209]: exit: pid 1736 sshd-session status 0xff00
+[ 1165.876838]: UKE GPU1: H1098 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1166.533347]: uke-heartbeat 566
+[ 1166.620329]: UKE TCH: hb f13621 ok13621 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1166.748244]: exec: pid 1851 xpcproxy
+[ 1166.749110]: xpcproxy[1851] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1166.756778]: exit: pid 1613 mdworker_shared status 0x9 reason 2:9 flags 0
+[ 1166.757164]: exit: pid 1554 mdworker_shared status 0x9 reason 2:9 flags 0
+[ 1166.759775]: exec: pid 1851 seputil
+[ 1166.760024]: exit: pid 1851 xpcproxy status 0
+[ 1166.760805]: seputil[1851] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4fe1b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1166.784068]: exit: pid 1851 seputil status 0
+[ 1167.879120]: UKE GPU1: H1100 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1168.534617]: uke-heartbeat 567
+[ 1169.881532]: UKE GPU1: H1102 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1170.536691]: uke-heartbeat 568
+[ 1171.883696]: UKE GPU1: H1104 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1172.537254]: uke-heartbeat 569
+[ 1173.885089]: UKE GPU1: H1106 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1174.538271]: uke-heartbeat 570
+[ 1175.842865]: UKE WIFI STATS: stage=14 scans=35 frames=26646 beacons=0 bss=29 err=0 primary=present
+[ 1175.842884]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1175839 stuck=3ms
+[ 1175.842890]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1175.842899]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1175.842954]: UKE WIFI DIAG: open error 2
+[ 1175.886543]: UKE GPU1: H1108 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1176.540355]: uke-heartbeat 571
+[ 1176.793053]: exec: pid 1852 xpcproxy
+[ 1176.794157]: xpcproxy[1852] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1176.808362]: exec: pid 1852 seputil
+[ 1176.808690]: exit: pid 1852 xpcproxy status 0
+[ 1176.809025]: seputil[1852] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc68c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1176.824271]: exit: pid 1852 seputil status 0
+[ 1177.118320]: UKE TCH: hb f13628 ok13628 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1177.889793]: UKE GPU1: H1110 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1178.540997]: uke-heartbeat 572
+[ 1178.888243]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1178.888257]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1179.891890]: UKE GPU1: H1112 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1180.543088]: uke-heartbeat 573
+[ 1181.893867]: UKE GPU1: H1114 R1 I0 F0 ra89/a89 f1ac4 g1 s400 G0 q12336
+[ 1182.545155]: uke-heartbeat 574
+[ 1183.896209]: UKE GPU1: H1116 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1183.896502]: UKE GPU2: S InstalP0 x28991 c28949 f0 l4/0 g30 u159      
+[ 1184.547220]: uke-heartbeat 575
+[ 1185.897303]: UKE GPU1: H1118 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1185.898206]: UKE GPU2: S InstalP0 x28993 c28951 f0 l4/0 g30 u159      
+[ 1186.549282]: uke-heartbeat 576
+[ 1186.829276]: exec: pid 1853 xpcproxy
+[ 1186.830284]: xpcproxy[1853] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1186.839901]: exec: pid 1853 seputil
+[ 1186.840104]: exit: pid 1853 xpcproxy status 0
+[ 1186.841790]: seputil[1853] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1186.870436]: exit: pid 1853 seputil status 0
+[ 1187.625838]: UKE TCH: hb f13635 ok13635 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1187.900296]: UKE GPU1: H1120 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1188.551346]: uke-heartbeat 577
+[ 1189.902708]: UKE GPU1: H1122 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1190.553393]: uke-heartbeat 578
+[ 1191.905737]: UKE GPU1: H1124 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1192.082974]: exit: pid 1725 mdworker_shared status 0x9 reason 2:9 flags 0
+[ 1192.555435]: uke-heartbeat 579
+[ 1193.907810]: UKE GPU1: H1126 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1194.557501]: uke-heartbeat 580
+[ 1195.844997]: UKE WIFI STATS: stage=14 scans=35 frames=26646 beacons=0 bss=29 err=0 primary=present
+[ 1195.845045]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1195842 stuck=2ms
+[ 1195.845064]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1195.845103]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1195.845226]: UKE WIFI DIAG: open error 2
+[ 1195.910223]: UKE GPU1: H1128 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1196.559567]: uke-heartbeat 581
+[ 1196.883436]: exec: pid 1854 xpcproxy
+[ 1196.884231]: xpcproxy[1854] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1196.895590]: exec: pid 1854 seputil
+[ 1196.895840]: exit: pid 1854 xpcproxy status 0
+[ 1196.896365]: seputil[1854] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc68c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1196.920200]: exit: pid 1854 seputil status 0
+[ 1197.912765]: UKE GPU1: H1130 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1198.129469]: UKE TCH: hb f13642 ok13642 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1198.561634]: uke-heartbeat 582
+[ 1199.915392]: UKE GPU1: H1132 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1200.563710]: uke-heartbeat 583
+[ 1201.275769]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:20973] interface: en0 (skipped: 0)
+so_gencnt: 7382 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbc582f51
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:20973] interface: en0 (skipped: 0)
+so_gencnt: 7382 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbc582f51
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:20973] interface: en0 (skipped: 0)
+so_gencnt: 7382 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 4.0 ms rttvar: 2.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xbc582f51exec: pid 1855 xpcproxy
+[ 1201.286516]: xpcproxy[1855] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1201.300123]: exec: pid 1855 sshd-keygen-wrap
+[ 1201.300429]: exit: pid 1855 xpcproxy status 0
+[ 1201.300778]: sshd-keygen-wrap[1855] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1201.326158]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1855 sshd
+[ 1201.327004]: exit: pid 1855 sshd-keygen-wrap status 0
+[ 1201.327351]: sshd[1855] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc68c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1201.368371]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1855 sshd-session
+[ 1201.368835]: exit: pid 1855 sshd status 0
+[ 1201.369212]: sshd-session[1855] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1201.374497]: exit: pid 1856 sshd status 0
+[ 1201.405014]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1857 sshd-auth
+[ 1201.405759]: exit: pid 1857 sshd-session status 0
+[ 1201.406515]: sshd-auth[1857] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1201.439092]: Sandbox apply: sshd-auth[1857] com.openssh.sshdexit: pid 1857 sshd-auth status 0
+[ 1201.714634]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1859 zsh
+[ 1201.715016]: exit: pid 1859 sshd-session status 0
+[ 1201.741754]: exit: pid 1860 zsh status 0
+[ 1201.746463]: exec: pid 1861 base64
+[ 1201.746709]: exit: pid 1861 zsh status 0
+[ 1201.749139]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1862 sh
+[ 1201.749692]: exit: pid 1862 zsh status 0
+[ 1201.756137]: exit: pid 1861 base64 status 0
+[ 1201.761398]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1862 bash
+[ 1201.762052]: exit: pid 1862 sh status 0
+[ 1201.771913]: exit: pid 1863 bash status 0
+[ 1201.773125]: exec: pid 1865 head
+[ 1201.773239]: exit: pid 1865 bash status 0
+[ 1201.775026]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1864 sudo
+[ 1201.775821]: exit: pid 1864 bash status 0
+[ 1201.917067]: UKE GPU1: H1134 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1202.139181]: apfs_keybag_init:2877: failed to initialize volume keybag, err = 2
+[ 1202.148444]: exec: pid 1866 dmesg
+[ 1202.148702]: exit: pid 1866 sudo status 0
+[ 1202.164764]: exit: pid 1865 head status 0
+[ 1202.166548]: exit: pid 1866 dmesg status 0xd reason 2:13 flags 0
+[ 1202.171781]: exit: pid 1864 sudo status 0xd reason 2:13 flags 0
+[ 1202.175700]: exit: pid 1867 bash status 0
+[ 1202.178387]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1868 sudo
+[ 1202.178798]: exit: pid 1868 bash status 0
+[ 1202.182934]: exec: pid 1869 grep
+[ 1202.183182]: exit: pid 1869 bash status 0
+[ 1202.231032]: exec: pid 1870 dmesg
+[ 1202.231305]: exit: pid 1870 sudo status 0
+[ 1202.256666]: exit: pid 1870 dmesg status 0
+[ 1202.261767]: exit: pid 1868 sudo status 0
+[ 1202.265219]: exit: pid 1869 grep status 0
+[ 1202.269244]: exit: pid 1871 bash status 0
+[ 1202.269691]: exec: pid 1873 tail
+[ 1202.269812]: exit: pid 1873 bash status 0
+[ 1202.271919]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1872 sudo
+[ 1202.272756]: exit: pid 1872 bash status 0
+[ 1202.349951]: exec: pid 1874 dmesg
+[ 1202.350228]: exit: pid 1874 sudo status 0
+[ 1202.379029]: exit: pid 1874 dmesg status 0
+[ 1202.386661]: exit: pid 1872 sudo status 0
+[ 1202.388187]: exit: pid 1873 tail status 0
+[ 1202.394199]: exec: pid 1875 log
+[ 1202.394497]: exit: pid 1875 bash status 0
+[ 1202.395097]: exec: pid 1876 tail
+[ 1202.395329]: exit: pid 1876 bash status 0
+[ 1202.565764]: uke-heartbeat 584
+[ 1203.918686]: UKE GPU1: H1136 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1203.918940]: UKE GPU2: S InstalP0 x28997 c28955 f0 l4/0 g30 u159      
+[ 1204.567811]: uke-heartbeat 585
+[ 1205.921012]: UKE GPU1: H1138 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1206.569871]: uke-heartbeat 586
+[ 1206.933965]: exec: pid 1877 xpcproxy
+[ 1206.934617]: xpcproxy[1877] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc68c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1206.944511]: exec: pid 1877 seputil
+[ 1206.944882]: exit: pid 1877 xpcproxy status 0
+[ 1206.945236]: seputil[1877] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1206.965533]: exit: pid 1877 seputil status 0
+[ 1207.692581]: exit: pid 1875 log status 0
+[ 1207.694749]: exit: pid 1876 tail status 0
+[ 1207.699064]: exec: pid 1879 head
+[ 1207.699143]: exit: pid 1879 bash status 0
+[ 1207.699203]: exec: pid 1878 memory_pressure
+[ 1207.699307]: exit: pid 1878 bash status 0
+[ 1207.699964]: head[1879] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4da7b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1207.700288]: memory_pressure[1878] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d6eb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1207.706751]: exit: pid 1878 memory_pressure status 0
+[ 1207.710823]: exit: pid 1879 head status 0
+[ 1207.713990]: exec: pid 1880 ioreg
+[ 1207.714065]: exit: pid 1880 bash status 0
+[ 1207.714866]: ioreg[1880] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc554cb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1207.716011]: exec: pid 1881 head
+[ 1207.716071]: exit: pid 1881 bash status 0
+[ 1207.716457]: head[1881] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1207.751293]: exit: pid 1880 ioreg status 0
+[ 1207.753187]: exit: pid 1881 head status 0
+[ 1207.757452]: exec: pid 1884 head
+[ 1207.757595]: exit: pid 1884 bash status 0
+[ 1207.758550]: head[1884] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d94b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1207.759008]: exec: pid 1883 grep
+[ 1207.759212]: exec: pid 1882 ioreg
+[ 1207.759233]: exit: pid 1883 bash status 0
+[ 1207.759430]: exit: pid 1882 bash status 0
+[ 1207.830126]: exit: pid 1882 ioreg status 0
+[ 1207.832227]: exit: pid 1883 grep status 0
+[ 1207.832227]: exit: pid 1884 head status 0
+[ 1207.838589]: exec: pid 1886 head
+[ 1207.838844]: exit: pid 1886 bash status 0
+[ 1207.839008]: exec: pid 1885 system_profiler
+[ 1207.839222]: exit: pid 1885 bash status 0
+[ 1207.885100]: exec: pid 1887 system_profiler
+[ 1207.923681]: UKE GPU1: H1140 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1208.259328]: exit: pid 1887 system_profiler status 0
+[ 1208.570380]: uke-heartbeat 587
+[ 1208.615644]: exit: pid 1885 system_profiler status 0
+[ 1208.617913]: exit: pid 1886 head status 0
+[ 1208.624061]: exec: pid 1890 grep
+[ 1208.624100]: exec: pid 1888 ps
+[ 1208.624205]: exit: pid 1890 bash status 0
+[ 1208.624357]: exit: pid 1888 bash status 0
+[ 1208.625152]: exec: pid 1889 grep
+[ 1208.625348]: exit: pid 1889 bash status 0
+[ 1208.627438]: exec: pid 1891 head
+[ 1208.627646]: exit: pid 1891 bash status 0
+[ 1208.661728]: UKE TCH: hb f13649 ok13649 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1208.931098]: exit: pid 1888 ps status 0
+[ 1208.933035]: exit: pid 1889 grep status 0
+[ 1208.934178]: exit: pid 1890 grep status 0
+[ 1208.935739]: exit: pid 1891 head status 0
+[ 1208.940991]: exec: pid 1892 uptime
+[ 1208.941207]: exit: pid 1892 bash status 0
+[ 1208.966798]: exit: pid 1892 uptime status 0
+[ 1208.970301]: exec: pid 1893 sysctl
+[ 1208.970421]: exit: pid 1893 bash status 0
+[ 1208.976890]: exit: pid 1893 sysctl status 0
+[ 1208.978621]: exit: pid 1862 bash status 0
+[ 1208.980544]: exit: pid 1859 zsh status 0
+[ 1208.987254]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:20973] interface: en0 (skipped: 0)
+so_gencnt: 7382 t_state: ESTABLISHED process: sshd-session:1858 Duration: 7.712 sec Conn_Time: 0.004 sec bytes in/out: 3901/5882 pkts in/out: 14/31 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 11.875 ms rttvar: 9.062 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0xbc582f51tcp_connection_summary [192.168.0.76:22<->192.168.0.46:20973] interface: en0 (skipped: 0)
+so_gencnt: 7382 t_state: ESTABLISHED process: sshd-session:1858 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1208.990293]: exit: pid 1858 sshd-session status 0xff00
+[ 1209.008141]: exit: pid 1855 sshd-session status 0xff00
+[ 1209.011308]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1209.011318]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1209.925906]: UKE GPU1: H1142 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1210.572458]: uke-heartbeat 588
+[ 1211.929286]: UKE GPU1: H1144 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1212.573581]: uke-heartbeat 589
+[ 1213.473517]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:60081] interface: en0 (skipped: 0)
+so_gencnt: 7405 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa0c5503c
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:60081] interface: en0 (skipped: 0)
+so_gencnt: 7405 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa0c5503c
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:60081] interface: en0 (skipped: 0)
+so_gencnt: 7405 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 6.0 ms rttvar: 3.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0xa0c5503cexec: pid 1894 xpcproxy
+[ 1213.500659]: exec: pid 1894 sshd-keygen-wrap
+[ 1213.500856]: exit: pid 1894 xpcproxy status 0
+[ 1213.535016]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1894 sshd
+[ 1213.535875]: exit: pid 1894 sshd-keygen-wrap status 0
+[ 1213.580172]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1894 sshd-session
+[ 1213.581035]: exit: pid 1894 sshd status 0
+[ 1213.584660]: exit: pid 1895 sshd status 0
+[ 1213.608353]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1896 sshd-auth
+[ 1213.609171]: exit: pid 1896 sshd-session status 0
+[ 1213.636194]: Sandbox apply: sshd-auth[1896] com.openssh.sshdexit: pid 1896 sshd-auth status 0
+[ 1213.931364]: UKE GPU1: H1146 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1213.948523]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1898 zsh
+[ 1213.949194]: exit: pid 1898 sshd-session status 0
+[ 1213.966617]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1898 bash
+[ 1213.967380]: exit: pid 1898 zsh status 0
+[ 1213.985326]: exec: pid 1900 head
+[ 1213.985456]: exit: pid 1900 bash status 0
+[ 1213.986394]: exec: pid 1899 system_profiler
+[ 1213.986662]: exit: pid 1899 bash status 0
+[ 1214.038422]: exec: pid 1901 system_profiler
+[ 1214.514953]: exit: pid 1901 system_profiler status 0
+[ 1214.575646]: uke-heartbeat 590
+[ 1214.608113]: exit: pid 1899 system_profiler status 0
+[ 1214.610328]: exit: pid 1900 head status 0
+[ 1214.618089]: exec: pid 1902 sysctl
+[ 1214.618293]: exec: pid 1904 head
+[ 1214.618382]: exit: pid 1902 bash status 0
+[ 1214.618400]: exit: pid 1904 bash status 0
+[ 1214.618753]: exec: pid 1903 grep
+[ 1214.619007]: exit: pid 1903 bash status 0
+[ 1214.660752]: [bluetooth tty] power=1 error=0 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE speed=3000000
+[ 1214.660829]: [bluetooth] power=1 state=2 error=0 baud=3000000 soc=40140120 rom=102 firmware=BTFW.MOSELLE.1.2.0-00268.2-PATCHZ-1.78998.3 NVM_LABEL:BTFW.MOSE
+[ 1214.732764]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1214.732788]: Failed attempt to set vm.enforce_shared_cache_dir sysctl
+[ 1214.758706]: sysctl:1902 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1902 sysctl net.restricted_port.verbose: 1023 -> 1023)sysctl:1902 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1902 sysctl net.restricted_port.verbose: 600 -> 600)sysctl:1902 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1902 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1902 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1902 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1902 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1902 sysctl net.restricted_port.verbose: 49152 -> 49152)sysctl:1902 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1902 sysctl net.restricted_port.verbose: 65535 -> 65535)sysctl:1902 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:1902 sysctl net.inet.tcp.mptcp_preferred_version: 1 -> 1)sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_ip6_forwarding entry: ip6_forwarding is 0sysctl:sysctl_ip6_forwarding return: ip6_forwarding is 0 and error is 0sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1214.803987]: sysctl:sysctl_nd6_debug return: nd6_debug is 0 and error is 0
+[ 1214.806694]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1214.806716]: sysctl:sysctl_rt_verbose return: verbose is 0 and error is 0
+[ 1214.816927]: sysctl:1902 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1902 sysctl net.restricted_port.test_entitlement: 0 -> 0)sysctl:1902 sysctl net.restricted_port.test_superuser: 0 -> 0)sysctl:1902 sysctl net.restricted_port.test_superuser: 0 -> 0)exit: pid 1902 sysctl status 0
+[ 1214.860806]: exit: pid 1903 grep status 0
+[ 1214.862688]: exit: pid 1904 head status 0
+[ 1214.868415]: exec: pid 1905 memory_pressure
+[ 1214.868695]: exit: pid 1905 bash status 0
+[ 1214.869405]: exec: pid 1906 tail
+[ 1214.869620]: exit: pid 1906 bash status 0
+[ 1214.875841]: exit: pid 1905 memory_pressure status 0
+[ 1214.881796]: exit: pid 1906 tail status 0
+[ 1214.888530]: exec: pid 1909 head
+[ 1214.888602]: exec: pid 1907 ioreg
+[ 1214.888657]: exit: pid 1909 bash status 0
+[ 1214.888872]: exit: pid 1907 bash status 0
+[ 1214.890254]: exec: pid 1908 grep
+[ 1214.890500]: exit: pid 1908 bash status 0
+[ 1214.967778]: exit: pid 1907 ioreg status 0
+[ 1214.969328]: exit: pid 1908 grep status 0
+[ 1214.969682]: exit: pid 1909 head status 0
+[ 1214.975445]: exec: pid 1910 log
+[ 1214.975705]: exit: pid 1910 bash status 0
+[ 1214.975891]: exec: pid 1911 tail
+[ 1214.976108]: exit: pid 1911 bash status 0
+[ 1215.847325]: UKE WIFI STATS: stage=14 scans=35 frames=26701 beacons=0 bss=29 err=0 primary=present
+[ 1215.847353]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1215843 stuck=4ms
+[ 1215.847361]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1215.847378]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1215.847420]: UKE WIFI DIAG: open error 2
+[ 1215.932072]: UKE GPU1: H1148 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1216.577460]: uke-heartbeat 591
+[ 1216.974628]: exec: pid 1912 xpcproxy
+[ 1216.975577]: xpcproxy[1912] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc51e2b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1216.988525]: exec: pid 1912 seputil
+[ 1216.988708]: exit: pid 1912 xpcproxy status 0
+[ 1216.989063]: seputil[1912] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5254b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1217.003065]: exit: pid 1912 seputil status 0
+[ 1217.934639]: UKE GPU1: H1150 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1218.579196]: uke-heartbeat 592
+[ 1218.589061]: exit: pid 1910 log status 0
+[ 1218.590274]: exit: pid 1911 tail status 0
+[ 1218.596456]: exec: pid 1914 tail
+[ 1218.596456]: exec: pid 1913 log
+[ 1218.596692]: exit: pid 1914 bash status 0
+[ 1218.596706]: exit: pid 1913 bash status 0
+[ 1218.597072]: log[1913] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e3fb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1218.597437]: tail[1914] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4e06b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1219.202475]: UKE TCH: hb f13656 ok13656 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1219.937288]: UKE GPU1: H1152 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1220.579541]: uke-heartbeat 593
+[ 1221.938206]: UKE GPU1: H1154 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1222.581380]: uke-heartbeat 594
+[ 1223.940501]: UKE GPU1: H1156 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1224.582551]: uke-heartbeat 595
+[ 1225.942832]: UKE GPU1: H1158 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1226.584609]: uke-heartbeat 596
+[ 1227.016764]: exec: pid 1915 xpcproxy
+[ 1227.017435]: xpcproxy[1915] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc51e2b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1227.026854]: exec: pid 1915 seputil
+[ 1227.027198]: exit: pid 1915 xpcproxy status 0
+[ 1227.027544]: seputil[1915] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5254b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1227.043304]: exit: pid 1915 seputil status 0
+[ 1227.486060]: tx_flush:1344: disk2 xid 13562 tx stats: # 1800 owait 31 468us finish 1810 bar2 1800 f 112 enter 8 fq 22 185 72us close 0us prep 83us flush 801us
+[ 1227.945717]: UKE GPU1: H1160 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1228.584922]: uke-heartbeat 597
+[ 1229.495449]: exit: pid 1724 mdworker_shared status 0x9 reason 2:9 flags 0
+[ 1229.670295]: exec: pid 1916 xpcproxy
+[ 1229.670910]: xpcproxy[1916] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc51e2b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1229.691051]: exec: pid 1916 mdworker_shared
+[ 1229.691279]: exit: pid 1916 xpcproxy status 0
+[ 1229.691686]: mdworker_shared[1916] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5254b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1229.788933]: UKE TCH: hb f13663 ok13663 c0 hid828 1067,19313 drv1 rpt828 r0 edge0 0/0 irq0 bad29 rec0
+[ 1229.822189]: Sandbox apply: mdworker_shared[1916] <bytes>UKE GPU1: H1162 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1230.587001]: uke-heartbeat 598
+[ 1231.948351]: UKE GPU1: H1164 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1232.589075]: uke-heartbeat 599
+[ 1233.951027]: UKE GPU1: H1166 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1234.087212]: exit: pid 1913 log status 0
+[ 1234.089580]: exit: pid 1914 tail status 0
+[ 1234.096508]: exec: pid 1917 log
+[ 1234.096808]: exit: pid 1917 bash status 0
+[ 1234.097423]: exec: pid 1918 tail
+[ 1234.097633]: exit: pid 1918 bash status 0
+[ 1234.097770]: log[1917] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4d6eb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1234.098408]: tail[1918] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc4da7b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1234.109874]: exit: pid 1918 tail status 0x100
+[ 1234.591120]: uke-heartbeat 600
+[ 1235.473889]: exit: pid 1917 log status 0xd reason 2:13 flags 0
+[ 1235.476086]: exit: pid 1898 bash status 0x100
+[ 1235.480603]: tcp_connection_summary (tcp_close:1820)[192.168.0.76:22<->192.168.0.46:60081] interface: en0 (skipped: 0)
+so_gencnt: 7405 t_state: ESTABLISHED process: sshd-session:1897 Duration: 22.007 sec Conn_Time: 0.006 sec bytes in/out: 3405/10874 pkts in/out: 15/31 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 15.718 ms rttvar: 18.625 ms base rtt: 2 ms so_error: 54 svc/tc: 0 flow: 0xa0c5503ctcp_connection_summary [192.168.0.76:22<->192.168.0.46:60081] interface: en0 (skipped: 0)
+so_gencnt: 7405 t_state: ESTABLISHED process: sshd-session:1897 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 1/0 AccECN (client/server): Disabled/Not requested
+[ 1235.483729]: exit: pid 1897 sshd-session status 0xff00
+[ 1235.495745]: exit: pid 1894 sshd-session status 0xff00
+[ 1235.848826]: UKE WIFI STATS: stage=14 scans=35 frames=26709 beacons=0 bss=29 err=0 primary=present
+[ 1235.848875]: UKE WIFI WHERE: kind=0 fn=0 depth=0 ms=1235844 stuck=4ms
+[ 1235.848894]: UKE WIFI WPSS: stage=14 err=0 ipcc=110 slavebits=6 items=780 qmp=5892 rsc=197120 adsp=8036 ready=90 in=104 out=81 ch=16385 unserved=1 scm=0/0 votes=2312
+[ 1235.848993]: UKE WIFI TEXT: open: LOOPBACK_CTL_WPSS
+[ 1235.849104]: UKE WIFI DIAG: open error 2
+[ 1235.953941]: UKE GPU1: H1168 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1236.593084]: uke-heartbeat 601
+[ 1237.050819]: exec: pid 1919 xpcproxy
+[ 1237.052673]: xpcproxy[1919] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1237.072334]: exec: pid 1919 seputil
+[ 1237.072677]: exit: pid 1919 xpcproxy status 0
+[ 1237.073217]: seputil[1919] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc68c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1237.092324]: exit: pid 1919 seputil status 0
+[ 1237.956972]: UKE GPU1: H1170 R1 I0 F0 rab9/ab9 f1ac5 g1 s400 G0 q12337
+[ 1238.595168]: uke-heartbeat 602
+[ 1239.015015]: tcp connect incoming: [192.168.0.76:22<->192.168.0.46:60319] interface: en0 (skipped: 0)
+so_gencnt: 7432 t_state: SYN_RCVD process: launchd:1 SYN in/out: 1/0 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x87e3d10c
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp connected: [192.168.0.76:22<->192.168.0.46:60319] interface: en0 (skipped: 0)
+so_gencnt: 7432 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x87e3d10c
+so_qlimit: 128 so_qlen: 1 so_incqlen: 1 tcp accept: [192.168.0.76:22<->192.168.0.46:60319] interface: en0 (skipped: 0)
+so_gencnt: 7432 t_state: ESTABLISHED process: launchd:1 SYN in/out: 1/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 6.0 ms rttvar: 3.0 ms base_rtt: 2 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x87e3d10cexec: pid 1920 xpcproxy
+[ 1239.024431]: xpcproxy[1920] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1239.036411]: exec: pid 1920 sshd-keygen-wrap
+[ 1239.036763]: exit: pid 1920 xpcproxy status 0
+[ 1239.037495]: sshd-keygen-wrap[1920] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520ca5406ecb. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1239.068206]: process_is_plugin_host: running binary "sshd" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1920 sshd
+[ 1239.069119]: exit: pid 1920 sshd-keygen-wrap status 0
+[ 1239.069550]: sshd[1920] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc68c5b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1239.113013]: process_is_plugin_host: running binary "sshd-session" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1920 sshd-session
+[ 1239.113450]: exit: pid 1920 sshd status 0
+[ 1239.113843]: sshd-session[1920] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5513b. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1239.119207]: exit: pid 1921 sshd status 0
+[ 1239.150028]: process_is_plugin_host: running binary "sshd-auth" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1922 sshd-auth
+[ 1239.150788]: exit: pid 1922 sshd-session status 0
+[ 1239.151550]: sshd-auth[1922] triggered unnest of range 0x1ea000000->0x1f2000000 of DYLD shared region in VM map 0x1a5b520d3dc5a8db. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+[ 1239.159245]: UKE WIFI AHB: wifi: rx refill free 1055
+[ 1239.159250]: UKE WIFI AHB: wifi: rx rings waiting 0 0 0 0; mon status 0; queued 0, dropped 0
+[ 1239.183093]: Sandbox apply: sshd-auth[1922] com.openssh.sshdexit: pid 1922 sshd-auth status 0
+[ 1239.471949]: process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zshexec: pid 1924 zsh
+[ 1239.472310]: exit: pid 1924 sshd-session status 0
+[ 1239.500105]: exit: pid 1925 zsh status 0
+[ 1239.504488]: exec: pid 1926 base64
+[ 1239.504710]: exit: pid 1926 zsh status 0
+[ 1239.506902]: process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.shexec: pid 1927 sh
+[ 1239.507523]: exit: pid 1927 zsh status 0
+[ 1239.516843]: exit: pid 1926 base64 status 0
+[ 1239.519091]: process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bashexec: pid 1927 bash
+[ 1239.519769]: exit: pid 1927 sh status 0
+[ 1239.535156]: exit: pid 1928 bash status 0
+[ 1239.538704]: process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validationexec: pid 1929 sudo
+[ 1239.539572]: exit: pid 1929 bash status 0
+[ 1239.892514]: apfs_keybag_init:2877: failed to initialize volume keybag, err = 2
+[ 1239.903010]: exec: pid 1930 dmesg
+[ 1239.903266]: exit: pid 1930 sudo status 0

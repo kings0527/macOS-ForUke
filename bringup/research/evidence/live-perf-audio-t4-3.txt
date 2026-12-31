@@ -1,0 +1,40 @@
+---TIME---
+Thu Dec 31 02:14:23 PST 2026
+ 2:14  up 19 mins, 1 user, load averages: 1.49 2.93 6.64
+{ 1.49 2.93 6.64 }
+---TOP---
+Disks: 241413/5783M read, 71221/1888M written.
+
+PID   COMMAND          %CPU MEM    TIME     STATE   
+1755  log              66.2 51M+   00:10.43 running 
+1800  top              16.0 3665K+ 00:01.17 running 
+162   bluetoothd       4.5  11M    01:36.99 sleeping
+0     kernel_task      3.7  128K   01:54.27 running 
+595   nearbyd          0.6  5393K  00:16.25 sleeping
+511   sharingd         0.5  12M    00:15.83 sleeping
+174   loginwindow      0.4  16M-   00:02.43 sleeping
+1     launchd          0.3  23M    00:36.69 sleeping
+402   cfprefsd         0.3  3633K  00:05.62 sleeping
+163   notifyd          0.2  3761K  00:21.92 sleeping
+146   locationd        0.2  8225K  00:08.91 sleeping
+192   clocksyncd       0.2  2737K  00:03.09 sleeping
+141   launchservicesd  0.2  5457K- 00:03.71 sleeping
+126   mds              0.2  29M    00:13.40 sleeping
+252   searchpartyd     0.2  8049K  00:04.27 sleeping
+---AUDIO_PROFILER---
+Audio:
+
+    Devices:
+
+---DMESG_AUDIO---
+---LOG_WINDOWSERVER---
+log: invalid predicate:
+no such field: WindowServer
+---LOG_COREAUDIO---
+log: invalid predicate:
+no such field: coreaudiod
+---GPU---
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=59.2C early_wakes=103 therm_caps=0
+d0=1900/1900MHz d1=2611/2611MHz d2=2803/2803MHz l3=1593/1593MHz mem_tier=2 rec_mask=0xff rec_chg=0 d2_busy=9
+---DONE---
+

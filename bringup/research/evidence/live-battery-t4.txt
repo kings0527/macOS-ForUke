@@ -1,0 +1,67 @@
+---IOREG_SBATT---
++-o ShengBattery  <class ShengBattery, id 0x1000001a4, registered, matched, active, busy 0 (0 ms), retain 6>
+  | {
+  |   "InstantTimeToEmpty" = 65535
+  |   "MaxVoltage" = 4460
+  |   "Battery Serial" = "UKE-SM7675-8850"
+  |   "Chemistry" = "Li-poly"
+  |   "CurrentCapacity" = 17
+  |   "SmartChgRaw" = 0
+  |   "DeviceName" = "BP4Y"
+  |   "Hardware Serial Number" = "UKE-SM7675-8850"
+  |   "TimeRemaining" = 62
+  |   "ChargeLimitPct" = 0
+  |   "ChargeType" = "Fast"
+  |   "IOGeneralInterest" = "IOCommand is not serializable"
+  |   "AtCriticalLevel" = No
+  |   "Amperage" = 7133
+  |   "AppleRawCurrentCapacity" = 1430
+  |   "AvgTimeToFull" = 62
+  |   "ExternalConnected" = Yes
+  |   "ExternalChargeCapable" = Yes
+  |   "StateOfHealth" = 100
+  |   "ThermalLevel" = 0
+  |   "BatteryData" = {"AppleRawMaxCapacity"=8850,"Serial"="UKE-SM7675-8850","WeightedRa"=(58),"SocDecimal"=0,"Voltage"=3883,"Health"="Good","CycleCount"=25,"StateOfCharge"=17,"DesignCapacity"=8850,"NominalChargeCapacity"=8850,"Qmax"=(8850),"StateOfHealth"=100,"Battery Serial"="UKE-SM7675-8850","MaxCapacity"=100,"PermanentFailureStatus"=0,"CellVoltage"=(3883),"Authentic"=Yes}
+  |   "Health" = "Good"
+  |   "BatteryDataStale" = Yes
+  |   "BatteryInstalled" = Yes
+  |   "Serial" = "UKE-SM7675-8850"
+  |   "AppleRawExternalConnected" = Yes
+  |   "NominalChargeCapacity" = 8850
+  |   "SocDecimal" = 0
+  |   "FullyCharged" = No
+  |   "BatteryAuthentic" = Yes
+  |   "BatteryHealth" = "Good"
+  |   "MaxChargeCurrent" = 7900
+  |   "HasBattery" = Yes
+  |   "ErrorCondition" = "CommunicationError"
+  |   "DesignCycleCount9C" = 1000
+  |   "AdapterDetails" = {"MaxVoltage"=9620,"Watts"=34,"InputCurrentLimit"=4000,"Description"="MI FC2.0","Name"="34W MI FC2.0 Charger","Current"=78,"PdVerified"=Yes,"FamilyCode"=18446744073172697098,"LiveWatts"=34,"ChargePumpVoltage"=8749,"MaxCurrent"=4000,"AdapterVoltage"=8787,"MaxWatts"=33,"ChargePumpCurrent"=3866,"AdapterID"=42357,"IsWireless"=No,"FastChargeActive"=Yes,"Manufacturer"="Xiaomi"}
+  |   "MaxCapacity" = 100
+  |   "InstantAmperage" = 7133
+  |   "MaxErr" = 1
+  |   "DesignCapacity" = 8850
+  |   "AvgTimeToEmpty" = 65535
+  |   "Temperature" = 4100
+  |   "MaximumCapacityPercent" = 100
+  |   "IsCharging" = Yes
+  |   "PermanentFailureStatus" = 0
+  |   "Voltage" = 3883
+  |   "BatterySerialNumber" = "UKE-SM7675-8850"
+  |   "CycleCount" = 25
+  |   "InternalResistance" = 58
+  |   "VirtualTemperature" = 4100
+  |   "AppleRawMaxCapacity" = 8850
+  |   "OpenCircuitVoltage" = 3751
+  |   "Manufacturer" = "Xiaomi"
+  | }
+  | 
+  +-o AppleSmartBatteryPack  <class AppleSmartBatteryPack, id 0x1000001f2, registered, matched, active, busy 0 (0 ms), retain 6>
+      {
+        "AppleRawMaxCapacity" = 8850
+---IOREG_APPLEBATT---
+---CHARGE_LIMIT---
+kern.unixnu_charge_limit: 100
+---PMSET_XML---
+head: illegal line count -- 25\r
+

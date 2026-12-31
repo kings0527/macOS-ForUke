@@ -1,0 +1,85 @@
+{
+  "name": "candidate-7035h",
+  "base": {
+    "payload": "D:\\mipad\\build\\images-clean\\payload-clean-addon-7035g.img",
+    "payload_sha256": "ecaa9ed692af2ec880deb8af7a4aadd5ad15ea8373fa1ca55de7624624d9bff6",
+    "vendor_boot": "D:\\mipad\\build\\images-clean\\vendor_boot-clean-addon-7035g.img",
+    "vendor_boot_sha256": "1872606e607fa9fd788ab640a974e38eacd43dfbb34b77430f59d20cef30eafc",
+    "args_bytes": 997
+  },
+  "supplicant": {
+    "artifact_run": 46415350456,
+    "artifact_id": 15376153898,
+    "artifact_name": "wifi-userland",
+    "sha256": "25bb6aa37d497f8c3bae2d88454800b406d3167d1b7a7418193724e4b864166e",
+    "bytes": 792960,
+    "cdhash": "54313832c5dec7ecd33c58adaa7bfc96968abaae",
+    "signature_pages_verified_by_artifact": true
+  },
+  "addon": {
+    "base_entries": 34,
+    "new_entries": 3,
+    "entries": 37,
+    "bytes": 18188888,
+    "sha256": "d68b7197d11f07d2d5d50b3650f954d0f3f4d68c089456f4f6d0c860a7fafbff",
+    "appended": [
+      {
+        "name": "Library/LaunchDaemons/org.unixnu.wifi.supplicant.plist",
+        "mode": "0o644",
+        "bytes": 901
+      },
+      {
+        "name": "sbin/unixnu-wpa_supplicant",
+        "mode": "0o755",
+        "bytes": 792960
+      },
+      {
+        "name": "etc/wifi/wpa_supplicant.conf",
+        "mode": "0o644",
+        "bytes": 67
+      }
+    ]
+  },
+  "trustcache": {
+    "path": "kernel.macho.trustcache.with-supplicant",
+    "bytes": 451580,
+    "sha256": "382de5f6d0f03164a5aedceb29f02f81c390106b25548b1500d2ba3e91e977fc",
+    "segments": 4,
+    "owner_entries": 12,
+    "supplicant_added_to_owner": true
+  },
+  "payload": {
+    "path": "D:\\mipad\\.pi-board\\fields\\uke-wifi-bt-userland--field-1798703717300\\artifacts\\candidate-7035h\\payload-clean-addon-7035h.img",
+    "bytes": 83886080,
+    "sha256": "04047eb2c4e08aa898eef33a956878e1deed281c6a72da922569c02158ab51dd"
+  },
+  "vendor_boot": {
+    "path": "D:\\mipad\\.pi-board\\fields\\uke-wifi-bt-userland--field-1798703717300\\artifacts\\candidate-7035h\\vendor_boot-clean-addon-7035h.img",
+    "bytes": 100663296,
+    "sha256": "b4e88a856e848175d74295b1d65acb15c6debbdc6056481d95f88f76a0e43bcc"
+  },
+  "args_unchanged": "gpu-metal=2 native-ufs-mcq=0 -v -uketextconsole debug=0x14a uke-gic=0 armcpu-spi-ipi=1 armcpu-edge=1 kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-pm=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-unit-scale=2 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-legacy-phase=4 fb-bgra=1 fb-half=2 ca-triple-buffer=1 vsync=144 owner-dataprotect=1 gpu-addon=1 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 ethernet=1 battery=1 uke-wifi=3 dpu-scanout=2 gpu-power=9 gpu-dcvs=1 gpu-preempt=2 fb-gpu=1 cpufreq=4 edge-prime-cpu=7 platform-sleep=1 offline-apfs-load=1 apfs-boot-shim=1 offline-key-events=1 usb=1 adsp=2 touch=4 touch-hid=1 keyboard=1 backlight=1 buttons=1 disable-watchdogd=1 log=1 native-source-storage=1 native-ufs-root=1 pmgr=2 data-persist=2 aks=1 aks-sls=3 no-lc=1 cs-lazy=1 timebase-hz=24000000 smp=1 uke-stall-off=1 -no_slto_panic use_contiguous_hint=0 gpu-bundle-system=0 exec-log=1",
+  "checks": {
+    "addon_base_entries_byte_identical": true,
+    "addon_constraints_ok": true,
+    "trustcache_loader_structure_valid": true,
+    "trustcache_other_segments_identical": true,
+    "payload_only_addon_and_trustcache_differ": true,
+    "seed_adt_kernel_vroot_toml_unchanged": true,
+    "vendor_boot_7035g_rebuild_reproducible": true,
+    "vendor_boot_only_payload_differs": true
+  },
+  "launch_job": {
+    "plist_source": "D:\\mipad\\.pi-board\\fields\\uke-wifi-bt-userland--field-1798703717300\\artifacts\\wifi-upstream\\userland\\daemons\\org.unixnu.wifi.supplicant.plist",
+    "program": "/private/var/ngpu/sbin/unixnu-wpa_supplicant",
+    "program_union_alternative": "/usr/sbin/unixnu-wpa_supplicant",
+    "why_direct": "no logged proof the /private/var/ngpu/sbin -> /usr/sbin union mounted; direct path needs no mount; same file/trust",
+    "config": "/private/var/ngpu/etc/wifi/wpa_supplicant.conf",
+    "user": "root",
+    "run_at_load": true,
+    "keep_alive": true,
+    "stderr_stdout": "/var/log/unixnu-wifi.log"
+  },
+  "flash": "fastboot flash vendor_boot_a D:\\mipad\\.pi-board\\fields\\uke-wifi-bt-userland--field-1798703717300\\artifacts\\candidate-7035h\\vendor_boot-clean-addon-7035h.img ; fastboot set_active a ; fastboot reboot",
+  "rollback": "fastboot flash vendor_boot_a D:\\mipad\\build\\images-clean\\vendor_boot-clean-addon-7035g.img ; fastboot set_active a ; fastboot reboot"
+}

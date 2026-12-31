@@ -1,0 +1,11 @@
+{
+  "tag": "7035n",
+  "base": "D:\\mipad\\build\\images-clean\\payload-clean-addon-7035m.img",
+  "args_bytes": 1023,
+  "payload_sha256": "f1064ca5eec9430c8c6a284c3111a3e79b52b9ffaf9bc79f98cbe92e2bda8686",
+  "vendor_boot_sha256": "685d102be519633ede677c2e82bc6701931397b5fb9c8ee9ca1c5ff482188666",
+  "touch-hid": 2,
+  "uke-sensors": 0,
+  "addon_entries": 43,
+  "note": "7035n = 7035m with touch-hid=2; full args at 1023 bytes"
+}

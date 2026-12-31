@@ -1,0 +1,14 @@
+{
+  "tag": "7035m",
+  "base": "D:\\mipad\\build\\images-clean\\payload-clean-addon-7035l.img",
+  "args": "gpu-metal=2 native-ufs-mcq=0 -v -uketextconsole debug=0x14a uke-gic=0 armcpu-spi-ipi=1 armcpu-edge=1 kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-pm=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-unit-scale=2 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-legacy-phase=4 fb-bgra=1 fb-half=2 ca-triple-buffer=1 vsync=144 owner-dataprotect=1 gpu-addon=1 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 ethernet=1 battery=1 uke-wifi=3 dpu-scanout=2 gpu-power=9 gpu-dcvs=1 gpu-preempt=2 fb-gpu=1 cpufreq=4 edge-prime-cpu=7 platform-sleep=1 offline-apfs-load=1 apfs-boot-shim=1 offline-key-events=1 usb=1 adsp=2 touch=4 touch-hid=1 keyboard=1 backlight=1 buttons=1 disable-watchdogd=1 log=1 native-source-storage=1 native-ufs-root=1 pmgr=2 data-persist=2 aks=1 aks-sls=3 no-lc=1 cs-lazy=1 timebase-hz=24000000 smp=1 uke-stall-off=1 -no_slto_panic use_contiguous_hint=0 gpu-bundle-system=0 exec-log=1 bluetooth=1 uke-sensors=0",
+  "args_bytes": 1023,
+  "audio_cdhash": "c2f5570d31cdc715ee90f82a49e55a34e03365c8",
+  "audio_trust_segment": 3,
+  "audio_trust_index": 10,
+  "trustcache_entries_seg3": 13,
+  "trustcache_bytes": 451604,
+  "addon_entries": 43,
+  "payload_sha256": "649b5731fbcad953804488f91415f45ddf4d0e7d1bed4985dbae0720b5522ff4",
+  "vendor_boot_sha256": "dc6f8e43f5f6ab41b14e792a31aa9d44ba6614676eef3d2a65b660cec4b52a56"
+}

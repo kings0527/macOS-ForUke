@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 0 = off / normal charging; 60..100 = stop charge + bypass at this SoC.
+	     100 (default) is safe and only stops trickle charging at full.
+	     Change to 80 once ADSP is healthy (uke-sensors=0 or sensor pack) and
+	     the battery has charged above 80%, then kickstart the daemon:
+	       sudo defaults write /Library/Preferences/org.unixnu.charge-limit LimitPct -int 80
+	       sudo launchctl kickstart -k system/org.unixnu.charge-limit -->
+	<key>LimitPct</key>
+	<integer>100</integer>
+</dict>
+</plist>

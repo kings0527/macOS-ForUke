@@ -1,0 +1,14 @@
+{
+  "name": "candidate-7035i (Wi-Fi + BT)",
+  "base": "candidate-7035h",
+  "payload_sha256": "ce2bd8b22cb2f9d9ac173feec83ee04190e13ca1d31851d60cf6c1a6f315b5e2",
+  "payload_bytes": 83886080,
+  "vendor_boot_sha256": "d342141c9b4c085582c1d568f11c96b3167c2ea96a8855cc8fd5ee337ae944c9",
+  "vendor_boot_bytes": 100663296,
+  "args_bytes": 1009,
+  "added_arg": "bluetooth=1",
+  "args_tail": "u-bundle-system=0 exec-log=1 bluetooth=1",
+  "diff_vs_7035h": "unixnu.toml args only; addon/trustcache/kernel/seed byte-identical",
+  "flash": "fastboot flash vendor_boot_a D:\\mipad\\.pi-board\\fields\\uke-wifi-bt-userland--field-1798703717300\\artifacts\\candidate-7035h\\vendor_boot-clean-addon-7035i.img ; fastboot set_active a ; fastboot reboot",
+  "rollback": "flash vendor_boot-clean-addon-7035h.img (drop BT, keep Wi-Fi) or D:\\mipad\\build\\images-clean\\vendor_boot-clean-addon-7035g.img (baseline)"
+}

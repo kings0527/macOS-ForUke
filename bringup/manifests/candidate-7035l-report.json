@@ -1,0 +1,8 @@
+{
+  "tag": "7035l",
+  "base": "D:\\mipad\\build\\images-clean\\payload-clean-addon-7035k.img",
+  "args": "gpu-metal=2 native-ufs-mcq=0 -v -uketextconsole debug=0x14a uke-gic=0 armcpu-spi-ipi=1 armcpu-edge=1 kt_fixed_zones=120 offline-legacy-register=1 offline-legacy-gop=1 offline-legacy-pm=1 offline-hid-home=1 offline-hid-input=1 offline-legacy-unit-scale=2 offline-legacy-validate=1 offline-legacy-transfer=1 offline-legacy-cpu-present=1 offline-legacy-phase=4 fb-bgra=1 fb-half=2 ca-triple-buffer=1 vsync=144 owner-dataprotect=1 gpu-addon=1 offline-mobile-graphics-client=1 offline-mobile-graphics-load=1 ethernet=1 battery=1 uke-wifi=3 dpu-scanout=2 gpu-power=9 gpu-dcvs=1 gpu-preempt=2 fb-gpu=1 cpufreq=4 edge-prime-cpu=7 platform-sleep=1 offline-apfs-load=1 apfs-boot-shim=1 offline-key-events=1 usb=1 adsp=2 touch=4 touch-hid=1 keyboard=1 backlight=1 buttons=1 disable-watchdogd=1 log=1 native-source-storage=1 native-ufs-root=1 pmgr=2 data-persist=2 aks=1 aks-sls=3 no-lc=1 cs-lazy=1 timebase-hz=24000000 smp=1 uke-stall-off=1 -no_slto_panic use_contiguous_hint=0 gpu-bundle-system=0 exec-log=1 bluetooth=1",
+  "args_bytes": 1009,
+  "payload_sha256": "5d62b59455674c5a1f8c1adf76f95077a1eb80dee04dd25bdd6a175d334cdc83",
+  "vendor_boot_sha256": "592db85678211d52e7a8f076e73ab55cbcd6914a883533246b2a15b0b553d09c"
+}

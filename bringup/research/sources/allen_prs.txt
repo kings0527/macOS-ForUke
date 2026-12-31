@@ -1,0 +1,13 @@
+14	ci(linux): add ubuntu-latest XNU kernel build workflow and XNU 12377 Linux compat patches	TongHuaQWQ:feat/linux-kernel-ci	OPEN	2026-12-30T12:14:44Z
+13	perf(uke/ufs): enable UFSHCI 4.0 8-queue MCQ engine and lock-free slot pool	TongHuaQWQ:feat/uke-ufs4-mcq	OPEN	2026-12-13T14:01:07Z
+12	GpuPowerProbe: keep MetalPluginClassName=NativeAdrenoMetalDevice macOS	TongHuaQWQ:fix/macos-native-metal-v2-class-name	OPEN	2026-12-07T12:39:47Z
+11	package/ShengBattery: publish AppleSmartBatteryPack (ID=0) and Batter	TongHuaQWQ:fix/uke-battery-health-pack	OPEN	2026-12-06T16:31:30Z
+10	uke: add Xiaomi MiPPS (MI FC2.0) fast-charge auth and UCSI recovery	TongHuaQWQ:feat/uke-mipps-fastchg	OPEN	2026-12-06T12:55:32Z
+9	uke: add WCD939x internal microphone capture via TX SoundWire and Aud…	TongHuaQWQ:feat/uke-wcd939x-mic	OPEN	2026-12-06T12:04:09Z
+8	uke: enable R16 dynamic memory reclaim for 8 GB & 12 GB SKUs	TongHuaQWQ:pr/dynamic-memory-8g-12g	MERGED	2026-12-06T08:28:17Z
+7	uke: add 4x FS19xx speaker playback via AudioReach TDM and ShengAudio HAL	TongHuaQWQ:feat/uke-speakers	MERGED	2026-12-06T04:11:49Z
+6	fix(bluetooth): avoid 3 Mbaud IBS clock-gating drops and flush stuck …	TongHuaQWQ:fix/bt-noibs-txfifo-flush	MERGED	2026-12-03T14:21:14Z
+4	ci: extract the locked supplicant release before --check	ci/wifi-supplicant-shallow	MERGED	2026-11-07T19:49:18Z
+3	ci: shallow-clone the locked sources for the supplicant build	ci/wifi-supplicant-shallow	MERGED	2026-11-07T19:44:37Z
+2	ci: materialise the locked sources before the supplicant build	ci/wifi-supplicant-fix	MERGED	2026-11-07T19:37:35Z
+1	ci: build the signed native wpa_supplicant on macOS	ci/wifi-supplicant-main	MERGED	2026-11-07T19:34:49Z

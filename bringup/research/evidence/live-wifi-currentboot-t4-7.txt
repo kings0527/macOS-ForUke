@@ -1,0 +1,75 @@
+---AIRPORTD_CURRENT_BOOT---
+    "assoc_failure" = 2;
+2026-12-31 02:04:03.552 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Auto-join triggered (uuid=11044, addedAt=(null), params=trigger=retry (assoc), mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0)
+2026-12-31 02:04:03.552 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Will run request (qos=21, request=uuid=11044, addedAt=2027-12-31 02:04:03.552 -0800, params=trigger=retry (assoc), mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0
+2026-12-31 02:04:03.553 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Will NOT include supported 6GHz channels
+2026-12-31 02:04:03.557 Df airportd[206:2b5a] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET POWER] (pid=206 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en0 uuid=7C30F info=(null))
+2026-12-31 02:04:03.560 Df airportd[206:2a6e] [com.apple.WiFiManager:] [corewifi] END REQ [GET POWER] took 0.002833958s (pid=206 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en0 uuid=7C30F err=0 reply={
+2026-12-31 02:04:03.567 Df airportd[206:2ada] (WiFiPeerToPeer) [WiFiP2PXPCConnection 0x75c6e66850] -[WiFiP2PXPCConnection stop] endpointType=2 connection=0x0 callingQueue=com.apple.corewifi.auto-join.target targetQueue=com.apple.wifip2p.WiFiP2PAWDLStateMonitor
+2026-12-31 02:04:03.576 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Auto-join STARTED (uuid=11044, addedAt=2027-12-31 02:04:03.552 -0800, params=trigger=retry (assoc), mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=0)
+2026-12-31 02:04:03.599 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Known network 'wifi.network.ssid.iHangZhou' is deferrable (reason=DeferredTKIP, network=(iHangZhou - ssid=6948616e675a686f75 (4175626154), security=wpa2-personal-mixed, privateMAC=[9a:c8:3f:ca:02:f1 (2027-12-31 01:50:36.189 -0800), user=off (2027-12-28 21:11:03.568 -0800), netID={length = 32, bytes = 0x0feb69e9 79ff25a9 8c799bd3 91905267 ... b8b06570 5135a357 }], captive=[state=no, login=(null)], bbh=[(null) ((null))], hasCompletedMRSNOConnection=NO, assoc=2027-12-31 01:54:08.055 -0800 (user), disassoc=[2027-12-31 01:53:52.760 -0800 (0)], addedAt=[2027-12-31 01:50:36.188 -0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=d4:0d:ab:04:c3:12, channel=2g1/20, assoc=2027-12-31 01:54:08.076 -0800), (bssid=d6:0d:ab:34:c3:12, channel=5g44/20, assoc=2027-12-28 21:11:18.239 -0800)]))
+2026-12-31 02:04:03.600 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Already associated and network transition is not allowed (iHangZhou - ssid=6948616e675a686f75 (4175626154), bssid=d6:0d:ab:34:c3:12, security=wpa2-personal-mixed, rsn=[mcast=aes_ccm, bip=cmac_128, ucast={ aes_ccm }, auths={ psk }, mfp=capable, caps=0x80], wpa=[mcast=ccmp, ucast={ ccmp }, auths={ psk }], channel=5g44/20, cc=CN, rssi=-19, wasConnectedDuringSleep=0, bi=100, age=3391ms (522618964166), match=[iHangZhou - ssid=6948616e675a686f75 (4175626154), security=wpa2-personal-mixed, privateMAC=[9a:c8:3f:ca:02:f1 (2027-12-31 01:50:36.189 -0800), user=off (2027-12-28 21:11:03.568 -0800), netID={length = 32, bytes = 0x0feb69e9 79ff25a9 8c799bd3 91905267 ... b8b06570 5135a357 }], captive=[state=no, login=(null)], bbh=[(null) ((null))], hasCompletedMRSNOConnection=NO, assoc=2027-12-31 01:54:08.055 -0800 (user), disassoc=[2027-12-31 01:53:52.760 -0800 (0)], addedAt=[2027-12-31 01:50:36.188 -0800 (reason=WiFi Menu, vers=(null))], bssList=[(bssid=d4:0d:ab:04:c3:12, channel=2g1/20, assoc=2027-12-31 01:54:08.076 -0800), (bssid=d6:0d:ab:34:c3:12, channel=5g44/20, assoc=2027-12-28 21:11:18.239 -0800)]])
+2026-12-31 02:04:03.600 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Removing redundant auto-join request (uuid=177C4, addedAt=2027-12-28 21:11:18.351 -0800, params=trigger=aj_enabled, mode=default, preferredChannels=((null)), target=((null)), autoHotspot=0, throttled=1)
+2026-12-31 02:04:03.600 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Scheduling auto-join retry attempt in 238551ms (schedule=assoc, index=1 interval=(interval=240, count=1, BSSChannelsOnly=1, maxBSSChannelAge=604800, maxBSSChannelCount=3, passiveScan=1, dwellTime=110, autoHotspotFallback=0, includeAdjacent5GHzChannel=0, alwaysIncludeRemainingNon2GHzChannels=0, includeOnlyRemaining5GHzChannels=0, alwaysInclude6GHzPSCChannels=0))
+2026-12-31 02:04:03.605 Df airportd[206:3a4] [com.apple.WiFiManager:] SC: <airport[206]> _SC_callback: Changed keys: count[  6] key@[  2] = 'State:/Network/Interface/en0/AirPort/AutoJoinTimestamp'
+    "State:/Network/Interface/en0/AirPort/AutoJoinTimestamp",
+2026-12-31 02:04:03.605 Df airportd[206:2ad9] [com.apple.WiFiManager:] [corewifi] AUTO-JOIN: Auto-join COMPLETED (uuid=11044, duration=48ms, result=1, error=((null)), wasCancelled=0, wasRequeued=0, scanChannelCount=0, autoHotspot=[duration=0ms, result=0, error=((null))])
+2026-12-31 02:04:03.607 Df airportd[206:3a4] [com.apple.WiFiManager:] SC: <airport[206]> _SC_callback: Changed keys: count[  1] key@[  0] = 'State:/Network/Interface/en0/AirPort/Power Status'
+    "State:/Network/Interface/en0/AirPort/Power Status"
+2026-12-31 02:04:03.610 Df airportd[206:2b59] [com.apple.WiFiManager:] AutoJoin: <airport[206]> user: uke
+2026-12-31 02:04:03.621 Df airportd[206:3a4] [com.apple.WiFiManager:] SC: <airport[206]> _SC_callback: Changed keys: count[  1] key@[  0] = 'State:/Network/Interface/en0/AirPort/AutoJoinTimestamp'
+    "State:/Network/Interface/en0/AirPort/AutoJoinTimestamp"
+2026-12-31 02:04:03.679 Df airportd[206:3a4] [com.apple.WiFiManager:] SC: <airport[206]> _SC_callback: Changed keys: count[  3] key@[  0] = 'State:/Network/Interface/en0/AirPort/Power Status'
+    "State:/Network/Interface/en0/AirPort/Power Status",
+2026-12-31 02:04:03.680 Df airportd[206:2b59] [com.apple.WiFiManager:] Info: <airport[206]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en0, scanResultsCount=0, inProgress=1)
+2026-12-31 02:04:03.682 Df airportd[206:2b59] [com.apple.WiFiManager:] Info: <airport[206]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [EXIT] Report scanning state usage (interfaceName=en0, scanResultsCount=0, inProgress=1)
+2026-12-31 02:04:03.683 E  airportd[206:2b59] (IO80211) Failed to parse Cyclops IE (err=-3900, bssid=<private>)
+2026-12-31 02:04:03.683 E  airportd[206:2b59] (IO80211) Failed to parse Cyclops IE (err=-3900, bssid=<private>)
+2026-12-31 02:04:03.684 E  airportd[206:2b59] (IO80211) Failed to parse Cyclops IE (err=-3900, bssid=<private>)
+2026-12-31 02:04:03.719 Df airportd[206:2b59] (IO80211) Apple80211Scan:1522 @[526.093324] ifname['en0'], total time [0.037632]
+2026-12-31 02:04:03.722 Df airportd[206:2b59] [com.apple.WiFiManager:] Info: <airport[206]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [ENTER] Report scanning state usage (interfaceName=en0, scanResultsCount=49, inProgress=0)
+2026-12-31 02:04:03.722 Df airportd[206:2b59] [com.apple.WiFiManager:] Info: <airport[206]> -[CWXPCSubsystem reportScanningStateUsageMonitor:client:request:apple80211ScanResults:forInterface:]: [EXIT] Report scanning state usage (interfaceName=en0, scanResultsCount=49, inProgress=0)
+2026-12-31 02:04:03.726 Df airportd[206:29f1] [com.apple.WiFiManager:] [corewifi] BEGIN REQ [GET POWER] (pid=206 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en0 uuid=17A08 info=(null))
+2026-12-31 02:04:03.727 Df airportd[206:2b5a] [com.apple.WiFiManager:] [corewifi] END REQ [GET POWER] took 0.001035833s (pid=206 proc=airportd bundleID=com.apple.airport.airportd codesignID=com.apple.airport.airportd service=com.apple.corewlan-xpc qos=21 intf=en0 uuid=17A08 err=0 reply={
+2026-12-31 02:04:03.733 Df airportd[206:2b59] [com.apple.WiFiManager:] AutoJoin: <airport[206]> [atj] WiFi is associated to a network, will not show available networks UI
+    FaultReasonAlwaysOnLPASScanBudgetExceeded = 0;
+    FaultReasonDelayedAutoJoin = 0;
+    FaultReasonLowPowerBudgetExceeded = 0;
+    FaultReasonPrivateMACFallback = 0;
+    FaultReasonSleepPowerBudgetExceeded = 0;
+    JoinInterfaceRankingLatencyFromDriverAvailability = 0;
+    JoinIpConfigurationLatencyFromDriverAvailability = 0;
+    JoinLinkUpLatencyFromDriverAvailability = 0;
+    JoinLinkUpLatencySinceSessionStart = 0;
+    JoinReasonSettingsCount = 1;
+    JoinScanLatencyFromDriverAvailability = 0;
+    JoinStartedLatencyFromDriverAvailability = 472083;
+---AIRPORT_PREFS---
+{
+  "AirPortGlobalDebug" => 0
+  "AirPortUserLandDebug" => 0
+  "AwdlDebugFlags" => 0
+  "CoreCaptureDebugFlags" => 0
+  "Counter" => 2
+  "DeviceUUID" => "F73EC288-0964-403B-BD98-6E71D6B9297F"
+  "PowerEnabled" => true
+  "PreferredOrder" => [
+  ]
+  "PrivateMACAddressDeviceKey" => {length = 256, bytes = 0x076f4a289e7e9939cd8a4d27496b8683 ... dbd26d1d51ccdd23}
+  "PrivateMACAddressModeSystemSetting" => 0
+  "PrivateMACAddressRotationKey" => {length = 256, bytes = 0x6c8df421b4e4853f468bb3a99feb0d18 ... 7fe17f9b0ea80802}
+  "PrivateMACAddressRotationKeyTimestamp" => 2026-12-29 05:03:53 +0000
+  "Version" => 7200
+}
+---WIFI_PLIST_FIND---
+/Library/Preferences/com.apple.wifi.known-networks.plist
+/System/Volumes/Data/Library/Preferences/com.apple.wifi.known-networks.plist
+---MOUNTS---
+/dev/disk2s1 on /System/Volumes/Data (apfs, local, journaled)
+/private/var/ngpu/preboot on /System/Volumes/Preboot (bindfs, local, nosuid, read-only, union, nobrowse)
+/private/var/ngpu/lib on /usr/lib (bindfs, local, nosuid, read-only, union, nobrowse)
+/private/var/ngpu/sbin on /usr/sbin (bindfs, local, nosuid, read-only, union, nobrowse)
+/private/var/ngpu/bootshim on /System/Library/Filesystems/apfs.fs/Contents/Resources (bindfs, local, nosuid, read-only, union, nobrowse)
+---SYSCTL_WIFI---
+head: illegal line count -- 10\r
+

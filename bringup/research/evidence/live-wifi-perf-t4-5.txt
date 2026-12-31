@@ -1,0 +1,73 @@
+---TIME---
+Thu Dec 31 02:19:39 PST 2026
+ 2:19  up 24 mins, 1 user, load averages: 0.56 1.44 4.78
+{ 0.56 1.44 4.78 }
+---TOP---
+			keys: pid (default), command, cpu, cpu_me, cpu_others, csw,
+				time, threads, ports, mregion, mem, rprvt, purg, vsize, vprvt,
+				kprvt, kshrd, pgrp, ppid, state, uid, wq, faults, cow, user,
+				msgsent, msgrecv, sysbsd, sysmach, pageins, boosts, instrs, cycles
+		[-R | -r]
+		[-S]
+		[-s <delay>]
+		[-n <nprocs>]
+		[-stats <key(s)>]
+		[-pid <processid>]
+		[-user <username>]
+		[-U <username>]
+		[-u]
+		[-W]
+
+---MEM---
+total = 1024.00M  used = 213.88M  free = 810.12M  (encrypted)
+128960
+131072
+60
+Pages free:                                     8870.
+Pages active:                                 147170.
+Pages inactive:                               145309.
+Pages wired down:                             146670.
+File-backed pages:                            165727.
+Anonymous pages:                              129805.
+Pages occupied by compressor:                  19358.
+---WS_TIMEOUTS---
+54
+---WIFI_CONF---
+total 8
+drwxr-xr-x  3 root  wheel  96 Dec 28 21:03 .
+drwxr-xr-x  3 root  wheel  96 Dec 28 21:03 ..
+-rw-r--r--  1 root  wheel  67 Dec 28 21:03 wpa_supplicant.conf
+# Networks arrive from the native Wi-Fi control channel.
+ap_scan=1
+---WIFI_PREFS---
+## /Library/Preferences/SystemConfiguration/com.apple.wifi.plist
+## /Library/Preferences/SystemConfiguration/preferences.plist
+---AIRPORTD_LOG---
+    RoamPingPongLowRssiAndReassocOnly = 0;
+    RoamPingPongReassocOnly = 0;
+    WiFiInPoorLinkAssocPerc = 0;
+    WiFiJoinStateChangedCount = 1;
+    WiFiNetworkJoinFailure = 0;
+    WiFiNetworkJoinReason = Settings;
+    WiFiNetworkJoinResult = 1;
+    hasAssocToWiFi1 = 0;
+    hasAssocToWiFi2 = 0;
+    hasAssocToWiFi3 = 1;
+    hasAssocToWiFi4 = 0;
+    hasAssocToWiFi5 = 0;
+    hasAssocToWiFi6 = 0;
+    hasAssocToWiFi6E = 0;
+    hasAssocToWiFi7 = 0;
+    hasAttemptedJoinMRSNO = 0;
+    hasAttemptedJoinMRSNOFallback = 0;
+    hasAttemptedJoinRSNO = 0;
+    hasAttemptedJoinRSNOFallback = 0;
+    hasFailedJoinMRSNO = 0;
+    hasFailedJoinRSNO = 0;
+    inCoexRealTimeAtJoin = 0;
+    isAssociatedAtSessionStart = 0;
+2026-12-31 02:16:52.379 A  airportd[206:52b6] (CoreLocation) CL: CLInternalGetAuthorizationStatusForAppWithAuditToken
+2026-12-31 02:16:52.379 Df airportd[206:52b6] [com.apple.locationd.Core:Client] {"msg":"CLInternalGetAuthorizationStatusForAppWithAuditToken", "event":"activity"}
+---WIFI_TOOL---
+---DONE---
+

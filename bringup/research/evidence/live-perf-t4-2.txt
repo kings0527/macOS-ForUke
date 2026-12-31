@@ -1,0 +1,105 @@
+---TIME---
+Thu Dec 31 02:13:37 PST 2026
+ 2:13  up 18 mins, 1 user, load averages: 1.06 3.10 6.90
+---LOAD---
+{ 1.06 3.10 6.90 }
+total = 1024.00M  used = 220.75M  free = 803.25M  (encrypted)
+7712079872
+---GPU_DCVS---
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=54.4C early_wakes=101 therm_caps=0
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=55.2C early_wakes=101 therm_caps=0
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=55.2C early_wakes=101 therm_caps=0
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=54.4C early_wakes=101 therm_caps=0
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=61.5C early_wakes=101 therm_caps=0
+---CPU_SCHED---
+d0=1900/1900MHz d1=2572/1401MHz d2=2803/2803MHz l3=1593/1593MHz mem_tier=2 rec_mask=0xff rec_chg=0 d2_busy=1000
+d0=1900/1900MHz d1=2572/1401MHz d2=2803/2803MHz l3=1593/1593MHz mem_tier=2 rec_mask=0xff rec_chg=0 d2_busy=1000
+d0=1900/1900MHz d1=2572/1401MHz d2=2803/2803MHz l3=1593/1593MHz mem_tier=2 rec_mask=0xff rec_chg=0 d2_busy=1000
+---THERM---
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+---TOP---
+MemRegions: 61 total, 1168K resident, 292M private, 650M shared.
+PhysMem: 7137M used (2264M wired, 309M compressor), 213M unused.
+VM: 247T vsize, 9216M framework vsize, 4744(0) swapins, 18864(0) swapouts.
+Networks: packets: 326/68K in, 335/2120K out.
+Disks: 238659/5746M read, 70526/1865M written.
+
+PID   COMMAND          %CPU MEM    TIME     STATE   
+1673  top              18.5 3729K+ 00:01.56 running 
+162   bluetoothd       5.2  11M    01:34.87 sleeping
+138   opendirectoryd   3.4  11M+   00:15.60 sleeping
+0     kernel_task      3.4  128K+  01:52.92 running 
+595   nearbyd          0.7  5377K  00:15.92 sleeping
+1     launchd          0.4  23M+   00:36.24 sleeping
+511   sharingd         0.4  12M    00:15.56 sleeping
+1633  bash             0.3  1249K  00:00.05 sleeping
+163   notifyd          0.3  3745K  00:21.59 sleeping
+98    logd             0.2  16M+   00:15.71 sleeping
+146   locationd        0.2  8225K  00:08.82 sleeping
+192   clocksyncd       0.2  2737K  00:03.01 sleeping
+252   searchpartyd     0.1  8049K  00:04.20 sleeping
+135   thermalmonitord  0.0  2609K  00:01.06 sleeping
+402   cfprefsd         0.0  3585K+ 00:05.59 sleeping
+206   airportd         0.0  11M    00:31.45 sleeping
+1632  sshd-session     0.0  2817K+ 00:00.01 sleeping
+437   rapportd         0.0  10M    00:02.65 sleeping
+---PS---
+  PID  %CPU %MEM     ELAPSED COMM
+ 1679  65.9  0.0       00:00 find
+  162   6.8  0.3 02-05:10:35 /usr/sbin/bluetoothd
+  138   2.5  0.3 02-05:10:35 /usr/libexec/opendirectoryd
+    1   1.3  0.3 02-05:10:45 /sbin/launchd
+  595   0.9  0.2 02-05:10:14 /usr/libexec/nearbyd
+  511   0.8  0.4 02-05:10:21 /usr/libexec/sharingd
+ 1680   0.7  0.0       00:00 head
+ 1633   0.6  0.0       00:23 sh
+  163   0.2  0.1 02-05:10:35 /usr/sbin/notifyd
+   98   0.1  0.7 02-05:10:35 /usr/libexec/logd
+ 1413   0.0  0.1       05:22 /System/Library/PrivateFrameworks/SiriTTSService.framework/Versions/A/XPCServices/com.apple.SiriTTSService.TrialProxy.xpc/Contents/MacOS/com.apple.SiriTTSService.TrialProxy
+ 1412   0.0  0.1       05:23 /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.ComponentTagHelper.xpc/Contents/MacOS/com.apple.audio.ComponentTagHelper
+ 1411   0.0  0.0       05:25 head
+ 1410   0.0  1.0       05:25 say
+ 1407   0.0  0.2       05:31 /usr/libexec/audioanalyticsd
+ 1390   0.0  0.0       05:32 zsh
+ 1353   0.0  0.1       05:49 /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/XPCServices/AppleDeviceQueryService.xpc/Contents/MacOS/AppleDeviceQueryService
+ 1351   0.0  0.2       05:49 /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService
+ 1346   0.0  1.8       05:50 /System/Applications/Utilities/System Information.app/Contents/MacOS/System Information
+---UI_PROCS---
+  126   0.0 02-05:10:35 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds
+  162   2.3 02-05:10:35 /usr/sbin/bluetoothd
+  169   0.0 02-05:10:35 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  174   0.0 02-05:10:35 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  276   0.0 02-05:10:30 /System/Library/DriverExtensions/com.apple.DriverKit-IOUserDockChannelSerial.dext/com.apple.DriverKit-IOUserDockChannelSerial
+  290   0.0 02-05:10:29 /usr/sbin/coreaudiod
+  302   0.0 02-05:10:29 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  423   0.0 02-05:10:26 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+  435   0.0 02-05:10:26 /System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent
+  446   0.0 02-05:10:26 /System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent
+  448   0.0 02-05:10:26 /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock
+  449   0.0 02-05:10:26 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  452   0.0 02-05:10:26 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  477   0.0 02-05:10:25 /usr/libexec/wallpaperexportd
+  483   0.0 02-05:10:24 /System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra
+  484   0.0 02-05:10:24 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+  488   0.0 02-05:10:24 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+  512   0.0 02-05:10:22 /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter
+  629   0.0 02-05:10:12 /usr/libexec/spotlightknowledged.updater
+  828   0.0 02-05:09:36 /System/Library/ExtensionKit/Extensions/WallpaperSettingsIntents.appex/Contents/MacOS/WallpaperSettingsIntents
+  849   0.0 02-05:09:34 /System/Library/ExtensionKit/Extensions/ControlCenterSettingsIntents.appex/Contents/MacOS/ControlCenterSettingsIntents
+  961   0.0 02-05:09:21 /System/Library/ExtensionKit/Extensions/SpotlightSettingsIntentsExtension.appex/Contents/MacOS/SpotlightSettingsIntentsExtension
+ 1104   0.0       08:29 /Volumes/AppCryptex/System/Applications/Safari.app/Contents/MacOS/Safari
+ 1117   0.0       08:25 /System/Library/PrivateFrameworks/SafariShared.framework/Versions/A/XPCServices/com.apple.Safari.SearchHelper.xpc/Contents/MacOS/com.apple.Safari.SearchHelper
+ 1118   0.0       08:25 /System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service
+ 1155   0.0       07:48 /System/Library/ExtensionKit/Extensions/Wallpaper.appex/Contents/MacOS/Wallpaper
+ 1156   0.0       07:48 /System/Library/ExtensionKit/Extensions/WallpaperLegacyExtension.appex/Contents/MacOS/WallpaperLegacyExtension
+ 1157   0.0       07:48 /System/Library/ExtensionKit/Extensions/WallpaperImageExtension.appex/Contents/MacOS/WallpaperImageExtension
+ 1164   0.0       07:28 /System/Library/ExtensionKit/Extensions/ControlCenterSettings.appex/Contents/MacOS/ControlCenterSettings
+ 1170   0.0       07:24 /System/Library/ExtensionKit/Extensions/SpotlightPreferenceExtension.appex/Contents/MacOS/SpotlightPreferenceExtension
+---GPU_POWER_FLAGS---
+lvl=3 mhz=500 busy=0% active_floor=6 eff_top=9 temp=55.6C early_wakes=101 therm_caps=0
+acc=5402 rej=0 reason=0 upd=0x0 dis=0x0 bg=0x0 opt=0x0,0x0,0x0 s0=0 s1=0 s2=0 s3=0
+reg=1 ready=1 mode=0 dec=0x40030001 mdss144=0x0000103e ctrl2=0x00000002 pred=0x00000001 hbb=16 flips=0 errs=0 errmask=0x0 entries=0
+---DONE---
+

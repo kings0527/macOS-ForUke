@@ -1,0 +1,14 @@
+{
+  "ramdisk_bytes": 83886080,
+  "ramdisk_address": 16777216,
+  "dtb_offset": 83890176,
+  "table_offset": 85778432,
+  "bootconfig_offset": 85782528,
+  "vbmeta_offset": 85786624,
+  "image_sha256": "685d102be519633ede677c2e82bc6701931397b5fb9c8ee9ca1c5ff482188666",
+  "image_bytes": 100663296,
+  "stock_sha256": "7d718de552deaf9efbb40d20b448573db544d22971aed7043b660c243076e910",
+  "stock": "D:\\uke-dump\\stock\\vendor_boot_a.img",
+  "ramdisk": "D:\\mipad\\build\\images-clean\\payload-clean-addon-7035n.img",
+  "ramdisk_sha256": "f1064ca5eec9430c8c6a284c3111a3e79b52b9ffaf9bc79f98cbe92e2bda8686"
+}

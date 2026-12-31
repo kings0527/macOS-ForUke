@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-31",
+  "device": {
+    "name": "Xiaomi Pad 7 (uke)",
+    "soc": "SM7675",
+    "ram_gb": 8,
+    "storage_gb": 128,
+    "mac": "a6:28:40:16:88:a2",
+    "last_ip": "192.168.0.76",
+    "ssh_user": "uke",
+    "device_timezone": "PST",
+    "state_at_handoff": "offline / low battery reported by user at ~19:25 CST"
+  },
+  "baseline": {
+    "tag": "7035l",
+    "status": "flashed on device; verified desktop/SSH/Wi-Fi/Safari/BT-on; no audio; ADSP dies ~278s; ~1s click action delay",
+    "boot_a": {
+      "file": "boot-props-avb-16k-r16.img",
+      "sha256": "b22ebef941bba2688d54f000d2b44aacf40dd60bf273399c545ee8e141299485"
+    },
+    "vendor_boot": {
+      "file": "vendor_boot-clean-addon-7035l.img",
+      "sha256": "592db85678211d52e7a8f076e73ab55cbcd6914a883533246b2a15b0b553d09c"
+    },
+    "payload": {
+      "file": "payload-clean-addon-7035l.img",
+      "sha256": "5d62b59455674c5a1f8c1adf76f95077a1eb80dee04dd25bdd6a175d334cdc83"
+    },
+    "args_bytes": 1009
+  },
+  "candidates": {
+    "7035g": {
+      "purpose": "autologin fix baseline (no SSH/Wi-Fi/BT)",
+      "vendor_boot_sha256": "1872606e607fa9fd788ab640a974e38eacd43dfbb34b77430f59d20cef30eafc",
+      "payload_sha256": "ecaa9ed692af2ec880deb8af7a4aadd5ad15ea8373fa1ca55de7624624d9bff6",
+      "status": "historical"
+    },
+    "7035k": {
+      "purpose": "7035g + Wi-Fi supplicant + SSH auto-enable",
+      "vendor_boot_sha256": "c394617e2013635f64115f0038583ae82b47ebb46c2d3da3812e07ecf1282265",
+      "payload_sha256": "b5b77b00cab1a245c7a64a136f2685fa152a366e251d037d5a13dbfd3a1ac930",
+      "status": "verified"
+    },
+    "7035l": {
+      "purpose": "7035k + bluetooth=1",
+      "vendor_boot_sha256": "592db85678211d52e7a8f076e73ab55cbcd6914a883533246b2a15b0b553d09c",
+      "payload_sha256": "5d62b59455674c5a1f8c1adf76f95077a1eb80dee04dd25bdd6a175d334cdc83",
+      "status": "current baseline"
+    },
+    "7035m": {
+      "purpose": "7035l + ShengAudio HAL v1 (CDHash c2f5570d31cdc715ee90f82a49e55a34e03365c8) + trustcache + uke-sensors=0",
+      "vendor_boot_sha256": "dc6f8e43f5f6ab41b14e792a31aa9d44ba6614676eef3d2a65b660cec4b52a56",
+      "payload_sha256": "649b5731fbcad953804488f91415f45ddf4d0e7d1bed4985dbae0720b5522ff4",
+      "args_bytes": 1023,
+      "status": "unflashed"
+    },
+    "7035n": {
+      "purpose": "7035m + touch-hid=2 (absolute mouse mode; tests 1-second click latency and long-press)",
+      "vendor_boot_sha256": "685d102be519633ede677c2e82bc6701931397b5fb9c8ee9ca1c5ff482188666",
+      "payload_sha256": "f1064ca5eec9430c8c6a284c3111a3e79b52b9ffaf9bc79f98cbe92e2bda8686",
+      "args_bytes": 1023,
+      "status": "unflashed; next to test"
+    }
+  },
+  "release": {
+    "tag": "bringup-2026-12-31",
+    "repo": "kings0527/uke-macos-build",
+    "url": "https://github.com/kings0527/uke-macos-build/releases/tag/bringup-2026-12-31",
+    "assets": [
+      "boot-props-avb-16k-r16.img",
+      "vendor_boot-clean-addon-7035g.img",
+      "vendor_boot-clean-addon-7035k.img",
+      "vendor_boot-clean-addon-7035l.img",
+      "vendor_boot-clean-addon-7035m.img",
+      "vendor_boot-clean-addon-7035n.img",
+      "payload-clean-addon-7035g.img",
+      "payload-clean-addon-7035k.img",
+      "payload-clean-addon-7035l.img",
+      "payload-clean-addon-7035m.img",
+      "payload-clean-addon-7035n.img",
+      "handoff-2026-12-31.zip",
+      "SHA256SUMS.txt"
+    ],
+    "checksums": "SHA256SUMS.txt"
+  },
+  "repositories": {
+    "fork": "https://github.com/kings0527/macos-foruke",
+    "build": "https://github.com/kings0527/uke-macos-build",
+    "upstream": "https://github.com/TongHuaQWQ/macOS-ForUke"
+  },
+  "documents": {
+    "handoff": "docs/HANDOFF-2026-12-31.md",
+    "worklog": "docs/WORKLOG-2026-12-25.md",
+    "knowledge": "bringup/knowledge/uke-macos-7035l-working-state.md",
+    "index": "bringup/README.md"
+  },
+  "not_uploaded": [
+    "tools/ssh/uke_ed25519 (private key)",
+    "artifacts/seed-autologin/extracted/data.dbr (87 GiB auto-login seed; contains account credentials)",
+    "build/userdata/userdata-root.img (17.6 GB)",
+    "full history images / UEKLOG binaries / upstream repo clones"
+  ],
+  "next_steps": [
+    "wall-charge the tablet (>=20-30%, preferably >=30%)",
+    "flash 7035n vendor_boot_a (fastboot; battery-soc-ok=yes, voltage>=3600mV)",
+    "verify audio devices + say/afplay by ear; >304s no UKE ADSP failed stage=11; BatteryDataStale clears; charge limit 80 applies",
+    "verify clicks in Settings are immediate, long-press works, WindowServer Invalid event type: 11 disappears/declines, touch still usable, SSH/Wi-Fi/BT still work",
+    "on failure roll back to 7035m (keeps audio) or 7035l (known stable)"
+  ],
+  "warnings": [
+    "never run fastboot oem lock",
+    "do not use networksetup -setairportnetwork to reconnect Wi-Fi",
+    "use SSH+sudo for admin work; GUI password prompts are unreliable (missing SEP/ACM)",
+    "repository is PUBLIC and history contains old password uke1234 and LAN IP; rotate after handoff",
+    "args are at the 1023-byte DarwinBoot limit"
+  ]
+}

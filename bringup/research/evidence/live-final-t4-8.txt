@@ -1,0 +1,39 @@
+---TIME---
+Thu Dec 31 02:21:04 PST 2026
+ 2:21  up 25 mins, 1 user, load averages: 0.91 1.31 4.41
+{ sec = 1798710951, usec = 931126 } Thu Dec 31 01:55:51 2026
+---MEM---
+total = 1024.00M  used = 212.56M  free = 811.44M  (encrypted)
+sysctl: unknown oid 'vm_compression_limit'
+60
+128377
+131072
+131072
+Pageouts: 9809 
+
+System-wide memory free percentage: 63%
+---TOP---
+Disks: 253189/5884M read, 74715/2099M written.
+
+PID   COMMAND         %CPU MEM    TIME     STATE   
+2384  log             72.4 37M+   00:22.07 running 
+2402  top             19.0 3601K+ 00:01.08 running 
+162   bluetoothd      5.6  11M    02:10.22 sleeping
+0     kernel_task     3.6  144K   02:10.67 running 
+595   nearbyd         0.6  5329K  00:21.35 sleeping
+511   sharingd        0.6  12M    00:19.95 sleeping
+1     launchd         0.5  23M    00:38.96 sleeping
+146   locationd       0.3  8225K  00:10.37 sleeping
+192   clocksyncd      0.2  2721K+ 00:04.30 sleeping
+163   notifyd         0.2  3761K  00:24.47 sleeping
+98    logd            0.2  12M    00:21.05 sleeping
+252   searchpartyd    0.1  8129K+ 00:05.41 sleeping
+---WS_TIMEOUTS_BOOT---
+2026-12-31 02:06:10.833 E  WindowServer[169:35e] [com.apple.coreanimation:Render] timed out fence 725849474239
+2026-12-31 02:06:11.479 E  WindowServer[169:35e] [com.apple.coreanimation:Render] synchronize timed out for 2cc118b9 with (17,15): req r16(0)
+2026-12-31 02:06:11.523 E  WindowServer[169:35e] [com.apple.coreanimation:Render] synchronize timed out for 2cc118b9 with (19,17): req r18(0)
+...
+39
+---DMESG_AUDIO---
+tail: illegal option -- -10\r
+

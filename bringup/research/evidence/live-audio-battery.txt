@@ -1,0 +1,47 @@
+DATE
+Thu Dec 31 02:20:42 PST 2026
+ 2:20  up 25 mins, 1 user, load averages: 0.56 1.28 4.48
+AUDIO_PROFILER
+Audio:
+
+    Devices:
+
+HAL_DIRS
+total 0
+drwxr-xr-x  3 root  wheel   96 Oct 31 00:36 .
+drwxr-xr-x  6 root  wheel  192 Oct 31 00:36 ..
+drwxr-xr-x  3 root  wheel   96 Oct 31 00:36 ParrotAudioPlugin.driver
+total 0
+drwxr-xr-x  13 root  wheel  416 Oct 31 00:33 .
+drwxr-xr-x   6 root  wheel  192 Oct 31 00:33 ..
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 AirPlay.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 AppleAOPAudioPlugin.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 AppleAVBAudio.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 AppleAccessibilityAudio.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 AppleTimeSyncAudioClock.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 AppleVirtIOSound.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 BTAudioHALPlugin.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 ContinuityCaptureAudioPlugin.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 HearingAudioPlugin.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 MacAudio.driver
+drwxr-xr-x   3 root  wheel   96 Oct 31 00:33 usbaudiodxpc.driver
+SHENG_AUDIO_IOREG
++-o ShengAudio  <class ShengAudio, id 0x1000001ee, registered, matched, active, busy 0 (0 ms), retain 5>
+      "NativeSandboxGrantProcess" = "coreaudiod,com.apple.audio.Core-Audio-Driver-Service.helper"
+      "IOUserClientClass" = "ShengAudioUserClient"
+CLIENT_CLASS_COUNT
+STATUS
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=7340131)	17%; charging; 1:02 remaining present: true
+kern.unixnu_charge_limit: 100
+  |   "CurrentCapacity" = 17
+  |   "TimeRemaining" = 62
+  |   "ChargeLimitPct" = 0
+  |   "ChargeType" = "Fast"
+  |   "AppleRawCurrentCapacity" = 1430
+  |   "ExternalConnected" = Yes
+  |   "BatteryDataStale" = Yes
+  |   "AppleRawExternalConnected" = Yes
+  |   "IsCharging" = Yes
+ADSP_CRASH_LOG
+tail: illegal offset -- 40\r: Invalid argument

@@ -1,0 +1,71 @@
+---WS_ERRORS_0205_0208---
+2026-12-31 02:05:31.976 Df WindowServer[169:274] [com.apple.SkyLight:default] pid 538 failed to act on a ping it dequeued before timing out.
+2026-12-31 02:05:31.977 Df WindowServer[169:274] [com.apple.SkyLight:default] pid 421 failed to act on a ping it dequeued before timing out.
+2026-12-31 02:05:33.692 Df WindowServer[169:3120] [com.apple.launchservices:default] No appex record for item at <private>
+2026-12-31 02:05:33.714 Df WindowServer[169:274] [com.apple.SkyLight:default] [ ConnectionDebug ] New conn 0x7f113, PID 1126 in session 257 on console
+2026-12-31 02:05:34.413 Df WindowServer[169:3120] [com.apple.launchservices:default] No appex record for item at <private>
+2026-12-31 02:05:34.555 Df WindowServer[169:274] [com.apple.SkyLight:default] [ ConnectionDebug ] New conn 0x7f633, PID 1128 in session 257 on console
+2026-12-31 02:05:36.426 E  WindowServer[169:304e] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:36.428 E  WindowServer[169:3120] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:36.442 E  WindowServer[169:3083] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:36.456 E  WindowServer[169:3083] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:36.469 E  WindowServer[169:3083] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:37.377 Df WindowServer[169:274] [com.apple.SkyLight:default] [ ConnectionDebug ] New conn 0x7ef9b, PID 1135 in session 257 on console
+2026-12-31 02:05:37.694 E  WindowServer[169:304e] [com.apple.BoardServices:XPCErrors] non-launching port is incompatible with service identifier "BKHIDEventDeliveryObserver"
+2026-12-31 02:05:37.875 E  WindowServer[169:304e] [com.apple.BoardServices:XPCErrors] non-launching port is incompatible with service identifier "BKHIDEventDeliveryManager"
+2026-12-31 02:05:40.268 E  WindowServer[169:3120] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:40.270 E  WindowServer[169:3120] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:40.284 E  WindowServer[169:3120] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:40.287 E  WindowServer[169:3120] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:40.300 E  WindowServer[169:3120] [com.apple.SkyLight:default] hid_event_callback: Invalid event type: 11
+2026-12-31 02:05:40.569 Df WindowServer[169:274] [com.apple.SkyLight:default] [ ConnectionDebug ] New conn 0x57fdb, PID 1104 in session 257 on console
+---OTHER_ERRORS_0205_0208---
+Timestamp               Ty Process[PID:TID]
+2026-12-31 02:05:30.000 E  cfprefsd[402:3105] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.001 E  cfprefsd[172:3104] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.001 E  cfprefsd[402:3105] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.001 E  cfprefsd[172:3104] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.002 E  cfprefsd[402:3105] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.002 E  cfprefsd[402:3105] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.006 E  softwareupdated[280:31ec] [com.apple.SoftwareUpdate:SoftwareUpdate] Client Pid:1104 tried to set an SU Preference but is not entitled!
+2026-12-31 02:05:30.006 E  Safari[1104:31e0] [com.apple.SoftwareUpdate:SoftwareUpdate] SUPreferenceManager: Failed to set object of class: __NSCFConstantString for key: LastRecommendedMajorOSBundleIdentifier with error: Error Domain=SUPreferenceManagerErrorDomain Code=1 "(null)"
+2026-12-31 02:05:30.008 E  ctkd[502:2f5b] [com.apple.LocalAuthentication:Context] Failed to get externalized context: Error Domain=com.apple.LocalAuthentication Code=-10 "ACMContextCreate failed: -5" UserInfo={NSDebugDescription=ACMContextCreate failed: -5, NSLocalizedDescription=认证失败。}
+2026-12-31 02:05:30.008 E  Safari[1104:31e0] [com.apple.Safari:SoftwareUpdateAwareness] Software update content is empty.
+2026-12-31 02:05:30.010 E  mobileassetd[196:30ae] [com.apple.mobileassetd:V2] failed entitlement check for: 20 (null)
+2026-12-31 02:05:30.013 E  cfprefsd[172:3104] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.013 E  cfprefsd[172:3104] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.013 E  cfprefsd[402:3105] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.014 E  cfprefsd[402:3105] [com.apple.defaults:cfprefsd] Couldn't open <private> due to No such file or directory
+2026-12-31 02:05:30.014 E  ctkd[502:2f5b] [com.apple.LocalAuthentication:Client,LAContext] Retrying on externalizedContextProvider
+2026-12-31 02:05:30.014 E  ctkd[502:2f5b] [com.apple.LocalAuthentication:Context] Failed to get externalized context: Error Domain=com.apple.LocalAuthentication Code=-10 "ACMContextCreate failed: -5" UserInfo={NSDebugDescription=ACMContextCreate failed: -5, NSLocalizedDescription=认证失败。}
+2026-12-31 02:05:30.014 E  ctkd[502:2f5b] [com.apple.LocalAuthentication:Client,SPI,LAContext] externalizedContext on LAContext[8:(null)] cid:118 returned 0
+2026-12-31 02:05:30.014 F  ctkd[502:2f5b] [com.apple.CryptoTokenKit:sepkey] LAContext.externalizedContext(sn=0) failed
+---WS_ERRORS_0213_0215---
+2026-12-31 02:14:18.360 Df WindowServer[169:274] [com.apple.SkyLight:default] [ ConnectionDebug ] New conn 0x7abf3, PID 1768 in session 257 on console
+2026-12-31 02:14:19.026 Df WindowServer[169:274] [com.apple.SkyLight:default] pid 538 failed to act on a ping it dequeued before timing out.
+2026-12-31 02:14:19.026 Df WindowServer[169:274] [com.apple.SkyLight:default] pid 421 failed to act on a ping it dequeued before timing out.
+2026-12-31 02:14:20.005 E  WindowServer[169:35e] [com.apple.coreanimation:Render] timed out fence 725849475277
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 43 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 44 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 45 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 46 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 47 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 48 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 49 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 50 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 51 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 52 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 53 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 54 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 55 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 56 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 57 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 58 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 59 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 60 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 61 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 62 timed out
+2026-12-31 02:14:21.044 E  WindowServer[169:274] [com.apple.SkyLight:default] transaction 63 timed out
+---OTHER_ERRORS_0213_0215---
+head: illegal line count -- 20\r
+
